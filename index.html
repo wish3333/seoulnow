@@ -713,6 +713,59 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
   .rt-big small{display:block;margin:3px 0 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);vertical-align:0}
 }
 .lm-credit{margin:18px 0 0;font-size:9.5px;line-height:1.6;color:var(--faint);text-align:center}
+
+/* ---------- v5: address search, fare link, area filters, experiences ---------- */
+.filterbar{display:grid;gap:8px;margin:0 0 10px}
+.filter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-row__label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:650;min-width:28px}
+.filter-row .filter{font-size:11.5px;padding:7px 12px}
+.sort-note{margin:0 0 14px;font-size:10.5px;line-height:1.55;color:var(--faint)}
+.sort-note b{color:var(--ink-2)}
+.rt-find{margin:2px 0 14px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--hanji-2)}
+.rt-find__title{margin:0 0 9px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);font-weight:650}
+.rt-find__title span{display:block;font-size:9.5px;letter-spacing:0;text-transform:none;color:var(--faint);font-weight:500;margin-top:3px;line-height:1.45}
+.rt-find__grid{display:grid;gap:9px}
+.rt-find label{display:block;font-size:9.5px;color:var(--faint);margin-bottom:4px;font-weight:650}
+.rt-find__row{display:flex;gap:5px}
+.rt-find input{flex:1;min-width:0;border:1.5px solid var(--line-2);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
+.rt-find input:focus{outline:0;border-color:var(--celadon);box-shadow:0 0 0 3px var(--celadon-tint)}
+.rt-find__row button{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:8px 11px;font:inherit;font-size:11px;font-weight:650;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.rt-find__row button:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.rt-find__list{list-style:none;margin:5px 0 0;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:190px;overflow:auto}
+.rt-find__list button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 7px;border-radius:7px;cursor:pointer;font:inherit;font-size:11px;line-height:1.4;color:var(--ink-2)}
+.rt-find__list button:hover{background:var(--hanji-2)}
+.rt-find__list button span{display:block;font-size:9.5px;color:var(--faint);margin-top:1px;line-height:1.35}
+.rt-find__picked{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:#2F5D53}
+.rt-find__picked b{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.rt-find__picked .x{border:0;background:none;color:var(--terra-ink);font:inherit;font-size:10px;text-decoration:underline;cursor:pointer;padding:0 2px}
+.rt-find__status{margin:8px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.rt-loading{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);padding:10px 0}
+.rt-loading span{width:12px;height:12px;border:2px solid var(--line-2);border-top-color:var(--celadon);border-radius:50%;animation:v5spin .8s linear infinite;display:inline-block;flex:0 0 auto}
+@keyframes v5spin{to{transform:rotate(360deg)}}
+.rt-note-src{margin:9px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.rt-gnote{margin:7px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.rt-traffic{margin:14px 0 0;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#FBF8F1)}
+.rt-traffic h4{margin:0 0 6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);font-weight:650}
+.rt-traffic__lead{margin:0 0 8px;font-size:10px;line-height:1.6;color:var(--muted)}
+.rt-traffic__list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rt-traffic__list li{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:9.8px;line-height:1.5;color:var(--ink-2)}
+.rt-traffic__list b{color:var(--indigo);font-weight:650;font-size:9.5px}
+.rt-traffic__tip{margin:9px 0 0;font-size:9.8px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line-2);padding-top:8px}
+.rt-traffic__tip b{color:var(--ink-2)}
+.rt-traffic__now{margin:7px 0 0;font-size:10px;font-weight:650;color:#2F5D53}
+@media(max-width:520px){.rt-traffic__list li{grid-template-columns:1fr;gap:1px}}
+.fare-row{display:grid;grid-template-columns:1fr 14px 1fr;gap:6px;align-items:end;margin:3px 0 0}
+.fare-row label{display:block;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:650}
+.fare-row label span{display:block;margin-bottom:4px}
+.fare-row input{width:100%;box-sizing:border-box;border:1.5px solid var(--line-2);border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink);text-align:right}
+.fare-row input:focus{outline:0;border-color:var(--celadon);box-shadow:0 0 0 3px var(--celadon-tint)}
+.fare-row__dash{text-align:center;color:var(--faint);font-size:11px;padding-bottom:9px}
+.fare-hint{margin:5px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.fare-hint .fare-reset{border:0;background:none;padding:0;font:inherit;font-size:9.5px;color:#2F5D53;text-decoration:underline;cursor:pointer}
+.preview__fare{margin:5px 0 0;font-family:var(--kr);font-size:11px;font-weight:650;color:var(--gold-ink);letter-spacing:.01em}
+.show-fare{font-family:var(--kr);font-size:clamp(13px,2vw,22px);font-weight:700;color:var(--gold-ink);margin:0;max-width:30ch;line-height:1.4}
+.lm-card[data-lm-cat="experience"] .lm-adm{background:var(--celadon-tint);border-color:#C6DED5;color:#2F5D53}
+
 </style>
 </head>
 <body>
@@ -768,11 +821,11 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
       <span class="hero__rail" aria-hidden="true">서울의 지금 · SEOUL NOW</span>
       <div class="hero__text">
         <p class="eyebrow"><span class="eyebrow__ko" lang="ko">서울의 지금</span><span class="eyebrow__sep"></span>SEOUL NOW · VERIFIED DAILY</p>
-        <h1 class="display">Seoul, translated from the <em>Reels</em> Koreans actually watch.</h1>
-        <p class="lede-ko" lang="ko">한국인이 찍은 릴스에서 찾아낸, 이번 주 서울의 실제 일정.</p>
-        <p class="lede">Pop-ups, K-beauty drops and the cafés locals queue for — turned into three-line English briefs with <b>real dates</b>, <b>foreigner entry rules</b> and one-tap Naver / Google Maps. Every video is the creator's own, embedded and credited. Nothing is re-uploaded.</p>
+        <h1 class="display">Korea right now — <em>the hottest places</em>.</h1>
+        <p class="lede-ko" lang="ko">지금 한국은, 실시간 핫플.</p>
+        <p class="lede">What Seoul is like right now — pop-ups, K-beauty drops and the cafés locals queue for, turned into three-line English briefs with <b>real dates</b>, <b>foreigner entry rules</b> and one-tap Naver / Google Maps. Every video is the creator's own, embedded and credited. Nothing is re-uploaded.</p>
         <div class="hero__meta">
-          <span class="pill pill--live"><i></i>12 spots · checked 5 Dec</span>
+          <span class="pill pill--live"><i></i>12 spots · checked 8 Dec</span>
           <span class="pill">Naver + Google maps</span>
           <span class="pill">No sign-up, free</span>
         </div>
@@ -782,7 +835,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
           <span class="pill pill--area"><i class="line line--5"></i>여의도 <span>YEOUIDO</span></span>
         </div>
         <div class="hero__cta">
-          <a class="btn" href="#feed">See what's live
+          <a class="btn" href="#feed">Real-time Korea (Seoul Right Now)
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
           <a class="btn btn--ghost" href="#tools">Open the mini-tools</a>
@@ -881,8 +934,8 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">Live reel feed · 서울의 지금</p>
-          <h2 class="sec-title">What's actually on this week.</h2>
-          <p class="sec-ko" lang="ko">이번 주, 서울에서 실제로 열리는 것 — 성수 · 홍대 · 여의도</p>
+          <h2 class="sec-title">Seoul right now,<br>live from the feed.</h2>
+          <p class="sec-ko" lang="ko">지금 뜨는 서울 — 성수 · 홍대 · 여의도 · 명동</p>
           <p class="sec-sub">Korean creators post it first. We turn it into English you can act on — and put the booking rule before the address.</p>
         </div>
         <div class="verify-note">
@@ -891,18 +944,28 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </div>
       </div>
 
-      <div class="filters" role="group" aria-label="Filter the feed">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="filter__count">12</span></button>
-        <button class="filter" type="button" data-filter="popup" aria-pressed="false">Pop-ups <span class="filter__count">6</span></button>
-        <button class="filter" type="button" data-filter="shopping" aria-pressed="false">K-Shopping <span class="filter__count">3</span></button>
-        <button class="filter" type="button" data-filter="cafe" aria-pressed="false">Cafés &amp; Food <span class="filter__count">3</span></button>
+      <div class="filterbar" role="group" aria-label="Filter the feed">
+        <div class="filter-row">
+          <span class="filter-row__label">Sort</span>
+          <button class="filter" type="button" data-sort="new" aria-pressed="true">Latest <span class="filter__count">12</span></button>
+          <button class="filter" type="button" data-sort="hot" aria-pressed="false">Popular</button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-row__label">Area</span>
+          <button class="filter" type="button" data-area="all" aria-pressed="true">All <span class="filter__count">12</span></button>
+          <button class="filter" type="button" data-area="myeongdong" aria-pressed="false">Myeongdong <span class="filter__count">0</span></button>
+          <button class="filter" type="button" data-area="yeouido" aria-pressed="false">Yeouido <span class="filter__count">1</span></button>
+          <button class="filter" type="button" data-area="hongdae" aria-pressed="false">Hongdae <span class="filter__count">1</span></button>
+          <button class="filter" type="button" data-area="seongsu" aria-pressed="false">Seongsu <span class="filter__count">10</span></button>
+        </div>
       </div>
-      <p class="feed-meta"><span>Showing <b id="feedCount">12</b> of 12 · checked 5 Dec 2026</span><span>Filter: <b id="feedFilter">all</b></span></p>
+      <p class="sort-note">“Popular” is not live view counts — a static page cannot count views. It is the <b>curation score</b> our editor gives each place from saves, shares and replies.</p>
+      <p class="feed-meta"><span>Showing <b id="feedCount">12</b> of 12 · checked 8 Dec 2026</span><span>Area <b id="feedFilter">all</b> · sort <b id="feedSortLabel">latest</b></span></p>
 
       <div class="feed" id="feedGrid">
 
         <!-- 1 CHANEL -->
-        <article class="card reveal" data-cat="popup" data-end="2026-12-31">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="96" data-new="2026-12-06" data-end="2026-12-31">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-chanel.jpg" alt="Mirrored snow room at the CHANEL holiday pop-up in Seongsu">
             <div class="art art--chanel">
@@ -964,7 +1027,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 2 TAEYEON -->
-        <article class="card reveal" data-cat="popup" data-end="2026-12-07">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="72" data-new="2026-12-01" data-end="2026-12-07">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-taeyeon.jpg" alt="Three pastel-lit rooms at the TAEYEON pop-up">
             <div class="art art--taeyeon">
@@ -1026,7 +1089,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 3 STRANGER THINGS -->
-        <article class="card reveal" data-cat="popup" data-end="2027-02-01">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="91" data-new="2026-12-04" data-end="2027-02-01">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-stranger.jpg" alt="Retro diner and arcade storefront at the Stranger Things pop-up">
             <div class="art art--stranger">
@@ -1089,7 +1152,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 4 CHIIKAWA -->
-        <article class="card reveal" data-cat="popup" data-end="2027-01-10">
+        <article class="card reveal" data-cat="popup" data-area="yeouido" data-score="88" data-new="2026-12-02" data-end="2027-01-10">
           <div class="card__media">
             <div class="art art--chiikawa art--light">
               <span class="ghost">Clinic</span>
@@ -1150,7 +1213,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 5 JUJUTSU KAISEN -->
-        <article class="card reveal" data-cat="popup" data-end="2026-12-27">
+        <article class="card reveal" data-cat="popup" data-area="hongdae" data-score="84" data-new="2026-11-30" data-end="2026-12-27">
           <div class="card__media">
             <div class="art art--jjk">
               <span class="ghost">Shibuya</span>
@@ -1212,7 +1275,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 6 DISNEY (opening soon) -->
-        <article class="card reveal" data-cat="popup" data-start="2026-12-08" data-end="2027-01-31">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="93" data-new="2026-12-08" data-start="2026-12-08" data-end="2027-01-31">
           <div class="card__media">
             <div class="art art--disney">
               <span class="ghost">Starlight</span>
@@ -1274,7 +1337,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 6 OLIVE YOUNG N -->
-        <article class="card reveal" data-cat="shopping" data-end="">
+        <article class="card reveal" data-cat="shopping" data-area="seongsu" data-score="89" data-new="2026-12-05" data-end="">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/hero-kbeauty.jpg" alt="Inside Olive Young N Seongsu, a staff member helping a visitor">
             <div class="art art--olive">
@@ -1336,7 +1399,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 7 BEAUTY MANSION -->
-        <article class="card reveal" data-cat="shopping" data-end="2026-12-31">
+        <article class="card reveal" data-cat="shopping" data-area="seongsu" data-score="78" data-new="2026-12-03" data-end="2026-12-31">
           <div class="card__media">
             <div class="art art--beauty">
               <span class="ghost">Mansion</span>
@@ -1397,7 +1460,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 8 MUSINSA / CANADA GOOSE -->
-        <article class="card reveal" data-cat="shopping" data-end="2026-12-06">
+        <article class="card reveal" data-cat="shopping" data-area="seongsu" data-score="65" data-new="2026-11-26" data-end="2026-12-06">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-musinsa.jpg" alt="A shopper browsing coats at Musinsa Standard">
             <div class="art art--musinsa">
@@ -1460,7 +1523,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 9 ONION -->
-        <article class="card reveal" data-cat="cafe" data-end="">
+        <article class="card reveal" data-cat="cafe" data-area="seongsu" data-score="90" data-new="2026-12-06" data-end="">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-cafe.jpg" alt="A barista pouring latte art at a Seongsu cafe">
             <div class="art art--onion">
@@ -1522,7 +1585,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 10 DAELIM -->
-        <article class="card reveal" data-cat="cafe" data-end="">
+        <article class="card reveal" data-cat="cafe" data-area="seongsu" data-score="74" data-new="2026-12-02" data-end="">
           <div class="card__media">
             <div class="art art--daelim">
               <span class="ghost">Changgo</span>
@@ -1583,7 +1646,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </article>
 
         <!-- 11 DORE DORE -->
-        <article class="card reveal" data-cat="cafe" data-end="2026-12-31">
+        <article class="card reveal" data-cat="cafe" data-area="seongsu" data-score="86" data-new="2026-12-07" data-end="2026-12-31">
           <div class="card__media">
             <div class="art art--dore art--light">
               <span class="ghost">Mochi</span>
@@ -1656,9 +1719,9 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">Official landmarks · 공식 관광지</p>
-          <h2 class="sec-title">The Seoul that was here<br>before the queue.</h2>
+          <h2 class="sec-title">Traditional Korea ·<br>History &amp; Local</h2>
           <p class="sec-ko" lang="ko">입장료·운영시간·휴무일을 공식 홈페이지에서 확인해 정리했습니다.</p>
-          <p class="sec-sub">Reels tell you what is new. This is the other half: the palaces, museums and markets that were here before the queue — with current hours, the closing day that catches everyone, and whether you must book.</p>
+          <p class="sec-sub">Reels tell you what is new. This is the other half: the palaces, museums, markets and hands-on experiences that were here before the queue — with current hours, the closing day that catches everyone, and whether you must book.</p>
         </div>
         <div class="verify-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1666,18 +1729,17 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         </div>
       </div>
 
-      <div class="lm-filters" role="group" aria-label="Filter landmarks">
-        <button class="filter" type="button" data-lm-filter="all" aria-pressed="true">All <span class="filter__count">9</span></button>
+            <div class="lm-filters" role="group" aria-label="Filter landmarks">
+        <button class="filter" type="button" data-lm-filter="all" aria-pressed="true">All <span class="filter__count">12</span></button>
         <button class="filter" type="button" data-lm-filter="palace" aria-pressed="false">Palaces <span class="filter__count">4</span></button>
         <button class="filter" type="button" data-lm-filter="museum" aria-pressed="false">Museums <span class="filter__count">1</span></button>
         <button class="filter" type="button" data-lm-filter="market" aria-pressed="false">Markets <span class="filter__count">1</span></button>
-        <button class="filter" type="button" data-lm-filter="village" aria-pressed="false">Villages <span class="filter__count">1</span></button>
-        <button class="filter" type="button" data-lm-filter="view" aria-pressed="false">Views <span class="filter__count">1</span></button>
-        <button class="filter" type="button" data-lm-filter="outdoor" aria-pressed="false">Outdoors <span class="filter__count">1</span></button>
+        <button class="filter" type="button" data-lm-filter="experience" aria-pressed="false">Experiences <span class="filter__count">3</span></button>
+        <button class="filter" type="button" data-lm-filter="local" aria-pressed="false">Villages &amp; outdoors <span class="filter__count">3</span></button>
         <span class="lm-filters__sep" aria-hidden="true"></span>
-        <button class="filter lm-free" type="button" id="lmFree" aria-pressed="false">Free entry <span class="filter__count">4</span></button>
+        <button class="filter lm-free" type="button" id="lmFree" aria-pressed="false">Free entry <span class="filter__count">6</span></button>
       </div>
-      <p class="lm-meta"><span>Showing <b id="lmCount">9</b> of 9 · official pages checked 7 Dec 2026</span><span>Prices in KRW · one adult ticket unless noted</span></p>
+<p class="lm-meta"><span>Showing <b id="lmCount">12</b> of 12 · official pages checked 8 Dec 2026</span><span>Prices in KRW · one adult ticket unless noted</span></p>
 
       <div class="lm-grid" id="lmGrid">
         <article class="lm-card reveal" data-lm-cat="palace" data-lm-free="0">
@@ -1699,7 +1761,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=gbg" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="gyeongbokgung">
+              <button class="lm-route" type="button" data-hub="gyeongbokgung" data-lat="37.5796" data-lon="126.9770" data-name="Gyeongbokgung">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
@@ -1725,7 +1787,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>The palace gate to the Secret Garden entrance is a 15-minute walk — arrive 20 minutes before your slot.
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=cdg" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="changdeokgung">
+              <button class="lm-route" type="button" data-hub="anguk" data-lat="37.5794" data-lon="126.9910" data-name="Changdeokgung">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
@@ -1751,7 +1813,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=dsg" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="deoksugung">
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5658" data-lon="126.9751" data-name="Deoksugung">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
@@ -1778,7 +1840,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             <p class="lm-note">The pond and greenhouse are lit after dark. A gate connects to Changdeokgung (separate ticket).</p>
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=cgg" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="hyehwa">
+              <button class="lm-route" type="button" data-hub="hyehwa" data-lat="37.5788" data-lon="126.9945" data-name="Changgyeonggung">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
@@ -1804,14 +1866,14 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>Today, 7 Dec 2026: permanent galleries are closed for the quarterly maintenance day; the outdoor garden stays open.
             <div class="lm-foot">
               <a class="lm-src" href="https://www.museum.go.kr/MUSEUM/main/index.do" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="museum">
+              <button class="lm-route" type="button" data-hub="yongsan" data-lat="37.5240" data-lon="126.9803" data-name="National Museum of Korea">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="view" data-lm-free="0">
+        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="0">
           <div class="lm-media">
             <img src="assets/lm-nseoultower.jpg" alt="N Seoul Tower on Namsan at blue hour above the city lights" loading="lazy">
             <span class="lm-cat">View</span>
@@ -1830,14 +1892,14 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>Check the 2027 renovation notice before planning a trip around the observatory.
             <div class="lm-foot">
               <a class="lm-src" href="https://www.seoultower.co.kr/" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="nseoultower">
+              <button class="lm-route" type="button" data-hub="namsan" data-lat="37.5512" data-lon="126.9882" data-name="N Seoul Tower">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="village" data-lm-free="1">
+        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="1">
           <div class="lm-media">
             <img src="assets/lm-bukchon.jpg" alt="A hanok alley in Bukchon with tiled roofs and city towers beyond" loading="lazy">
             <span class="lm-cat">Village</span>
@@ -1856,7 +1918,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>People live here: no photos into homes, no trespassing, and stay quiet in the alleys.
             <div class="lm-foot">
               <a class="lm-src" href="https://hanok.seoul.go.kr/" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="bukchon">
+              <button class="lm-route" type="button" data-hub="anguk" data-lat="37.5826" data-lon="126.9830" data-name="Bukchon Hanok Village">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
@@ -1882,14 +1944,14 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="http://www.kwangjangmarket.co.kr/" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="gwangjang">
+              <button class="lm-route" type="button" data-hub="gwangjang" data-lat="37.5700" data-lon="126.9996" data-name="Gwangjang Market">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="outdoor" data-lm-free="1">
+        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="1">
           <div class="lm-media">
             <img src="assets/lm-cheonggyecheon.jpg" alt="The Cheonggyecheon stream walkway at dusk with office towers above" loading="lazy">
             <span class="lm-cat">Outdoors</span>
@@ -1908,7 +1970,85 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://www.sisul.or.kr/open_content/cheonggye/" target="_blank" rel="noopener">Official site ↗ · checked 7 Dec 2026</a>
-              <button class="lm-route" type="button" data-hub="cheonggyecheon">
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5696" data-lon="126.9784" data-name="Cheonggyecheon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                Route
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="experience" data-lm-free="0">
+          <div class="lm-media">
+            <img src="assets/lm-gyeongbokgung.jpg" alt="Visitors in hanbok walking through the courtyard of Gyeongbokgung" loading="lazy">
+            <span class="lm-cat">Experience</span>
+            <span class="lm-adm">Entry ₩0</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">Hanbok at the palaces</h3>
+            <p class="lm-ko" lang="ko">궁궐 한복 착용 · 무료입장</p>
+            <p class="lm-sub">Wear a jeogori with a skirt or trousers and admission to the four palaces, Jongmyo and the royal tombs drops to zero. The best-value experience in Seoul.</p>
+            <dl class="lm-facts">
+              <div><dt>Where</dt><dd>Gyeongbokgung, Changdeokgung, Deoksugung, Changgyeonggung, Jongmyo, royal tombs</dd></div>
+              <div><dt>Rule</dt><dd>Traditional and modernised hanbok both count, but <b>top and bottom must be worn together</b>. Jeans with only a jeogori, or a hanbok skirt over a T-shirt, is refused.</dd></div>
+              <div><dt>Cost</dt><dd><b>Admission free</b> · the rental itself is paid, and shops differ</dd></div>
+              <div><dt>Booking</dt><dd>None — the gate checks the outfit and lets you in</dd></div>
+              <div><dt>Metro</dt><dd>Gyeongbokgung Stn <b>Line 3</b>, Exit 5 · 5 min walk / rental shops cluster by Anguk Stn Exit 3</dd></div>
+            </dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R705000000.do" target="_blank" rel="noopener">Official page ↗ · checked 8 Dec 2026</a>
+              <button class="lm-route" type="button" data-hub="gyeongbokgung" data-lat="37.5796" data-lon="126.9770" data-name="Gyeongbokgung">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                Route
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="experience" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-bukchon.jpg" alt="Bukchon hanok alley with tiled roofs and the city behind" loading="lazy">
+            <span class="lm-cat">Experience</span>
+            <span class="lm-adm lm-adm--free">Free</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">Bukchon Culture Centre</h3>
+            <p class="lm-ko" lang="ko">북촌문화센터 전통공예</p>
+            <p class="lm-sub">Craft classes — knots, embroidery, hanji paper, patchwork — inside a 1921 hanok, run by the city. Walking in is free.</p>
+            <dl class="lm-facts">
+              <div><dt>Hours</dt><dd>Tue–Fri 09:00–18:00 · Wed until 20:00 · Sat–Sun 09:00–17:00</dd></div>
+              <div><dt>Closed</dt><dd>Mondays · no classes on Sundays</dd></div>
+              <div><dt>Cost</dt><dd><b>Free entry</b> · class fees are separate</dd></div>
+              <div><dt>Booking</dt><dd>Per class, in advance — see the Seoul Hanok portal, 02-2133-1371</dd></div>
+              <div><dt>Metro</dt><dd>Anguk Stn <b>Line 3</b>, Exit 3 · 5 min walk towards Gye-dong (410 m)</dd></div>
+            </dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://hanok.seoul.go.kr/front/kor/exp/expCenter.do" target="_blank" rel="noopener">Official page ↗ · checked 8 Dec 2026</a>
+              <button class="lm-route" type="button" data-hub="anguk" data-lat="37.5827" data-lon="126.9861" data-name="Bukchon Culture Centre">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                Route
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="experience" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-namsangol.jpg" alt="Hanok houses along a stream and pines in Namsangol Hanok Village on a winter afternoon" loading="lazy">
+            <span class="lm-cat">Experience</span>
+            <span class="lm-adm lm-adm--free">Free</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">Namsangol Hanok Village</h3>
+            <p class="lm-ko" lang="ko">남산골한옥마을</p>
+            <p class="lm-sub">Five Joseon-era houses rebuilt in one free village. Unlike Bukchon you can step inside the hanok, and the garden never closes.</p>
+            <dl class="lm-facts">
+              <div><dt>Hours</dt><dd>Tue–Sun 09:00–20:00 · Dec–Mar<br>09:00–21:00 · Apr–Nov · garden open 24 h</dd></div>
+              <div><dt>Closed</dt><dd>Mondays — open if Monday is a public holiday</dd></div>
+              <div><dt>Cost</dt><dd><b>Free</b> · experience programmes extra</dd></div>
+              <div><dt>Booking</dt><dd>Guided tours on the spot — 10:30 &amp; 12:00 Korean, 14:00 &amp; 15:30 English. Groups of 25+ call 02-2133-6269</dd></div>
+              <div><dt>Metro</dt><dd>Chungmuro Stn <b>Lines 3 &amp; 4</b>, Exits 3–4 · 3 min walk</dd></div>
+            </dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://hanokmaeul.co.kr/guide" target="_blank" rel="noopener">Official page ↗ · checked 8 Dec 2026</a>
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5592" data-lon="126.9942" data-name="Namsangol Hanok Village">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 Route
               </button>
@@ -1926,7 +2066,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">Traveler mini-tools · 여행 미니툴</p>
-          <h2 class="sec-title">Three tools that fix<br>the expensive parts.</h2>
+          <h2 class="sec-title">Travel Korea<br>Smarter &amp; Easier</h2>
           <p class="sec-ko" lang="ko">경로·택시비 계산기 · 택스리펀 계산기 · 기사님께 보여주는 한국어 카드</p>
           <p class="sec-sub">No app, no sign-up, no data leaves this page. Use them at the counter, in the taxi, or while you decide whether that haul is worth it.</p>
         </div>
@@ -2031,6 +2171,30 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
           </optgroup>
               </select>
             </label>
+            <div class="rt-find">
+              <p class="rt-find__title">Search any address <span>Not only the shortlist — type a street address, a building or a station name</span></p>
+              <div class="rt-find__grid">
+                <div>
+                  <label for="fromQuery">Search start</label>
+                  <div class="rt-find__row">
+                    <input id="fromQuery" type="search" placeholder="e.g. 102 Buheung-ro, Bucheon / Myeongdong Stn" autocomplete="off">
+                    <button type="button" id="fromFind">Find</button>
+                  </div>
+                  <ul class="rt-find__list" id="fromResults" hidden></ul>
+                  <p class="rt-find__picked" id="fromPicked" hidden></p>
+                </div>
+                <div>
+                  <label for="toQuery">Search destination</label>
+                  <div class="rt-find__row">
+                    <input id="toQuery" type="search" placeholder="e.g. Seongsu Stn Exit 3 / COEX" autocomplete="off">
+                    <button type="button" id="toFind">Find</button>
+                  </div>
+                  <ul class="rt-find__list" id="toResults" hidden></ul>
+                  <p class="rt-find__picked" id="toPicked" hidden></p>
+                </div>
+              </div>
+              <p class="rt-find__status" id="geoStatus" role="status">Searched on OpenStreetMap, a free public map. If nothing matches, use the shortlist below.</p>
+            </div>
             <div class="rt-field"><span>When are you riding?</span>
               <div class="rt-seg" role="group" aria-label="Time of ride">
                 <button type="button" data-band="day" aria-pressed="true">Day<b>04–22</b></button>
@@ -2050,11 +2214,23 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
                 </tbody>
               </table>
             </div>
+            <div class="rt-traffic">
+              <h4>Live traffic lives on the map; average jams live here</h4>
+              <p class="rt-traffic__lead">This is a free static page, so it cannot pull live road speed or bus and subway arrivals (that needs paid API keys and a server). What it can do is tell you when and where Seoul usually jams — check the Naver, Kakao and Google buttons above for the road right now before you leave.</p>
+              <ul class="rt-traffic__list">
+                <li><b>Weekdays 08:00–09:30</b><span>Gangnam-daero (Sinnonhyeon–Yangjae), Jongno (Gwanghwamun–Jongno 3-ga), Seongsu junction–Seongsu Stn, Myeongdong entrance and Namdaemun-ro, Yeouido-daero</span></li>
+                <li><b>Weekdays 18:00–20:00</b><span>The same stretches again — above all Gangnam, Jongno, Seongsu and the ramps onto Seongsu and Hannam bridges</span></li>
+                <li><b>Weekends 14:00–19:00</b><span>In Seongsu, Hongdae and Myeongdong the bottleneck is people, not cars: 10–20 minutes waiting for a taxi, right where the pop-up queue is</span></li>
+                <li><b>Rain, snow, year-end events</b><span>Gwanghwamun, Myeongdong and Yeouido get closed off often. On those days the subway is almost always faster</span></li>
+              </ul>
+              <p class="rt-traffic__tip"><b>Transit tips</b> — ① Walking one extra stop often beats a transfer in the same direction. ② A transfer inside 30 minutes counts as one ride (60 minutes between 21:00 and 07:00). ③ Riding 4+ times a day makes the ₩5,000 Climate Card day pass cheaper. ④ To the airport, the AREX all-stop train is the most predictable option.</p>
+              <p class="rt-traffic__now" id="rtNow"></p>
+            </div>
             <div class="rt-why">
               <p><b>Why a range, not a price?</b> The low end is the meter in free-flow traffic. The high end adds about ten minutes of slow traffic — under 15.7 km/h the meter charges ₩100 every 30 seconds on top of distance.</p>
               <p class="links"><a href="https://news.seoul.go.kr/traffic/archives/1659" target="_blank" rel="noopener">Seoul taxi fares ↗</a><a href="https://www.airportrailroad.com/train/normal/fare" target="_blank" rel="noopener">AREX fares ↗</a><a href="https://news.seoul.go.kr/traffic/archives/510651" target="_blank" rel="noopener">Seoul transit cards ↗</a></p>
             </div>
-            <p class="fine">Road distance is a real driving distance (OSRM, not straight-line). Fares use Seoul’s published 2026 medium-taxi meter: ₩4,800 to 1.6 km, then ₩100 per 131 m and ₩100 per 30 s in slow traffic. Night meters are already raised: ₩5,800 / ₩6,700 base and ₩120 / ₩140 per 131 m. Subway is ₩1,550 to 10 km; city bus ₩1,500. This is an estimate, not a quote.</p>
+            <p class="fine">Distances are real road distances — pre-computed between the shortlist stops, and calculated on demand with OpenStreetMap OSRM for any address you type (straight-line estimate if that fails). Fares use Seoul’s published 2026 medium-taxi meter: ₩4,800 to 1.6 km, then ₩100 per 131 m and ₩100 per 30 s in slow traffic. Night meters are already raised: ₩5,800 / ₩6,700 base and ₩120 / ₩140 per 131 m. Subway is ₩1,550 to 10 km; city bus ₩1,500. This is an estimate, not a quote.</p>
           </form>
           <div class="rt-out" id="routeOut" aria-live="polite"><noscript>Choose two points to see distance, subway route and taxi fare.</noscript></div>
         </div>
@@ -2116,6 +2292,12 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
               <option value="여기서 세워 주세요">Please stop here</option>
               <option value="카드로 결제할게요">I'll pay by card</option>
             </select>
+            <div class="fare-row">
+              <label for="fareLow"><span>Expected fare range</span><input id="fareLow" type="text" inputmode="numeric" autocomplete="off" placeholder="6,000" data-auto="1"></label>
+              <span class="fare-row__dash" aria-hidden="true">~</span>
+              <label for="fareHigh"><span>&nbsp;</span><input id="fareHigh" type="text" inputmode="numeric" autocomplete="off" placeholder="8,500" data-auto="1"></label>
+            </div>
+            <p class="fare-hint">Filled in automatically when you calculate a route above. You can edit it. <button type="button" class="fare-reset" id="fareReset">Use calculator</button></p>
           </div>
 
           <div class="gen-panel" id="panelAllergy" role="tabpanel" aria-labelledby="tabAllergy" hidden>
@@ -2141,6 +2323,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
             <p class="preview__top" id="cardTop">택시 기사님께</p>
             <p class="preview__main" id="cardMain">성수역 3번 출구</p>
             <p class="preview__sub" id="cardSub">Please take me to this address · Show this to the driver</p>
+            <p class="preview__fare" id="cardFare" hidden></p>
           </div>
 
           <div class="gen-actions">
@@ -2300,6 +2483,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
   <p class="k" id="showTop">택시 기사님께</p>
   <p class="m" id="showMain">성수역 3번 출구</p>
   <p class="s" id="showSub">Please take me to this address</p>
+  <p class="show-fare" id="showFare" hidden></p>
   <p class="s" style="font-size:10px;opacity:.6">Tap anywhere to close</p>
 </div>
 
@@ -2313,53 +2497,85 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
 
   /* ---------- days-left chips ---------- */
   var MONTH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TODAY_N = (function () { var d = new Date(Date.now() + 9 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000; })();
+  function ymdNum(v) { var p = String(v).split('-'); return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000; }
   $$('.card').forEach(function (card) {
     var chip = card.querySelector('.dchip');
     var end = card.getAttribute('data-end');
     var start = card.getAttribute('data-start');
     if (!chip) return;
     if (start) {
-      var sDate = new Date(start + 'T00:00:00+09:00');
-      var daysTo = Math.ceil((sDate.getTime() - Date.now()) / 86400000);
-      if (daysTo > 0) {
-        chip.textContent = 'Opens ' + MONTH[sDate.getMonth()] + ' ' + sDate.getDate() + ' · D-' + daysTo;
+      var ds = ymdNum(start) - TODAY_N;
+      if (ds > 0) {
+        var sd = new Date(start + 'T00:00:00+09:00');
+        chip.textContent = 'Opens ' + MONTH[sd.getMonth()] + ' ' + sd.getDate() + ' · D-' + ds;
         chip.classList.add('is-soon');
         return;
       }
     }
-    if (!end) { chip.textContent = 'Open daily'; chip.classList.add('is-open'); return; }
-    var endDate = new Date(end + 'T23:59:59+09:00');
-    var days = Math.ceil((endDate.getTime() - Date.now()) / 86400000);
-    var d = new Date(end + 'T00:00:00+09:00');
-    var label = MONTH[d.getMonth()] + ' ' + d.getDate();
-    if (days < 0) { chip.textContent = 'Ended'; chip.classList.add('is-ended'); }
-    else if (days === 0) { chip.textContent = 'Ends today'; chip.classList.add('is-urgent'); }
-    else if (days <= 7) { chip.textContent = 'D-' + days; chip.classList.add('is-urgent'); }
-    else { chip.textContent = label + ' · D-' + days; }
+    if (!end) { chip.textContent = 'Ongoing'; chip.classList.add('is-open'); return; }
+    var de = ymdNum(end) - TODAY_N;
+    var ed = new Date(end + 'T00:00:00+09:00');
+    var label = MONTH[ed.getMonth()] + ' ' + ed.getDate();
+    if (de < 0) { chip.textContent = 'Ended'; chip.classList.add('is-ended'); }
+    else if (de === 0) { chip.textContent = 'Ends today'; chip.classList.add('is-urgent'); }
+    else if (de <= 7) { chip.textContent = 'D-' + de; chip.classList.add('is-urgent'); }
+    else { chip.textContent = label + ' · D-' + de; }
   });
 
-  /* ---------- filter ---------- */
-  var FILTER_LABEL = { all: 'all', popup: 'pop-ups', shopping: 'k-shopping', cafe: 'cafés & food' };
-  var filterBtns = $$('.filters .filter');
+  /* ---------- feed filter: sort + area ---------- */
+  var AREA_LABEL = { all: 'all', myeongdong: 'Myeongdong', yeouido: 'Yeouido', hongdae: 'Hongdae', seongsu: 'Seongsu' };
+  var SORT_LABEL = { new: 'latest', hot: 'popular' };
+  var sortBtns = $$('[data-sort]');
+  var areaBtns = $$('[data-area]');
   var cards = $$('.feed .card');
+  var feedGrid = $('#feedGrid');
   var countEl = $('#feedCount');
-  var filterEl = $('#feedFilter');
+  var areaEl = $('#feedFilter');
+  var sortEl = $('#feedSortLabel');
   var emptyEl = $('#feedEmpty');
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-filter');
-      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      var shown = 0;
-      cards.forEach(function (card) {
-        var match = f === 'all' || card.getAttribute('data-cat') === f;
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      countEl.textContent = String(shown);
-      filterEl.textContent = FILTER_LABEL[f] || f;
-      emptyEl.hidden = shown !== 0;
-    });
+  var feedArea = 'all', feedSort = 'new';
+
+  function areaCount(a) {
+    if (a === 'all') return cards.length;
+    return cards.filter(function (c) { return c.getAttribute('data-area') === a; }).length;
+  }
+  areaBtns.forEach(function (b) {
+    var cnt = b.querySelector('.filter__count');
+    if (cnt) cnt.textContent = String(areaCount(b.getAttribute('data-area')));
   });
+
+  function applyFeed() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = feedArea === 'all' || card.getAttribute('data-area') === feedArea;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    var ordered = cards.slice().sort(function (a, b) {
+      if (feedSort === 'hot') {
+        return (Number(b.getAttribute('data-score')) || 0) - (Number(a.getAttribute('data-score')) || 0);
+      }
+      return String(b.getAttribute('data-new') || '').localeCompare(String(a.getAttribute('data-new') || ''));
+    });
+    ordered.forEach(function (c) { feedGrid.appendChild(c); });
+    countEl.textContent = String(shown);
+    areaEl.textContent = AREA_LABEL[feedArea] || feedArea;
+    if (sortEl) sortEl.textContent = SORT_LABEL[feedSort] || feedSort;
+    emptyEl.hidden = shown !== 0;
+    emptyEl.textContent = feedArea === 'myeongdong'
+      ? 'No Myeongdong pick yet — see Seongsu, Hongdae or Yeouido.'
+      : 'Nothing in this area yet — pick another one.';
+    sortBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sort') === feedSort)); });
+    areaBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === feedArea)); });
+  }
+  sortBtns.forEach(function (b) {
+    b.addEventListener('click', function () { feedSort = b.getAttribute('data-sort'); applyFeed(); });
+  });
+  areaBtns.forEach(function (b) {
+    b.addEventListener('click', function () { feedArea = b.getAttribute('data-area'); applyFeed(); });
+  });
+  if (cards.length) applyFeed();
 
   /* ---------- reveal on scroll ---------- */
   var reveals = $$('.reveal');
@@ -2479,6 +2695,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
     severe: false,
     custom: ''
   };
+  state.lastRange = null;
   var cardTop = $('#cardTop'), cardMain = $('#cardMain'), cardSub = $('#cardSub');
   var destInput = $('#dest'), phraseSel = $('#taxiPhrase'), customInput = $('#customText');
   var previewCard = $('#previewCard');
@@ -2522,11 +2739,13 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
       '카드로 결제할게요': "I'll pay by card"
     };
     state.phraseEn = map[state.phrase] || '';
+    var ft = fareText();
     return {
       top: '택시 기사님께',
       main: state.dest,
-      sub: state.phraseEn + ' · Show this to the driver',
-      ko: state.phrase + '\n' + state.dest
+      sub: state.phraseEn + ' · Show this to the driver' + (ft ? ' · ' + ft : ''),
+      fare: ft,
+      ko: state.phrase + '\n' + state.dest + (ft ? '\n' + ft : '')
     };
   }
   function currentCard() {
@@ -2547,6 +2766,10 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
     $('#showMain').textContent = c.main;
     $('#showMain').classList.toggle('is-long', long);
     $('#showSub').textContent = c.sub;
+    var cf = $('#cardFare');
+    if (cf) { cf.textContent = c.fare || ''; cf.hidden = !c.fare; }
+    var sf = $('#showFare');
+    if (sf) { sf.textContent = c.fare || ''; sf.hidden = !c.fare; }
   }
   function setMode(mode) {
     state.mode = mode;
@@ -2964,6 +3187,274 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
 
   function isAirport(id) { return id === 'icn1' || id === 'icn2'; }
 
+  /* ============================================================
+     v5 — any-address search (Nominatim) + road distance (OSRM),
+     fare range handed to the Korean card, area filters
+     ============================================================ */
+  var T = {
+    koLines: false,
+    loading: 'Measuring the road distance and route…',
+    geoShort: 'Type at least two characters.',
+    geoSearching: 'Searching for the address…',
+    geoNone: 'No match — try something more specific, such as “Myeongdong Station” or “102 Buheung-ro, Bucheon”.',
+    geoBlocked: 'The free address search is not answering right now. Use the shortlist below, or check a map link for the route.',
+    geoHint: 'Searched on OpenStreetMap, a free public map. If nothing matches, use the shortlist below.',
+    geoPicked: 'Picked',
+    geoClear: 'clear',
+    min: ' min',
+    stops: ' stops',
+    walkTo: 'Walk to',
+    cableTail: ' · then Namsan cable car',
+    bandDay: 'day meter · 04–22',
+    bandN20: 'night · +20% · 22–23 / 02–04',
+    bandN40: 'peak night · +40% · 23–02',
+    byCarNow: 'by car now',
+    byCarLight: 'by car, light traffic',
+    mediumTaxi: 'medium taxi',
+    roadUnit: 'road',
+    subwayWord: 'Subway',
+    transfersFmt: function (n) { return n + ' transfer' + (n > 1 ? 's' : ''); },
+    directWord: 'direct',
+    tollWord: 'Toll',
+    tollBig: function (lo, hi, toll) { return 'Meter ' + lo + '–' + hi + ' + toll ' + toll; },
+    taxiTitle: 'Taxi · metered',
+    meterWord: 'meter',
+    subwayTitle: 'Subway route',
+    sameStop: 'Same point — walk, or pick a different destination.',
+    noStation: 'The nearest subway station is more than 2.5 km away, so the subway route is left out — check the map links above.',
+    transitNote: function (fare, min) { return fare + ' with a T-money card · about ' + min + ' min door to door · transfers inside 30 min count as one ride. Climate Card day pass from ₩5,000 if you ride 4+ times.'; },
+    expressNote: 'AREX Express (non-stop) ₩13,000 · 43 min to Seoul Station — separate ticket.',
+    busPrefix: 'Bus alternative: ',
+    linkNaverTransit: 'Naver · transit ↗',
+    linkKakaoTransit: 'Kakao · transit ↗',
+    linkGoogle: 'Google Maps · route ↗',
+    linkNaverCar: 'Naver · drive ↗',
+    linkKakaoCar: 'Kakao · drive ↗',
+    googleNote: 'Google Maps has limited transit coverage in Korea — use it for distance and walking, and Naver or Kakao above for transit.',
+    airportNote: 'Airport route: the driver should use the official stand and the meter. Toll ₩3,200 is yours; the alternative Incheon Bridge is ₩2,000. There is no out-of-city surcharge between Incheon Airport and Seoul.',
+    srcLabel: function (src, km) {
+      if (src === 'matrix') return 'Distance: a pre-computed road distance (' + km.toFixed(1) + ' km). Fares are estimates on Seoul’s 2026 meter.';
+      if (src === 'osrm') return 'Distance: a real road distance from OpenStreetMap OSRM (' + km.toFixed(1) + ' km). Fares are estimates on Seoul’s 2026 meter.';
+      return 'Distance: the road service did not answer, so this is straight-line distance × 1.32 (' + km.toFixed(1) + ' km). It can differ from the real drive.';
+    },
+    dlx: function (lo, hi) {
+      return 'Deluxe (모범) ' + lo + '–' + hi + ' · black deluxe sedan, same meter rules raised (₩7,000 base / 3 km). International Taxi is Seoul’s official foreign-language service: a fixed airport zone fare of ₩75,000 to Hongdae (Zone B) or ₩85,000 to central Seoul (Zone C), tolls included and no night surcharge. Book 48 hours ahead at intltaxi.co.kr or use the T1 4C / T2 3C desk.';
+    },
+    tollNote: function (toll) {
+      return 'Toll ' + toll + ' is extra (Yeongjong Bridge), paid by the passenger. Ask for the receipt: since Dec 2025 Seoul receipts print meter and toll separately in English.';
+    },
+    tips: function (toll) {
+      return [
+        'The meter starts at ' + (RT_BAND === 'day' ? '₩4,800' : (RT_BAND === 'n20' ? '₩5,800' : '₩6,700')) + '. If it starts higher or the driver proposes a flat price, take another taxi.',
+        'Night rates are already inside the meter: +20% at 22–23 and 02–04, +40% at 23–02.',
+        toll ? 'Toll is separate and yours: ₩3,200 via Yeongjong Bridge (the usual route) or ₩2,000 via Incheon Bridge.' : 'Traffic is the wildcard: the meter adds ₩100 every 30 seconds below 15.7 km/h. The upper number is a busy-traffic estimate, not a quote.',
+        'Bus instead? City bus ₩1,500, village bus ₩1,200; a T-money transfer within 30 min (60 min between 21:00 and 07:00) counts as one ride.',
+        'Call with Kakao T or Uber — the app’s estimate is not binding, the meter is. Overcharged? Keep the receipt and call 120 (Dasan Call Center, foreign languages) or 112.'
+      ];
+    },
+    farePrefix: 'Est.',
+    showDriver: ' · show this to the driver',
+    setDest: ' set as destination',
+    nowLabel: 'Now',
+    nowMorning: 'morning rush — the subway is faster towards Gangnam, Jongno and Seongsu.',
+    nowEvening: 'evening rush — the same stretches jam again.',
+    nowWeekend: 'weekend midday — taxis queue long in Seongsu, Hongdae and Myeongdong.',
+    nowNight: 'late night — the meter adds the night surcharge (+40% 23:00–02:00).',
+    nowClear: 'usually a clear stretch of the day.'
+  };
+
+  var rtPick = { from: null, to: null };
+  var RT_CACHE = {};
+  var RT_LAST = null;
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function haversine(a, b) {
+    var R = 6371;
+    var dLat = (b.lat - a.lat) * Math.PI / 180;
+    var dLon = (b.lon - a.lon) * Math.PI / 180;
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function nearestHub(pt) {
+    var best = null;
+    Object.keys(RT_HUBS).forEach(function (id) {
+      var h = RT_HUBS[id];
+      var d = haversine(pt, { lat: h.y, lon: h.x });
+      if (!best || d < best.km) best = { id: id, km: d, hub: h };
+    });
+    return best;
+  }
+
+  function canTransit(e) { return !!(e && (e.id || (e.near && e.near.km <= 2.5))); }
+
+  function airportIdOf(e) {
+    if (!e) return null;
+    if (e.id && isAirport(e.id)) return e.id;
+    var ids = ['icn1', 'icn2', 'gimpo'];
+    for (var i = 0; i < ids.length; i++) {
+      var h = RT_HUBS[ids[i]];
+      if (haversine(e, { lat: h.y, lon: h.x }) < 3) return ids[i];
+    }
+    return null;
+  }
+
+  function hubEndpoint(id) {
+    var h = RT_HUBS[id];
+    if (!h) return null;
+    return { id: id, lat: h.y, lon: h.x, x: h.x, y: h.y, label: h.en, ko: h.ko, st: h.st, walk: h.walk, cable: !!h.cable };
+  }
+
+  function pointEndpoint(pt) {
+    var n = nearestHub(pt);
+    return {
+      id: null, lat: pt.lat, lon: pt.lon, x: pt.lon, y: pt.lat,
+      label: pt.label, ko: pt.label,
+      st: n.hub.st, walk: Math.min(30, Math.round(n.km * 13) + 2), near: n
+    };
+  }
+
+  function osrmRoute(a, b) {
+    var key = [a.lat.toFixed(4), a.lon.toFixed(4), b.lat.toFixed(4), b.lon.toFixed(4)].join('|');
+    if (RT_CACHE[key]) return Promise.resolve(RT_CACHE[key]);
+    var url = 'https://router.project-osrm.org/route/v1/driving/' + a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=false';
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('osrm ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j.routes || !j.routes.length) throw new Error('no route');
+      var out = { km: j.routes[0].distance / 1000, min: j.routes[0].duration / 60, src: 'osrm' };
+      RT_CACHE[key] = out;
+      return out;
+    });
+  }
+
+  function geocode(q) {
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko,en&countrycodes=kr&q=' + encodeURIComponent(q);
+    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('geocode ' + r.status);
+      return r.json();
+    }).then(function (rows) {
+      return (rows || []).map(function (r) {
+        var full = r.display_name || '';
+        var parts = full.split(',');
+        var name = (r.name || parts[0] || '').trim();
+        var addr = parts.slice(1).join(',').trim();
+        return { name: name, addr: addr, lat: parseFloat(r.lat), lon: parseFloat(r.lon) };
+      }).filter(function (r) { return !isNaN(r.lat) && !isNaN(r.lon); });
+    });
+  }
+
+  function setStatus(msg) {
+    var el = $('#geoStatus');
+    if (el) el.textContent = msg;
+  }
+
+  function showPicked(side, name) {
+    var el = $('#' + side + 'Picked');
+    if (!el) return;
+    el.hidden = false;
+    el.innerHTML = '<b>' + T.geoPicked + '</b>' + escapeHtml(name) +
+      ' <button type="button" class="x" data-clear="' + side + '">' + T.geoClear + '</button>';
+  }
+
+  function clearPicked(side) {
+    var el = $('#' + side + 'Picked');
+    if (el) { el.hidden = true; el.innerHTML = ''; }
+    var inp = $('#' + side + 'Query');
+    if (inp) inp.value = '';
+  }
+
+  function fareText() {
+    var lo = $('#fareLow'), hi = $('#fareHigh');
+    if (!lo || !hi) return '';
+    var a = String(lo.value || '').replace(/[^\d]/g, '');
+    var b = String(hi.value || '').replace(/[^\d]/g, '');
+    if (!a && !b) return '';
+    if (a && b) return T.farePrefix + ' ₩' + nf.format(Number(a)) + ' ~ ₩' + nf.format(Number(b));
+    return T.farePrefix + ' ₩' + nf.format(Number(a || b));
+  }
+
+  function applyFare(range) {
+    state.lastRange = range;
+    var lo = $('#fareLow'), hi = $('#fareHigh');
+    if (!lo || !hi) return;
+    if (lo.getAttribute('data-auto') !== '0') lo.value = nf.format(range.low);
+    if (hi.getAttribute('data-auto') !== '0') hi.value = nf.format(range.high);
+    renderCard();
+  }
+
+  function bindFinder(side) {
+    var input = $('#' + side + 'Query');
+    var list = $('#' + side + 'Results');
+    var btn = $('#' + side + 'Find');
+    if (!input || !list || !btn) return;
+    function clearList() { list.innerHTML = ''; list.hidden = true; }
+    function run() {
+      var q = input.value.trim();
+      if (q.length < 2) { setStatus(T.geoShort); return; }
+      setStatus(T.geoSearching);
+      clearList();
+      geocode(q).then(function (rows) {
+        if (!rows.length) { setStatus(T.geoNone); return; }
+        setStatus(T.geoHint);
+        list.innerHTML = rows.map(function (r, i) {
+          return '<li><button type="button" data-i="' + i + '">' + escapeHtml(r.name) +
+            '<span>' + escapeHtml(r.addr) + '</span></button></li>';
+        }).join('');
+        list.hidden = false;
+        Array.prototype.forEach.call(list.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            var r = rows[Number(b.getAttribute('data-i'))];
+            rtPick[side] = pointEndpoint({ lat: r.lat, lon: r.lon, label: r.name });
+            input.value = r.name;
+            showPicked(side, r.name);
+            clearList();
+            setStatus(T.geoHint);
+            renderRoute();
+          });
+        });
+      }).catch(function () { setStatus(T.geoBlocked); });
+    }
+    btn.addEventListener('click', run);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); run(); }
+    });
+  }
+  bindFinder('from');
+  bindFinder('to');
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-clear]') : null;
+    if (!b) return;
+    var side = b.getAttribute('data-clear');
+    rtPick[side] = null;
+    clearPicked(side);
+    renderRoute();
+  });
+
+  function renderNow() {
+    var el = $('#rtNow');
+    if (!el) return;
+    var d = new Date(Date.now() + 9 * 3600000);
+    var wd = d.getUTCDay(), h = d.getUTCHours(), mi = d.getUTCMinutes();
+    var mins = h * 60 + mi;
+    var txt, weekend = (wd === 0 || wd === 6);
+    if (!weekend && mins >= 480 && mins <= 570) txt = T.nowMorning;
+    else if (!weekend && mins >= 1080 && mins <= 1200) txt = T.nowEvening;
+    else if (weekend && mins >= 840 && mins <= 1140) txt = T.nowWeekend;
+    else if (mins >= 1380 || mins <= 240) txt = T.nowNight;
+    else txt = T.nowClear;
+    el.textContent = T.nowLabel + ' ' + ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2) + ' — ' + txt;
+  }
+
+
   function taxiRange(km, band, deluxe, airport) {
     var r = (deluxe ? RT_DELUXE : RT_RATE)[band];
     var fare = r.base + (km > r.baseKm ? Math.ceil((km - r.baseKm) / r.step) * r.per : 0);
@@ -2971,129 +3462,152 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
     return { low: r100(fare), high: r100(fare * (1 + cong)) };
   }
 
-  function renderRoute() {
-    var fromId = fromSel.value, toId = toSel.value;
-    var A = RT_HUBS[fromId], B = RT_HUBS[toId];
-    if (!A || !B) return;
-    var ai = RT_ORDER.indexOf(fromId), bi = RT_ORDER.indexOf(toId);
-    var km = RT_DIST[ai][bi];
-    var dur = RT_DUR[ai][bi];
-    var airport = isAirport(fromId) || isAirport(toId);
-    var same = fromId === toId || A.st === B.st;
+  var lineName = T.koLines ? lineKo : function (n) { return n; };
 
+  function paintRoute(A, B, km, durBase, src) {
+    var same = (A.id && B.id) ? (A.id === B.id) : (haversine(A, B) < 0.05);
+    var af = airportIdOf(A), at = airportIdOf(B);
+    var airport = !!(af || at);
     var taxi = taxiRange(km, RT_BAND, false, airport);
     var dx = taxiRange(km, RT_BAND, true, airport);
-    var toll = (!same && airport && !(isAirport(fromId) && isAirport(toId))) ? 3200 : 0;
-    var roadLow = Math.max(4, Math.round(dur * (airport ? 1.02 : 1.06)));
+    var toll = (!same && airport) ? 3200 : 0;
+    var roadLow = Math.max(4, Math.round(durBase * (airport ? 1.02 : 1.06)));
     var roadFactor = RT_BAND === 'day' ? (airport ? 1.16 : 1.38) : (RT_BAND === 'n40' ? 1.10 : 1.16);
-    var roadHigh = Math.max(roadLow + 4, Math.round(dur * roadFactor * 1.08));
+    var roadHigh = Math.max(roadLow + 4, Math.round(durBase * roadFactor * 1.08));
 
-    var transit = same ? null : findRoute(A.st, B.st);
+    var canTr = canTransit(A) && canTransit(B);
+    var transit = (!same && canTr) ? findRoute(A.st, B.st) : null;
     var legs = transit ? routeLegs(transit.edges) : [];
     var isArx = legs.some(function (l) { return l.line === 'AREX'; });
     var transfers = Math.max(0, legs.length - 1);
-    var walk = A.walk + B.walk + (same ? 0 : 3);
+    var walk = canTr ? (A.walk + B.walk + (same ? 0 : 3)) : 0;
     var tMin = transit ? Math.round(transit.minutes + walk) : 0;
-    var fare = 0;
-    if (same) {
-      fare = 0;
-    } else if (airport && (fromId === 'icn1' || toId === 'icn1') && (fromId === 'icn2' || toId === 'icn2')) {
-      fare = 1200;
-    } else if (airport && isArx) {
-      var firstArx = null, lastArx = null;
-      for (var li = 0; li < legs.length; li++) {
-        if (legs[li].line === 'AREX') { if (!firstArx) firstArx = legs[li]; lastArx = legs[li]; }
-      }
-      var board = firstArx ? firstArx.from : '서울역';
-      var t2 = (toId === 'icn2' || fromId === 'icn2');
-      if (board === '인천공항2터미널') fare = 5350;
-      else if (board === '인천공항1터미널') fare = 4750;
-      else if (AREX_FARE[board]) fare = t2 ? AREX_FARE[board][1] : AREX_FARE[board][0];
-      else fare = t2 ? 5550 : 4950;
-      if (AREX_FARE[board] && A.st !== board) fare += 500;
-      if (lastArx && lastArx.to !== B.st && B.st !== '서울역') fare += 200;
-    } else {
-      var tkm = transit ? transit.km : 0;
-      fare = 1550 + Math.max(0, Math.ceil((tkm - 10) / 5)) * 100;
-    }
-    fare = Math.round(fare / 50) * 50;
 
-    var bandLabel = RT_BAND === 'day' ? 'day meter · 04–22' : (RT_BAND === 'n20' ? 'night · +20% · 22–23 / 02–04' : 'peak night · +40% · 23–02');
-    var tLabel = transit ? (RT_BAND === 'day' ? 'by car now' : 'by car, light traffic') : '—';
-    var note = '';
+    var fare = 0;
+    if (transit) {
+      if (airport && af === 'icn1' && at === 'icn2') fare = 1200;
+      else if (airport && af === 'icn2' && at === 'icn1') fare = 1200;
+      else if (airport && isArx) {
+        var firstArx = null, lastArx = null;
+        legs.forEach(function (l) { if (l.line === 'AREX') { if (!firstArx) firstArx = l; lastArx = l; } });
+        var board = firstArx ? firstArx.from : '서울역';
+        var t2 = (at === 'icn2' || af === 'icn2');
+        if (board === '인천공항2터미널') fare = 5350;
+        else if (board === '인천공항1터미널') fare = 4750;
+        else if (AREX_FARE[board]) fare = t2 ? AREX_FARE[board][1] : AREX_FARE[board][0];
+        else fare = t2 ? 5550 : 4950;
+        if (AREX_FARE[board] && A.st !== board) fare += 500;
+        if (lastArx && lastArx.to !== B.st && B.st !== '서울역') fare += 200;
+      } else {
+        fare = 1550 + Math.max(0, Math.ceil((transit.km - 10) / 5)) * 100;
+      }
+      fare = Math.round(fare / 50) * 50;
+    }
+
+    var bandLabel = RT_BAND === 'day' ? T.bandDay : (RT_BAND === 'n20' ? T.bandN20 : T.bandN40);
+    var tLabel = RT_BAND === 'day' ? T.byCarNow : T.byCarLight;
 
     var steps = '';
-    steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>Walk to ' + A.st + '</b><span>' + A.walk + ' min' + (A.cable ? ' · then Namsan cable car' : '') + '</span></div></li>';
-    legs.forEach(function (leg) {
-      steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:' + leg.color + '"></span><div>' +
-        '<b><span class="rt-tag" style="--line-c:' + leg.color + '">' + leg.line + '</span>' + leg.from + ' → ' + leg.to + '</b>' +
-        '<span>' + leg.stops + ' stop' + (leg.stops > 1 ? 's' : '') + ' · ' + Math.round(leg.t) + ' min</span></div></li>';
-    });
-    if (!same) steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>Walk to ' + B.en + '</b><span>' + B.walk + ' min</span></div></li>';
-
-    if (airport) {
-      note = '<p class="rt-alert">Airport route: the driver should use the official stand and the meter. Toll ₩3,200 is yours; the alternative Incheon Bridge is ₩2,000. There is no out-of-city surcharge between Incheon Airport and Seoul.</p>';
+    if (transit) {
+      steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + T.walkTo + ' ' + A.st + '</b><span>' + A.walk + T.min + (A.cable ? T.cableTail : '') + '</span></div></li>';
+      legs.forEach(function (leg) {
+        steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:' + leg.color + '"></span><div>' +
+          '<b><span class="rt-tag" style="--line-c:' + leg.color + '">' + lineName(leg.line) + '</span>' + leg.from + ' → ' + leg.to + '</b>' +
+          '<span>' + leg.stops + T.stops + ' · ' + Math.round(leg.t) + T.min + '</span></div></li>';
+      });
+      steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + T.walkTo + ' ' + B.label + '</b><span>' + B.walk + T.min + '</span></div></li>';
     }
 
-    var bus = busAlt(fromId, toId);
-    var busLine = bus ? '<p class="rt-sub">Bus alternative: ' + bus + '</p>' : '';
-    var expressLine = (isArx && (fromId === 'seoul' || toId === 'seoul')) ? '<p class="rt-sub">AREX Express (non-stop) ₩13,000 · 43 min to Seoul Station — separate ticket.</p>' : '';
-
-    var dlxLine = 'Deluxe (모범) ' + nfWon(dx.low) + '–' + nfWon(dx.high) + ' · black deluxe sedan, same meter rules raised (₩7,000 base / 3 km). International Taxi is Seoul’s official foreign-language service: a fixed airport zone fare of ₩75,000 to Hongdae (Zone B) or ₩85,000 to central Seoul (Zone C), tolls included and no night surcharge. Book 48 hours ahead at intltaxi.co.kr or use the T1 4C / T2 3C desk.';
+    var bus = (A.id && B.id) ? busAlt(A.id, B.id) : '';
+    var expressLine = (isArx && ((A.id === 'seoul') || (B.id === 'seoul'))) ? '<p class="rt-sub">' + T.expressNote + '</p>' : '';
+    var dlxLine = T.dlx(nfWon(dx.low), nfWon(dx.high));
 
     var naverTransit = 'https://map.naver.com/p/directions/' + A.x + ',' + A.y + ',' + encodeURIComponent(A.ko) + '/' + B.x + ',' + B.y + ',' + encodeURIComponent(B.ko) + '/-/transit';
     var naverCar = 'https://map.naver.com/p/directions/' + A.x + ',' + A.y + ',' + encodeURIComponent(A.ko) + '/' + B.x + ',' + B.y + ',' + encodeURIComponent(B.ko) + '/-/car';
     var kakaoTransit = 'https://map.kakao.com/?sX=' + A.x + '&sY=' + A.y + '&sName=' + encodeURIComponent(A.ko) + '&eX=' + B.x + '&eY=' + B.y + '&eName=' + encodeURIComponent(B.ko) + '&by=transit';
     var kakaoCar = 'https://map.kakao.com/?sX=' + A.x + '&sY=' + A.y + '&sName=' + encodeURIComponent(A.ko) + '&eX=' + B.x + '&eY=' + B.y + '&eName=' + encodeURIComponent(B.ko) + '&by=car';
+    var gDir = 'https://www.google.com/maps/dir/?api=1&origin=' + A.lat + ',' + A.lon + '&destination=' + B.lat + ',' + B.lon + '&travelmode=transit';
 
     var html = '';
-    html += '<p class="rt-place"><b>' + A.en + '</b><i></i><b>' + B.en + '</b></p>';
-    html += '<p class="rt-big">' + nfWon(taxi.low + toll) + '–' + nfWon(taxi.high + toll) + '<small>medium taxi</small></p>';
-    html += '<p class="rt-bigsub">' + (toll ? 'Meter ' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + ' + toll ' + nfWon(toll) + ' · ' : '') + bandLabel + '.</p>';
+    html += '<p class="rt-place"><b>' + A.label + '</b><i></i><b>' + B.label + '</b></p>';
+    html += '<p class="rt-big">' + nfWon(taxi.low + toll) + '–' + nfWon(taxi.high + toll) + '<small>' + T.mediumTaxi + '</small></p>';
+    html += '<p class="rt-bigsub">' + (toll ? T.tollBig(nfWon(taxi.low), nfWon(taxi.high), nfWon(toll)) + ' · ' : '') + bandLabel + '.</p>';
     html += '<div class="rt-chips">';
-    html += '<span class="rt-chip"><b>' + km.toFixed(1) + ' km</b> road</span>';
-    html += '<span class="rt-chip"><b>' + roadLow + '–' + roadHigh + ' min</b> ' + tLabel + '</span>';
-    if (!same) html += '<span class="rt-chip">Subway <b>≈ ' + tMin + ' min</b>' + (transfers ? ' · ' + transfers + ' transfer' + (transfers > 1 ? 's' : '') : ' · direct') + '</span>';
-    if (!same) html += '<span class="rt-chip">T-money <b>' + nfWon(fare) + '</b></span>';
-    if (toll) html += '<span class="rt-chip rt-chip--toll">Toll <b>' + nfWon(toll) + '</b></span>';
+    html += '<span class="rt-chip"><b>' + km.toFixed(1) + ' km</b> ' + T.roadUnit + '</span>';
+    html += '<span class="rt-chip"><b>' + roadLow + '–' + roadHigh + T.min + '</b> ' + tLabel + '</span>';
+    if (transit) html += '<span class="rt-chip">' + T.subwayWord + ' <b>≈ ' + tMin + T.min + '</b>' + (transfers ? ' · ' + T.transfersFmt(transfers) : ' · ' + T.directWord) + '</span>';
+    if (transit && fare) html += '<span class="rt-chip">T-money <b>' + nfWon(fare) + '</b></span>';
+    if (toll) html += '<span class="rt-chip rt-chip--toll">' + T.tollWord + ' <b>' + nfWon(toll) + '</b></span>';
     html += '</div>';
 
     html += '<div class="rt-cols">';
-    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg>Taxi · metered</h4>' +
-      '<p class="rt-taxi-num">' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + '<span> meter</span></p>' +
+    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg>' + T.taxiTitle + '</h4>' +
+      '<p class="rt-taxi-num">' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + '<span> ' + T.meterWord + '</span></p>' +
       '<p class="rt-sub">' + dlxLine + '</p>' +
-      (toll ? '<p class="rt-sub">Toll ' + nfWon(toll) + ' is extra (Yeongjong Bridge), paid by the passenger. Ask for the receipt: since Dec 2025 Seoul receipts print meter and toll separately in English.</p>' : '') +
+      (toll ? '<p class="rt-sub">' + T.tollNote(nfWon(toll)) + '</p>' : '') +
       '</div>';
-    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l-2 2M16 20l2 2M8 8h.01M12 8h.01"/></svg>Subway route</h4>';
+    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l-2 2M16 20l2 2M8 8h.01M12 8h.01"/></svg>' + T.subwayTitle + '</h4>';
     if (same) {
-      html += '<p class="rt-main">Same stop — walk, or pick a different destination.</p>';
+      html += '<p class="rt-main">' + T.sameStop + '</p>';
+    } else if (!transit) {
+      html += '<p class="rt-main">' + T.noStation + '</p>';
     } else {
       html += '<ul class="rt-route">' + steps + '</ul>';
-      html += '<p class="rt-sub">' + nfWon(fare) + ' with a T-money card · about ' + tMin + ' min door to door · transfers inside 30 min count as one ride. Climate Card day pass from ₩5,000 if you ride 4+ times.</p>';
-      html += expressLine + busLine;
+      html += '<p class="rt-sub">' + T.transitNote(nfWon(fare), tMin) + '</p>';
+      html += expressLine + (bus ? '<p class="rt-sub">' + T.busPrefix + bus + '</p>' : '');
     }
     html += '</div></div>';
 
     html += '<div class="rt-links">' +
-      '<a class="rt-link rt-link--naver" href="' + naverTransit + '" target="_blank" rel="noopener">Naver · transit ↗</a>' +
-      '<a class="rt-link rt-link--kakao" href="' + kakaoTransit + '" target="_blank" rel="noopener">Kakao · transit ↗</a>' +
-      '<a class="rt-link" href="' + naverCar + '" target="_blank" rel="noopener">Naver · drive ↗</a>' +
-      '<a class="rt-link" href="' + kakaoCar + '" target="_blank" rel="noopener">Kakao · drive ↗</a>' +
+      '<a class="rt-link rt-link--naver" href="' + naverTransit + '" target="_blank" rel="noopener">' + T.linkNaverTransit + '</a>' +
+      '<a class="rt-link rt-link--kakao" href="' + kakaoTransit + '" target="_blank" rel="noopener">' + T.linkKakaoTransit + '</a>' +
+      '<a class="rt-link rt-link--google" href="' + gDir + '" target="_blank" rel="noopener">' + T.linkGoogle + '</a>' +
+      '<a class="rt-link" href="' + naverCar + '" target="_blank" rel="noopener">' + T.linkNaverCar + '</a>' +
+      '<a class="rt-link" href="' + kakaoCar + '" target="_blank" rel="noopener">' + T.linkKakaoCar + '</a>' +
       '</div>';
+    html += '<p class="rt-gnote">' + T.googleNote + '</p>';
 
-    if (note) html += note;
+    if (airport) html += '<p class="rt-alert">' + T.airportNote + '</p>';
 
-    html += '<ul class="rt-tips">' +
-      '<li>The meter starts at ' + (RT_BAND === 'day' ? '₩4,800' : (RT_BAND === 'n20' ? '₩5,800' : '₩6,700')) + '. If it starts higher or the driver proposes a flat price, take another taxi.</li>' +
-      '<li>Night rates are already inside the meter: +20% at 22–23 and 02–04, +40% at 23–02.</li>' +
-      (toll ? '<li>Toll is separate and yours: ₩3,200 via Yeongjong Bridge (the usual route) or ₩2,000 via Incheon Bridge.</li>' : '<li>Traffic is the wildcard: the meter adds ₩100 every 30 seconds below 15.7 km/h. The upper number is a busy-traffic estimate, not a quote.</li>') +
-      '<li>Bus instead? City bus ₩1,500, village bus ₩1,200; a T-money transfer within 30 min (60 min between 21:00 and 07:00) counts as one ride.</li>' +
-      '<li>Call with Kakao T or Uber — the app’s estimate is not binding, the meter is. Overcharged? Keep the receipt and call 120 (Dasan Call Center, foreign languages) or 112.</li>' +
-      '</ul>';
+    html += '<p class="rt-note-src">' + T.srcLabel(src, km) + '</p>';
+
+    html += '<ul class="rt-tips">';
+    T.tips(toll).forEach(function (tip) { html += '<li>' + tip + '</li>'; });
+    html += '</ul>';
 
     $('#routeOut').innerHTML = html;
+
+    if (!same) {
+      var low = Math.round((taxi.low * 0.95) / 100) * 100 + toll;
+      var high = Math.round((taxi.high * 1.12) / 100) * 100 + toll;
+      applyFare({ low: low, high: high });
+    }
   }
 
+  function renderRoute() {
+    if (!fromSel || !toSel) return;
+    var A = rtPick.from || hubEndpoint(fromSel.value);
+    var B = rtPick.to || hubEndpoint(toSel.value);
+    if (!A || !B) return;
+    if (A.id && B.id) {
+      var ai = RT_ORDER.indexOf(A.id), bi = RT_ORDER.indexOf(B.id);
+      if (ai > -1 && bi > -1) {
+        paintRoute(A, B, RT_DIST[ai][bi], RT_DUR[ai][bi], 'matrix');
+        return;
+      }
+    }
+    $('#routeOut').innerHTML = '<div class="rt-loading"><span></span>' + T.loading + '</div>';
+    var token = { A: A, B: B };
+    RT_LAST = token;
+    osrmRoute(A, B).then(function (r) {
+      if (RT_LAST !== token) return;
+      paintRoute(A, B, r.km, r.min, r.src);
+    }).catch(function () {
+      if (RT_LAST !== token) return;
+      var km = haversine(A, B) * 1.32;
+      paintRoute(A, B, km, km / 0.32, 'straight');
+    });
+  }
   var fromSel = $('#fromSel'), toSel = $('#toSel');
   if (fromSel && toSel) {
     fromSel.value = 'icn1';
@@ -3105,28 +3619,67 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
         renderRoute();
       });
     });
-    fromSel.addEventListener('change', renderRoute);
-    toSel.addEventListener('change', renderRoute);
+    fromSel.addEventListener('change', function () { rtPick.from = null; clearPicked('from'); renderRoute(); });
+    toSel.addEventListener('change', function () { rtPick.to = null; clearPicked('to'); renderRoute(); });
     $('#swapBtn').addEventListener('click', function () {
       var a = fromSel.value;
       fromSel.value = toSel.value;
       toSel.value = a;
+      var pf = rtPick.from;
+      rtPick.from = rtPick.to;
+      rtPick.to = pf;
+      if (rtPick.from) showPicked('from', rtPick.from.label); else clearPicked('from');
+      if (rtPick.to) showPicked('to', rtPick.to.label); else clearPicked('to');
       renderRoute();
     });
     $$('.lm-route').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var hub = btn.getAttribute('data-hub');
-        if (!RT_HUBS[hub]) return;
-        toSel.value = hub;
-        if (fromSel.value === hub) fromSel.value = 'seoul';
+        var lat = parseFloat(btn.getAttribute('data-lat'));
+        var lon = parseFloat(btn.getAttribute('data-lon'));
+        var name = btn.getAttribute('data-name') || (RT_HUBS[hub] ? RT_HUBS[hub].en : '');
+        if (!isNaN(lat) && !isNaN(lon)) {
+          if (RT_HUBS[hub]) toSel.value = hub;
+          rtPick.to = pointEndpoint({ lat: lat, lon: lon, label: name });
+          var inp = $('#toQuery');
+          if (inp) inp.value = name;
+          showPicked('to', name);
+        } else if (RT_HUBS[hub]) {
+          rtPick.to = null;
+          toSel.value = hub;
+          clearPicked('to');
+        } else {
+          return;
+        }
         renderRoute();
         document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(RT_HUBS[hub].en + ' set as destination');
+        showToast(name + T.setDest);
       });
     });
+    ['fareLow', 'fareHigh'].forEach(function (id) {
+      var el = $('#' + id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        el.setAttribute('data-auto', '0');
+        var digits = el.value.replace(/[^\d]/g, '');
+        el.value = digits ? nf.format(Number(digits)) : '';
+        renderCard();
+      });
+    });
+    var fareResetEl = $('#fareReset');
+    if (fareResetEl) fareResetEl.addEventListener('click', function () {
+      var lo = $('#fareLow'), hi = $('#fareHigh');
+      if (!lo || !hi || !state.lastRange) return;
+      lo.value = nf.format(state.lastRange.low);
+      hi.value = nf.format(state.lastRange.high);
+      lo.setAttribute('data-auto', '1');
+      hi.setAttribute('data-auto', '1');
+      renderCard();
+    });
+    renderNow();
+    setInterval(renderNow, 60000);
     renderRoute();
   }
-
 })();
 </script>
 </body>

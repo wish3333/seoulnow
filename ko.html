@@ -721,6 +721,59 @@ html[lang="ko"] .topbar,html[lang="ko"] .lbl,html[lang="ko"] .eyebrow,html[lang=
 html[lang="ko"] .lm-ko{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 html[lang="ko"] .card__ko{font-style:normal}
 html[lang="ko"] .display{letter-spacing:-.03em}
+
+/* ---------- v5: address search, fare link, area filters, experiences ---------- */
+.filterbar{display:grid;gap:8px;margin:0 0 10px}
+.filter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-row__label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:650;min-width:28px}
+.filter-row .filter{font-size:11.5px;padding:7px 12px}
+.sort-note{margin:0 0 14px;font-size:10.5px;line-height:1.55;color:var(--faint)}
+.sort-note b{color:var(--ink-2)}
+.rt-find{margin:2px 0 14px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--hanji-2)}
+.rt-find__title{margin:0 0 9px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);font-weight:650}
+.rt-find__title span{display:block;font-size:9.5px;letter-spacing:0;text-transform:none;color:var(--faint);font-weight:500;margin-top:3px;line-height:1.45}
+.rt-find__grid{display:grid;gap:9px}
+.rt-find label{display:block;font-size:9.5px;color:var(--faint);margin-bottom:4px;font-weight:650}
+.rt-find__row{display:flex;gap:5px}
+.rt-find input{flex:1;min-width:0;border:1.5px solid var(--line-2);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
+.rt-find input:focus{outline:0;border-color:var(--celadon);box-shadow:0 0 0 3px var(--celadon-tint)}
+.rt-find__row button{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:8px 11px;font:inherit;font-size:11px;font-weight:650;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.rt-find__row button:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.rt-find__list{list-style:none;margin:5px 0 0;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:190px;overflow:auto}
+.rt-find__list button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 7px;border-radius:7px;cursor:pointer;font:inherit;font-size:11px;line-height:1.4;color:var(--ink-2)}
+.rt-find__list button:hover{background:var(--hanji-2)}
+.rt-find__list button span{display:block;font-size:9.5px;color:var(--faint);margin-top:1px;line-height:1.35}
+.rt-find__picked{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:#2F5D53}
+.rt-find__picked b{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.rt-find__picked .x{border:0;background:none;color:var(--terra-ink);font:inherit;font-size:10px;text-decoration:underline;cursor:pointer;padding:0 2px}
+.rt-find__status{margin:8px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.rt-loading{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);padding:10px 0}
+.rt-loading span{width:12px;height:12px;border:2px solid var(--line-2);border-top-color:var(--celadon);border-radius:50%;animation:v5spin .8s linear infinite;display:inline-block;flex:0 0 auto}
+@keyframes v5spin{to{transform:rotate(360deg)}}
+.rt-note-src{margin:9px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.rt-gnote{margin:7px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.rt-traffic{margin:14px 0 0;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#FBF8F1)}
+.rt-traffic h4{margin:0 0 6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);font-weight:650}
+.rt-traffic__lead{margin:0 0 8px;font-size:10px;line-height:1.6;color:var(--muted)}
+.rt-traffic__list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rt-traffic__list li{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:9.8px;line-height:1.5;color:var(--ink-2)}
+.rt-traffic__list b{color:var(--indigo);font-weight:650;font-size:9.5px}
+.rt-traffic__tip{margin:9px 0 0;font-size:9.8px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line-2);padding-top:8px}
+.rt-traffic__tip b{color:var(--ink-2)}
+.rt-traffic__now{margin:7px 0 0;font-size:10px;font-weight:650;color:#2F5D53}
+@media(max-width:520px){.rt-traffic__list li{grid-template-columns:1fr;gap:1px}}
+.fare-row{display:grid;grid-template-columns:1fr 14px 1fr;gap:6px;align-items:end;margin:3px 0 0}
+.fare-row label{display:block;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:650}
+.fare-row label span{display:block;margin-bottom:4px}
+.fare-row input{width:100%;box-sizing:border-box;border:1.5px solid var(--line-2);border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink);text-align:right}
+.fare-row input:focus{outline:0;border-color:var(--celadon);box-shadow:0 0 0 3px var(--celadon-tint)}
+.fare-row__dash{text-align:center;color:var(--faint);font-size:11px;padding-bottom:9px}
+.fare-hint{margin:5px 0 0;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.fare-hint .fare-reset{border:0;background:none;padding:0;font:inherit;font-size:9.5px;color:#2F5D53;text-decoration:underline;cursor:pointer}
+.preview__fare{margin:5px 0 0;font-family:var(--kr);font-size:11px;font-weight:650;color:var(--gold-ink);letter-spacing:.01em}
+.show-fare{font-family:var(--kr);font-size:clamp(13px,2vw,22px);font-weight:700;color:var(--gold-ink);margin:0;max-width:30ch;line-height:1.4}
+.lm-card[data-lm-cat="experience"] .lm-adm{background:var(--celadon-tint);border-color:#C6DED5;color:#2F5D53}
+
 </style>
 </head>
 <body>
@@ -776,8 +829,8 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       <span class="hero__rail" aria-hidden="true">서울의 지금 · SEOUL NOW</span>
       <div class="hero__text">
         <p class="eyebrow"><span class="eyebrow__ko" lang="ko">서울의 지금</span><span class="eyebrow__sep"></span>SEOUL NOW · 매일 확인</p>
-        <h1 class="display">한국인이 실제로 보는 <em>릴스</em>에서 옮긴 서울.</h1>
-        <p class="lede-ko" lang="ko">한국인이 찍은 릴스에서 찾아낸, 이번 주 서울의 실제 일정.</p>
+        <h1 class="display">지금 한국은, <em>실시간 핫플</em>.</h1>
+        <p class="lede-ko" lang="ko">한국인이 지금 찍어 올리는 릴스에서 찾아낸, 오늘 서울의 실제 장면.</p>
         <p class="lede">팝업, K뷰티 신제품, 현지인이 줄 서는 카페를 <b>실제 날짜</b>와 <b>외국인 입장 규칙</b>, 한 번에 열리는 네이버·구글 지도와 함께 세 줄 요약으로 정리했습니다. 모든 영상은 크리에이터 본인의 것이고, 임베드와 출처 표기로만 씁니다. 재업로드는 없습니다.</p>
         <div class="hero__meta">
           <span class="pill pill--live"><i></i>12곳 · 12월 8일 확인</span>
@@ -790,7 +843,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
           <span class="pill pill--area"><i class="line line--5"></i>여의도 <span>YEOUIDO</span></span>
         </div>
         <div class="hero__cta">
-          <a class="btn" href="#feed">지금 열린 곳 보기
+          <a class="btn" href="#feed">실시간 한국 (지금 한국은)
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
           <a class="btn btn--ghost" href="#tools">미니 도구 열기</a>
@@ -889,8 +942,8 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">라이브 릴스 피드 · 서울의 지금</p>
-          <h2 class="sec-title">이번 주, 실제로 열리는 것.</h2>
-          <p class="sec-ko" lang="ko">이번 주, 서울에서 실제로 열리는 것 — 성수 · 홍대 · 여의도</p>
+          <h2 class="sec-title">지금 한국의 모습,<br>실시간 핫플.</h2>
+          <p class="sec-ko" lang="ko">지금 뜨는 서울 — 성수 · 홍대 · 여의도 · 명동</p>
           <p class="sec-sub">한국 크리에이터가 가장 먼저 올립니다. 저희는 바로 쓸 수 있는 정보로 바꾸고, 주소보다 예약 규칙을 먼저 놓습니다.</p>
         </div>
         <div class="verify-note">
@@ -899,18 +952,28 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </div>
       </div>
 
-      <div class="filters" role="group" aria-label="피드 필터">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">전체 <span class="filter__count">12</span></button>
-        <button class="filter" type="button" data-filter="popup" aria-pressed="false">팝업 <span class="filter__count">6</span></button>
-        <button class="filter" type="button" data-filter="shopping" aria-pressed="false">K쇼핑 <span class="filter__count">3</span></button>
-        <button class="filter" type="button" data-filter="cafe" aria-pressed="false">카페·음식 <span class="filter__count">3</span></button>
+      <div class="filterbar" role="group" aria-label="피드 필터">
+        <div class="filter-row">
+          <span class="filter-row__label">정렬</span>
+          <button class="filter" type="button" data-sort="new" aria-pressed="true">최신순 <span class="filter__count">12</span></button>
+          <button class="filter" type="button" data-sort="hot" aria-pressed="false">인기순</button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-row__label">지역</span>
+          <button class="filter" type="button" data-area="all" aria-pressed="true">전체 <span class="filter__count">12</span></button>
+          <button class="filter" type="button" data-area="myeongdong" aria-pressed="false">명동 <span class="filter__count">0</span></button>
+          <button class="filter" type="button" data-area="yeouido" aria-pressed="false">여의도 <span class="filter__count">1</span></button>
+          <button class="filter" type="button" data-area="hongdae" aria-pressed="false">홍대 <span class="filter__count">1</span></button>
+          <button class="filter" type="button" data-area="seongsu" aria-pressed="false">성수 <span class="filter__count">10</span></button>
+        </div>
       </div>
-      <p class="feed-meta"><span>전체 12곳 중 <b id="feedCount">12</b>곳 표시 · 2026년 12월 8일 확인</span><span>필터: <b id="feedFilter">전체</b></span></p>
+      <p class="sort-note">인기순은 실시간 조회수가 아니라, 저장·공유·댓글 반응을 편집자가 매긴 <b>큐레이션 반응 점수</b> 순입니다 — 정적 페이지라 조회수를 직접 세지 않습니다.</p>
+      <p class="feed-meta"><span>전체 12곳 중 <b id="feedCount">12</b>곳 표시 · 2026년 12월 8일 확인</span><span>지역 <b id="feedFilter">전체</b> · 정렬 <b id="feedSortLabel">최신순</b></span></p>
 
       <div class="feed" id="feedGrid">
 
         <!-- 1 CHANEL -->
-        <article class="card reveal" data-cat="popup" data-end="2026-12-31">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="96" data-new="2026-12-06" data-end="2026-12-31">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-chanel.jpg" alt="성수 CHANEL 홀리데이 팝업의 거울 눈방">
             <div class="art art--chanel">
@@ -972,7 +1035,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 2 TAEYEON -->
-        <article class="card reveal" data-cat="popup" data-end="2026-12-07">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="72" data-new="2026-12-01" data-end="2026-12-07">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-taeyeon.jpg" alt="태연 팝업의 파스텔 조명 세 개의 방">
             <div class="art art--taeyeon">
@@ -1034,7 +1097,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 3 STRANGER THINGS -->
-        <article class="card reveal" data-cat="popup" data-end="2027-02-01">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="91" data-new="2026-12-04" data-end="2027-02-01">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-stranger.jpg" alt="스트레인저 씽스 팝업의 레트로 다이너·아케이드 매장">
             <div class="art art--stranger">
@@ -1097,7 +1160,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 4 CHIIKAWA -->
-        <article class="card reveal" data-cat="popup" data-end="2027-01-10">
+        <article class="card reveal" data-cat="popup" data-area="yeouido" data-score="88" data-new="2026-12-02" data-end="2027-01-10">
           <div class="card__media">
             <div class="art art--chiikawa art--light">
               <span class="ghost">클리닉</span>
@@ -1158,7 +1221,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 5 JUJUTSU KAISEN -->
-        <article class="card reveal" data-cat="popup" data-end="2026-12-27">
+        <article class="card reveal" data-cat="popup" data-area="hongdae" data-score="84" data-new="2026-11-30" data-end="2026-12-27">
           <div class="card__media">
             <div class="art art--jjk">
               <span class="ghost">시부야</span>
@@ -1220,7 +1283,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 6 DISNEY (opening soon) -->
-        <article class="card reveal" data-cat="popup" data-start="2026-12-08" data-end="2027-01-31">
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="93" data-new="2026-12-08" data-start="2026-12-08" data-end="2027-01-31">
           <div class="card__media">
             <div class="art art--disney">
               <span class="ghost">스타라이트</span>
@@ -1282,7 +1345,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 6 OLIVE YOUNG N -->
-        <article class="card reveal" data-cat="shopping" data-end="">
+        <article class="card reveal" data-cat="shopping" data-area="seongsu" data-score="89" data-new="2026-12-05" data-end="">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/hero-kbeauty.jpg" alt="올리브영 N 성수 매장에서 직원이 방문객을 돕는 모습">
             <div class="art art--olive">
@@ -1344,7 +1407,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 7 BEAUTY MANSION -->
-        <article class="card reveal" data-cat="shopping" data-end="2026-12-31">
+        <article class="card reveal" data-cat="shopping" data-area="seongsu" data-score="78" data-new="2026-12-03" data-end="2026-12-31">
           <div class="card__media">
             <div class="art art--beauty">
               <span class="ghost">맨션</span>
@@ -1405,7 +1468,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 8 MUSINSA / CANADA GOOSE -->
-        <article class="card reveal" data-cat="shopping" data-end="2026-12-06">
+        <article class="card reveal" data-cat="shopping" data-area="seongsu" data-score="65" data-new="2026-11-26" data-end="2026-12-06">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-musinsa.jpg" alt="무신사 스탠다드에서 코트를 살펴보는 손님">
             <div class="art art--musinsa">
@@ -1468,7 +1531,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 9 ONION -->
-        <article class="card reveal" data-cat="cafe" data-end="">
+        <article class="card reveal" data-cat="cafe" data-area="seongsu" data-score="90" data-new="2026-12-06" data-end="">
           <div class="card__media card__media--photo">
             <img class="card__img" src="assets/feed-cafe.jpg" alt="성수 카페에서 라테아트를 만드는 바리스타">
             <div class="art art--onion">
@@ -1530,7 +1593,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 10 DAELIM -->
-        <article class="card reveal" data-cat="cafe" data-end="">
+        <article class="card reveal" data-cat="cafe" data-area="seongsu" data-score="74" data-new="2026-12-02" data-end="">
           <div class="card__media">
             <div class="art art--daelim">
               <span class="ghost">창고</span>
@@ -1591,7 +1654,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </article>
 
         <!-- 11 DORE DORE -->
-        <article class="card reveal" data-cat="cafe" data-end="2026-12-31">
+        <article class="card reveal" data-cat="cafe" data-area="seongsu" data-score="86" data-new="2026-12-07" data-end="2026-12-31">
           <div class="card__media">
             <div class="art art--dore art--light">
               <span class="ghost">모찌</span>
@@ -1664,9 +1727,9 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">공식 관광지 · OFFICIAL LANDMARKS</p>
-          <h2 class="sec-title">줄 서기 전부터<br>있던 서울.</h2>
+          <h2 class="sec-title">전통 한국 ·<br>한국의 역사 &amp; 로컬</h2>
           <p class="sec-ko" lang="ko">입장료·운영시간·휴무일을 공식 홈페이지에서 확인해 정리했습니다.</p>
-          <p class="sec-sub">릴스는 새로운 것을 알려줍니다. 여기는 그 반대편입니다. 줄 서기 전부터 있던 궁궐·박물관·시장을, 지금의 운영시간과 누구나 걸리는 휴무일, 예약이 필요한지까지 정리했습니다.</p>
+          <p class="sec-sub">릴스는 새로운 것을 알려줍니다. 여기는 그 반대편입니다. 줄 서기 전부터 있던 궁궐·박물관·시장·체험을, 지금의 운영시간과 누구나 걸리는 휴무일, 예약이 필요한지까지 정리했습니다.</p>
         </div>
         <div class="verify-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1674,18 +1737,17 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         </div>
       </div>
 
-      <div class="lm-filters" role="group" aria-label="관광지 필터">
-        <button class="filter" type="button" data-lm-filter="all" aria-pressed="true">전체 <span class="filter__count">9</span></button>
+            <div class="lm-filters" role="group" aria-label="관광지 필터">
+        <button class="filter" type="button" data-lm-filter="all" aria-pressed="true">전체 <span class="filter__count">12</span></button>
         <button class="filter" type="button" data-lm-filter="palace" aria-pressed="false">궁궐 <span class="filter__count">4</span></button>
         <button class="filter" type="button" data-lm-filter="museum" aria-pressed="false">박물관 <span class="filter__count">1</span></button>
         <button class="filter" type="button" data-lm-filter="market" aria-pressed="false">시장 <span class="filter__count">1</span></button>
-        <button class="filter" type="button" data-lm-filter="village" aria-pressed="false">마을 <span class="filter__count">1</span></button>
-        <button class="filter" type="button" data-lm-filter="view" aria-pressed="false">전망 <span class="filter__count">1</span></button>
-        <button class="filter" type="button" data-lm-filter="outdoor" aria-pressed="false">야외 <span class="filter__count">1</span></button>
+        <button class="filter" type="button" data-lm-filter="experience" aria-pressed="false">체험 <span class="filter__count">3</span></button>
+        <button class="filter" type="button" data-lm-filter="local" aria-pressed="false">마을·야외 <span class="filter__count">3</span></button>
         <span class="lm-filters__sep" aria-hidden="true"></span>
-        <button class="filter lm-free" type="button" id="lmFree" aria-pressed="false">무료 입장 <span class="filter__count">4</span></button>
+        <button class="filter lm-free" type="button" id="lmFree" aria-pressed="false">무료 입장 <span class="filter__count">6</span></button>
       </div>
-      <p class="lm-meta"><span>전체 9곳 중 <b id="lmCount">9</b>곳 표시 · 공식 페이지 2026년 12월 8일 확인</span><span>가격은 원화 · 따로 적지 않으면 성인 1매 기준</span></p>
+<p class="lm-meta"><span>전체 12곳 중 <b id="lmCount">12</b>곳 표시 · 공식 페이지 2026년 12월 8일 확인</span><span>가격은 원화 · 따로 적지 않으면 성인 1매 기준</span></p>
 
       <div class="lm-grid" id="lmGrid">
         <article class="lm-card reveal" data-lm-cat="palace" data-lm-free="0">
@@ -1707,7 +1769,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=gbg" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="gyeongbokgung">
+              <button class="lm-route" type="button" data-hub="gyeongbokgung" data-lat="37.5796" data-lon="126.9770" data-name="경복궁">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -1733,7 +1795,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>궁궐 정문에서 후원 입구까지 도보 15분 — 회차 20분 전에 도착하세요.
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=cdg" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="changdeokgung">
+              <button class="lm-route" type="button" data-hub="anguk" data-lat="37.5794" data-lon="126.9910" data-name="창덕궁">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -1759,7 +1821,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=dsg" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="deoksugung">
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5658" data-lon="126.9751" data-name="덕수궁">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -1786,7 +1848,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             <p class="lm-note">해가 지면 연못과 온실에 조명이 들어옵니다. 문 하나로 창덕궁과 이어집니다(표 별도).</p>
             <div class="lm-foot">
               <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=cgg" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="hyehwa">
+              <button class="lm-route" type="button" data-hub="hyehwa" data-lat="37.5788" data-lon="126.9945" data-name="창경궁">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -1812,14 +1874,14 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>2026년 12월 7일(월)은 분기 정기휴관일이라 상설관이 닫았습니다. 야외 정원은 열려 있습니다.
             <div class="lm-foot">
               <a class="lm-src" href="https://www.museum.go.kr/MUSEUM/main/index.do" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="museum">
+              <button class="lm-route" type="button" data-hub="yongsan" data-lat="37.5240" data-lon="126.9803" data-name="국립중앙박물관">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="view" data-lm-free="0">
+        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="0">
           <div class="lm-media">
             <img src="assets/lm-nseoultower.jpg" alt="블루아워, 도시 불빛 위 남산 N서울타워" loading="lazy">
             <span class="lm-cat">전망</span>
@@ -1838,14 +1900,14 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>전망대를 중심으로 일정을 짜기 전에 2027년 리모델링 공지를 확인하세요.
             <div class="lm-foot">
               <a class="lm-src" href="https://www.seoultower.co.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="nseoultower">
+              <button class="lm-route" type="button" data-hub="namsan" data-lat="37.5512" data-lon="126.9882" data-name="N서울타워">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="village" data-lm-free="1">
+        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="1">
           <div class="lm-media">
             <img src="assets/lm-bukchon.jpg" alt="기와지붕 너머로 도시 빌딩이 보이는 북촌 한옥 골목" loading="lazy">
             <span class="lm-cat">마을</span>
@@ -1864,7 +1926,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>사람이 사는 곳입니다. 집 안으로 사진을 찍거나 들어가지 말고, 골목에서는 조용히 해주세요.
             <div class="lm-foot">
               <a class="lm-src" href="https://hanok.seoul.go.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="bukchon">
+              <button class="lm-route" type="button" data-hub="anguk" data-lat="37.5826" data-lon="126.9830" data-name="북촌한옥마을">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -1890,14 +1952,14 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="http://www.kwangjangmarket.co.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="gwangjang">
+              <button class="lm-route" type="button" data-hub="gwangjang" data-lat="37.5700" data-lon="126.9996" data-name="광장시장">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="outdoor" data-lm-free="1">
+        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="1">
           <div class="lm-media">
             <img src="assets/lm-cheonggyecheon.jpg" alt="해질녘 청계천 산책로와 위로 솟은 오피스 빌딩" loading="lazy">
             <span class="lm-cat">야외</span>
@@ -1916,7 +1978,85 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://www.sisul.or.kr/open_content/cheonggye/" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
-              <button class="lm-route" type="button" data-hub="cheonggyecheon">
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5696" data-lon="126.9784" data-name="청계천">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="experience" data-lm-free="0">
+          <div class="lm-media">
+            <img src="assets/lm-gyeongbokgung.jpg" alt="한복을 입고 경복궁 마당을 걷는 방문객" loading="lazy">
+            <span class="lm-cat">체험</span>
+            <span class="lm-adm">입장료 0원</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">궁궐 한복 착용 · 무료입장</h3>
+            <p class="lm-ko" lang="en">Hanbok at the palaces — free entry</p>
+            <p class="lm-sub">저고리와 치마·바지를 갖춰 입으면 4대 궁과 종묘, 조선 왕릉 입장료가 0원이 됩니다. 가장 값이 큰 체험입니다.</p>
+            <dl class="lm-facts">
+              <div><dt>적용</dt><dd>경복궁 · 창덕궁 · 덕수궁 · 창경궁 · 종묘 · 조선 왕릉</dd></div>
+              <div><dt>인정 기준</dt><dd>전통한복·생활한복 모두 인정. <b>상의(저고리)와 하의(치마·바지)를 갖춰 입어야</b> 하고, 청바지에 저고리만 또는 한복 하의에 티셔츠는 인정되지 않습니다.</dd></div>
+              <div><dt>비용</dt><dd><b>입장료 면제</b> · 한복 대여비는 별도(대여점마다 다름)</dd></div>
+              <div><dt>예약</dt><dd>없음 — 매표소에서 한복 착용을 확인하고 무료 입장</dd></div>
+              <div><dt>지하철</dt><dd>경복궁역 <b>3호선</b> 5번 출구 · 도보 5분 / 대여점은 안국역 3번 출구 골목에 많습니다</dd></div>
+            </dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://royal.khs.go.kr/ROYAL/contents/R705000000.do" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
+              <button class="lm-route" type="button" data-hub="gyeongbokgung" data-lat="37.5796" data-lon="126.9770" data-name="경복궁">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="experience" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-bukchon.jpg" alt="기와지붕 너머로 도시가 보이는 북촌 한옥 골목" loading="lazy">
+            <span class="lm-cat">체험</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">북촌문화센터 전통공예</h3>
+            <p class="lm-ko" lang="en">Bukchon Culture Centre — craft classes</p>
+            <p class="lm-sub">1921년 지은 한옥(서울 계동 근대 한옥)에서 매듭·자수·한지·규방공예를 배우는 서울시 운영 강좌. 센터 입장은 무료입니다.</p>
+            <dl class="lm-facts">
+              <div><dt>운영시간</dt><dd>화–금 09:00–18:00 · 수요일은 20:00까지 · 토·일 09:00–17:00</dd></div>
+              <div><dt>휴무</dt><dd>월요일 · 일요일은 강좌 없음</dd></div>
+              <div><dt>비용</dt><dd><b>센터 입장 무료</b> · 강좌(체험) 수강료는 별도</dd></div>
+              <div><dt>예약</dt><dd>강좌별 사전 신청 — 서울한옥포털에서 확인, 02-2133-1371</dd></div>
+              <div><dt>지하철</dt><dd>안국역 <b>3호선</b> 3번 출구 · 계동 방향 도보 5분(410m)</dd></div>
+            </dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://hanok.seoul.go.kr/front/kor/exp/expCenter.do" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
+              <button class="lm-route" type="button" data-hub="anguk" data-lat="37.5827" data-lon="126.9861" data-name="북촌문화센터">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="experience" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-namsangol.jpg" alt="겨울 오후, 계곡과 소나무 사이로 이어진 남산골한옥마을의 한옥들" loading="lazy">
+            <span class="lm-cat">체험</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">남산골한옥마을</h3>
+            <p class="lm-ko" lang="en">Namsangol Hanok Village</p>
+            <p class="lm-sub">조선시대 한옥 다섯 채를 옮겨 지은 무료 마을. 북촌과 달리 한옥 안을 직접 들여다볼 수 있고, 전통정원은 24시간 열립니다.</p>
+            <dl class="lm-facts">
+              <div><dt>운영시간</dt><dd>화–일 09:00–20:00 · 12–3월<br>09:00–21:00 · 4–11월 · 전통정원 24시간</dd></div>
+              <div><dt>휴무</dt><dd>월요일 — 월요일이 공휴일이면 개관</dd></div>
+              <div><dt>비용</dt><dd><b>무료</b> · 체험 프로그램은 별도</dd></div>
+              <div><dt>예약</dt><dd>해설은 현장 접수 — 10:30·12:00 한국어, 14:00·15:30 영어. 단체 25인 이상은 02-2133-6269</dd></div>
+              <div><dt>지하철</dt><dd>충무로역 <b>3·4호선</b> 3·4번 출구 · 도보 3분</dd></div>
+            </dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://hanokmaeul.co.kr/guide" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5592" data-lon="126.9942" data-name="남산골한옥마을">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -1934,7 +2074,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">여행 미니툴 · TRAVELER TOOLS</p>
-          <h2 class="sec-title">비싸게 새는 부분을<br>막는 세 가지 도구.</h2>
+          <h2 class="sec-title">한국 여행,<br>더 편하고 알차게!</h2>
           <p class="sec-ko" lang="ko">경로·택시비 계산기 · 택스리펀 계산기 · 기사님께 보여주는 한국어 카드</p>
           <p class="sec-sub">앱도 가입도 필요 없고, 어떤 데이터도 이 페이지를 떠나지 않습니다. 계산대에서, 택시 안에서, 이만큼 살 가치가 있는지 따질 때 쓰세요.</p>
         </div>
@@ -2039,6 +2179,30 @@ html[lang="ko"] .display{letter-spacing:-.03em}
           </optgroup>
               </select>
             </label>
+            <div class="rt-find">
+              <p class="rt-find__title">주소로 직접 찾기 <span>대표 주소에 없는 곳도 됩니다 — 주소·건물명·역 이름으로 검색</span></p>
+              <div class="rt-find__grid">
+                <div>
+                  <label for="fromQuery">출발지 검색</label>
+                  <div class="rt-find__row">
+                    <input id="fromQuery" type="search" placeholder="예: 부천시 부흥로 102, 명동역" autocomplete="off">
+                    <button type="button" id="fromFind">찾기</button>
+                  </div>
+                  <ul class="rt-find__list" id="fromResults" hidden></ul>
+                  <p class="rt-find__picked" id="fromPicked" hidden></p>
+                </div>
+                <div>
+                  <label for="toQuery">도착지 검색</label>
+                  <div class="rt-find__row">
+                    <input id="toQuery" type="search" placeholder="예: 성수역 3번 출구, 코엑스" autocomplete="off">
+                    <button type="button" id="toFind">찾기</button>
+                  </div>
+                  <ul class="rt-find__list" id="toResults" hidden></ul>
+                  <p class="rt-find__picked" id="toPicked" hidden></p>
+                </div>
+              </div>
+              <p class="rt-find__status" id="geoStatus" role="status">무료 공개 지도(OpenStreetMap)로 찾습니다. 결과가 없으면 아래 대표 주소를 그대로 쓰세요.</p>
+            </div>
             <div class="rt-field"><span>언제 타나요?</span>
               <div class="rt-seg" role="group" aria-label="탑승 시간대">
                 <button type="button" data-band="day" aria-pressed="true">주간<b>04–22</b></button>
@@ -2058,11 +2222,23 @@ html[lang="ko"] .display{letter-spacing:-.03em}
                 </tbody>
               </table>
             </div>
+            <div class="rt-traffic">
+              <h4>실시간 교통은 지도에서, 평균 정체는 여기서</h4>
+              <p class="rt-traffic__lead">이 페이지는 무료 정적 사이트라 실시간 도로 소통이나 버스·지하철 도착 정보를 직접 받아오지 않습니다(유료 API 키와 서버가 필요합니다). 대신 서울에서 평균적으로 막히는 시간과 구간을 미리 적어 두었습니다 — 출발 직전에 위의 네이버·카카오·구글 지도 버튼으로 실시간 상황을 확인하세요.</p>
+              <ul class="rt-traffic__list">
+                <li><b>평일 08:00–09:30</b><span>강남대로(신논현–양재), 종로(광화문–종로3가), 성수 사거리–성수역, 명동 입구·남대문로, 여의대로</span></li>
+                <li><b>평일 18:00–20:00</b><span>같은 구간이 다시 막힙니다. 특히 강남·종로·성수와 성수대교·한남대교 진입로</span></li>
+                <li><b>주말 14:00–19:00</b><span>성수·홍대·명동은 차보다 사람이 병목입니다. 택시 승차 10–20분 대기, 팝업 줄과 겹칩니다</span></li>
+                <li><b>비·눈·연말 행사</b><span>광화문·명동·여의도는 통제가 잦습니다. 이런 날은 지하철이 거의 항상 빠릅니다</span></li>
+              </ul>
+              <p class="rt-traffic__tip"><b>대중교통 이용 팁</b> — ① 같은 방향이면 환승보다 한 정거장 더 걷는 편이 빠를 때가 많습니다. ② 30분 안 환승은 한 번으로 계산됩니다(21:00–07:00은 60분). ③ 하루 4회 이상 타면 기후동행카드 1일권 ₩5,000이 이득입니다. ④ 공항은 AREX 일반열차가 가장 예측 가능합니다.</p>
+              <p class="rt-traffic__now" id="rtNow"></p>
+            </div>
             <div class="rt-why">
               <p><b>왜 하나의 가격이 아니라 범위인가요?</b> 낮은 쪽은 길이 막히지 않을 때의 미터기 요금입니다. 높은 쪽은 서행 10분 정도를 더한 값 — 시속 15.7km 아래에서는 거리 요금 위에 30초마다 ₩100이 붙습니다.</p>
               <p class="links"><a href="https://news.seoul.go.kr/traffic/archives/1659" target="_blank" rel="noopener">서울시 택시요금 ↗</a><a href="https://www.airportrailroad.com/train/normal/fare" target="_blank" rel="noopener">AREX 운임 ↗</a><a href="https://news.seoul.go.kr/traffic/archives/510651" target="_blank" rel="noopener">서울 교통카드 ↗</a></p>
             </div>
-            <p class="fine">도로 거리는 실제 주행 거리입니다(OSRM, 직선거리 아님). 요금은 서울시가 공개한 2026년 중형 택시 미터기를 따릅니다: 1.6km까지 ₩4,800, 이후 131m당 ₩100, 서행 시 30초당 ₩100. 야간 미터기는 이미 올라가 있습니다: 기본 ₩5,800 / ₩6,700, 131m당 ₩120 / ₩140. 지하철은 10km까지 ₩1,550, 시내버스는 ₩1,500. 견적이 아니라 추정치입니다.</p>
+            <p class="fine">거리는 실제 도로 거리입니다 — 대표 주소끼리는 미리 계산한 값, 직접 입력한 주소는 OpenStreetMap OSRM으로 그때그때 계산합니다(실패하면 직선거리 추정). 요금은 서울시가 공개한 2026년 중형 택시 미터기를 따릅니다: 1.6km까지 ₩4,800, 이후 131m당 ₩100, 서행 시 30초당 ₩100. 야간 미터기는 이미 올라가 있습니다: 기본 ₩5,800 / ₩6,700, 131m당 ₩120 / ₩140. 지하철은 10km까지 ₩1,550, 시내버스는 ₩1,500. 견적이 아니라 추정치입니다.</p>
           </form>
           <div class="rt-out" id="routeOut" aria-live="polite"><noscript>두 지점을 고르면 거리, 지하철 경로, 택시비가 나옵니다.</noscript></div>
         </div>
@@ -2124,6 +2300,12 @@ html[lang="ko"] .display{letter-spacing:-.03em}
               <option value="여기서 세워 주세요">여기서 세워 주세요</option>
               <option value="카드로 결제할게요">카드로 결제할게요</option>
             </select>
+            <div class="fare-row">
+              <label for="fareLow"><span>예상 요금 범위</span><input id="fareLow" type="text" inputmode="numeric" autocomplete="off" placeholder="6,000" data-auto="1"></label>
+              <span class="fare-row__dash" aria-hidden="true">~</span>
+              <label for="fareHigh"><span>&nbsp;</span><input id="fareHigh" type="text" inputmode="numeric" autocomplete="off" placeholder="8,500" data-auto="1"></label>
+            </div>
+            <p class="fare-hint">위 ‘타기 전에 요금부터’에서 경로를 계산하면 자동으로 채워집니다. 직접 고쳐도 됩니다. <button type="button" class="fare-reset" id="fareReset">계산기 값으로</button></p>
           </div>
 
           <div class="gen-panel" id="panelAllergy" role="tabpanel" aria-labelledby="tabAllergy" hidden>
@@ -2149,6 +2331,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             <p class="preview__top" id="cardTop">택시 기사님께</p>
             <p class="preview__main" id="cardMain">성수역 3번 출구</p>
             <p class="preview__sub" id="cardSub">이 주소로 가 주세요 · 기사님께 보여주세요</p>
+            <p class="preview__fare" id="cardFare" hidden></p>
           </div>
 
           <div class="gen-actions">
@@ -2308,6 +2491,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
   <p class="k" id="showTop">택시 기사님께</p>
   <p class="m" id="showMain">성수역 3번 출구</p>
   <p class="s" id="showSub">이 주소로 가 주세요</p>
+  <p class="show-fare" id="showFare" hidden></p>
   <p class="s" style="font-size:10px;opacity:.6">화면을 누르면 닫힙니다</p>
 </div>
 
@@ -2321,53 +2505,85 @@ html[lang="ko"] .display{letter-spacing:-.03em}
 
   /* ---------- days-left chips ---------- */
   var MONTH = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  var TODAY_N = (function () { var d = new Date(Date.now() + 9 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000; })();
+  function ymdNum(v) { var p = String(v).split('-'); return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000; }
   $$('.card').forEach(function (card) {
     var chip = card.querySelector('.dchip');
     var end = card.getAttribute('data-end');
     var start = card.getAttribute('data-start');
     if (!chip) return;
     if (start) {
-      var sDate = new Date(start + 'T00:00:00+09:00');
-      var daysTo = Math.ceil((sDate.getTime() - Date.now()) / 86400000);
-      if (daysTo > 0) {
-        chip.textContent = '오픈 ' + MONTH[sDate.getMonth()] + ' ' + sDate.getDate() + '일 · D-' + daysTo;
+      var ds = ymdNum(start) - TODAY_N;
+      if (ds > 0) {
+        var sd = new Date(start + 'T00:00:00+09:00');
+        chip.textContent = '오픈 ' + MONTH[sd.getMonth()] + ' ' + sd.getDate() + '일 · D-' + ds;
         chip.classList.add('is-soon');
         return;
       }
     }
     if (!end) { chip.textContent = '상시 운영'; chip.classList.add('is-open'); return; }
-    var endDate = new Date(end + 'T23:59:59+09:00');
-    var days = Math.ceil((endDate.getTime() - Date.now()) / 86400000);
-    var d = new Date(end + 'T00:00:00+09:00');
-    var label = MONTH[d.getMonth()] + ' ' + d.getDate() + '일';
-    if (days < 0) { chip.textContent = '종료'; chip.classList.add('is-ended'); }
-    else if (days === 0) { chip.textContent = '오늘 종료'; chip.classList.add('is-urgent'); }
-    else if (days <= 7) { chip.textContent = 'D-' + days; chip.classList.add('is-urgent'); }
-    else { chip.textContent = label + ' · D-' + days; }
+    var de = ymdNum(end) - TODAY_N;
+    var ed = new Date(end + 'T00:00:00+09:00');
+    var label = MONTH[ed.getMonth()] + ' ' + ed.getDate() + '일';
+    if (de < 0) { chip.textContent = '종료됨'; chip.classList.add('is-ended'); }
+    else if (de === 0) { chip.textContent = '오늘 종료'; chip.classList.add('is-urgent'); }
+    else if (de <= 7) { chip.textContent = 'D-' + de; chip.classList.add('is-urgent'); }
+    else { chip.textContent = label + ' · D-' + de; }
   });
 
-  /* ---------- filter ---------- */
-  var FILTER_LABEL = { all: '전체', popup: '팝업', shopping: 'K쇼핑', cafe: '카페·음식' };
-  var filterBtns = $$('.filters .filter');
+  /* ---------- feed filter: sort + area ---------- */
+  var AREA_LABEL = { all: '전체', myeongdong: '명동', yeouido: '여의도', hongdae: '홍대', seongsu: '성수' };
+  var SORT_LABEL = { new: '최신순', hot: '인기순' };
+  var sortBtns = $$('[data-sort]');
+  var areaBtns = $$('[data-area]');
   var cards = $$('.feed .card');
+  var feedGrid = $('#feedGrid');
   var countEl = $('#feedCount');
-  var filterEl = $('#feedFilter');
+  var areaEl = $('#feedFilter');
+  var sortEl = $('#feedSortLabel');
   var emptyEl = $('#feedEmpty');
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-filter');
-      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      var shown = 0;
-      cards.forEach(function (card) {
-        var match = f === 'all' || card.getAttribute('data-cat') === f;
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      countEl.textContent = String(shown);
-      filterEl.textContent = FILTER_LABEL[f] || f;
-      emptyEl.hidden = shown !== 0;
-    });
+  var feedArea = 'all', feedSort = 'new';
+
+  function areaCount(a) {
+    if (a === 'all') return cards.length;
+    return cards.filter(function (c) { return c.getAttribute('data-area') === a; }).length;
+  }
+  areaBtns.forEach(function (b) {
+    var cnt = b.querySelector('.filter__count');
+    if (cnt) cnt.textContent = String(areaCount(b.getAttribute('data-area')));
   });
+
+  function applyFeed() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = feedArea === 'all' || card.getAttribute('data-area') === feedArea;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    var ordered = cards.slice().sort(function (a, b) {
+      if (feedSort === 'hot') {
+        return (Number(b.getAttribute('data-score')) || 0) - (Number(a.getAttribute('data-score')) || 0);
+      }
+      return String(b.getAttribute('data-new') || '').localeCompare(String(a.getAttribute('data-new') || ''));
+    });
+    ordered.forEach(function (c) { feedGrid.appendChild(c); });
+    countEl.textContent = String(shown);
+    areaEl.textContent = AREA_LABEL[feedArea] || feedArea;
+    if (sortEl) sortEl.textContent = SORT_LABEL[feedSort] || feedSort;
+    emptyEl.hidden = shown !== 0;
+    emptyEl.textContent = feedArea === 'myeongdong'
+      ? '명동은 아직 큐레이션이 없습니다 — 성수·홍대·여의도를 봐 주세요.'
+      : '이 지역에 해당하는 곳이 아직 없습니다 — 다른 지역을 골라 보세요.';
+    sortBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sort') === feedSort)); });
+    areaBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === feedArea)); });
+  }
+  sortBtns.forEach(function (b) {
+    b.addEventListener('click', function () { feedSort = b.getAttribute('data-sort'); applyFeed(); });
+  });
+  areaBtns.forEach(function (b) {
+    b.addEventListener('click', function () { feedArea = b.getAttribute('data-area'); applyFeed(); });
+  });
+  if (cards.length) applyFeed();
 
   /* ---------- reveal on scroll ---------- */
   var reveals = $$('.reveal');
@@ -2487,6 +2703,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     severe: false,
     custom: ''
   };
+  state.lastRange = null;
   var cardTop = $('#cardTop'), cardMain = $('#cardMain'), cardSub = $('#cardSub');
   var destInput = $('#dest'), phraseSel = $('#taxiPhrase'), customInput = $('#customText');
   var previewCard = $('#previewCard');
@@ -2530,11 +2747,13 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       '카드로 결제할게요': '카드로 결제할게요'
     };
     state.phraseEn = map[state.phrase] || '';
+    var ft = fareText();
     return {
       top: '택시 기사님께',
       main: state.dest,
-      sub: state.phrase + ' · 기사님께 보여주세요',
-      ko: state.phrase + '\n' + state.dest
+      sub: state.phrase + ' · 기사님께 보여주세요' + (ft ? ' · ' + ft : ''),
+      fare: ft,
+      ko: state.phrase + '\n' + state.dest + (ft ? '\n' + ft : '')
     };
   }
   function currentCard() {
@@ -2555,6 +2774,10 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     $('#showMain').textContent = c.main;
     $('#showMain').classList.toggle('is-long', long);
     $('#showSub').textContent = c.sub;
+    var cf = $('#cardFare');
+    if (cf) { cf.textContent = c.fare || ''; cf.hidden = !c.fare; }
+    var sf = $('#showFare');
+    if (sf) { sf.textContent = c.fare || ''; sf.hidden = !c.fare; }
   }
   function setMode(mode) {
     state.mode = mode;
@@ -2975,6 +3198,274 @@ html[lang="ko"] .display{letter-spacing:-.03em}
 
   function isAirport(id) { return id === 'icn1' || id === 'icn2'; }
 
+  /* ============================================================
+     v5 — any-address search (Nominatim) + road distance (OSRM),
+     fare range handed to the Korean card, area filters
+     ============================================================ */
+  var T = {
+    koLines: true,
+    loading: '도로 거리와 경로를 계산하는 중…',
+    geoShort: '두 글자 이상 입력해 주세요.',
+    geoSearching: '주소를 찾는 중…',
+    geoNone: '결과가 없습니다 — “명동역”, “부천시 부흥로 102”처럼 더 구체적으로 적어 보세요.',
+    geoBlocked: '주소 검색이 지금 응답하지 않습니다. 아래 대표 주소를 쓰거나, 지도 링크에서 경로를 확인하세요.',
+    geoHint: '무료 공개 지도(OpenStreetMap)로 찾습니다. 결과가 없으면 아래 대표 주소를 그대로 쓰세요.',
+    geoPicked: '선택',
+    geoClear: '해제',
+    min: '분',
+    stops: '개 역',
+    walkTo: '도보 ·',
+    cableTail: ' · 이후 남산 케이블카',
+    bandDay: '주간 미터기 · 04–22',
+    bandN20: '심야 · +20% · 22–23 / 02–04',
+    bandN40: '심야 할증 · +40% · 23–02',
+    byCarNow: '차로 지금',
+    byCarLight: '차로, 한산',
+    mediumTaxi: '중형 택시',
+    roadUnit: '도로',
+    subwayWord: '지하철',
+    transfersFmt: function (n) { return '환승 ' + n + '회'; },
+    directWord: '직행',
+    tollWord: '통행료',
+    tollBig: function (lo, hi, toll) { return '미터 ' + lo + '–' + hi + ' + 통행료 ' + toll; },
+    taxiTitle: '택시 · 미터기',
+    meterWord: '미터',
+    subwayTitle: '지하철 경로',
+    sameStop: '같은 지점입니다 — 걸어가거나 다른 목적지를 골라 보세요.',
+    noStation: '가까운 지하철역이 2.5km 넘게 떨어져 있어 지하철 경로는 생략했습니다 — 위 지도 링크에서 확인하세요.',
+    transitNote: function (fare, min) { return 'T-money 카드로 ' + fare + ' · 문에서 문까지 약 ' + min + '분 · 30분 이내 환승은 한 번으로 계산. 하루 4회 이상 타면 기후동행카드 1일권 ₩5,000부터.'; },
+    expressNote: 'AREX 직통열차 ₩13,000 · 서울역까지 43분 — 별도 승차권.',
+    busPrefix: '버스 대안: ',
+    linkNaverTransit: '네이버 · 대중교통 ↗',
+    linkKakaoTransit: '카카오 · 대중교통 ↗',
+    linkGoogle: '구글 지도 · 경로 ↗',
+    linkNaverCar: '네이버 · 자차 ↗',
+    linkKakaoCar: '카카오 · 자차 ↗',
+    googleNote: '구글 지도는 한국 대중교통 정보가 제한적입니다 — 거리·도보 확인용으로 쓰고, 대중교통은 위의 네이버·카카오를 보세요.',
+    airportNote: '공항 경로: 기사님은 공식 승차장과 미터기를 이용해야 합니다. 통행료 ₩3,200은 승객 부담이고, 인천대교로 돌면 ₩2,000입니다. 인천공항–서울 구간에는 시외 할증이 없습니다.',
+    srcLabel: function (src, km) {
+      if (src === 'matrix') return '거리: 미리 계산한 도로 거리(' + km.toFixed(1) + ' km). 요금은 서울시 2026년 미터기 기준 추정치입니다.';
+      if (src === 'osrm') return '거리: OpenStreetMap OSRM으로 계산한 실제 도로 거리(' + km.toFixed(1) + ' km). 요금은 서울시 2026년 미터기 기준 추정치입니다.';
+      return '거리: 도로 계산이 응답하지 않아 직선거리 × 1.32로 추정했습니다(' + km.toFixed(1) + ' km). 실제와 다를 수 있습니다.';
+    },
+    dlx: function (lo, hi) {
+      return '모범 택시 ' + lo + '–' + hi + ' · 검정 대형 세단, 같은 미터 규칙에 요금이 높습니다(기본 ₩7,000 / 3km). 국제택시는 서울시 공식 외국어 서비스로, 공항 구간 정액 ₩75,000(홍대·B존) 또는 ₩85,000(도심·C존), 통행료 포함·야간 할증 없음. intltaxi.co.kr에서 48시간 전에 예약하거나 T1 4C / T2 3C 데스크를 이용하세요.';
+    },
+    tollNote: function (toll) {
+      return '통행료 ' + toll + '은 별도이며 승객이 부담합니다(영종대교). 영수증을 꼭 받으세요: 2025년 12월부터 서울 영수증은 미터 요금과 통행료를 영어로 따로 표시합니다.';
+    },
+    tips: function (toll) {
+      return [
+        '미터기는 ' + (RT_BAND === 'day' ? '₩4,800' : (RT_BAND === 'n20' ? '₩5,800' : '₩6,700')) + '부터 시작합니다. 더 높게 시작하거나 기사님이 정액을 제안하면 다른 택시를 타세요.',
+        '야간 요금은 이미 미터기에 반영됩니다: 22–23시·02–04시 +20%, 23–02시 +40%.',
+        toll ? '통행료는 별도이고 승객 부담입니다: 영종대교 경유(보통 경로) ₩3,200, 인천대교 경유 ₩2,000.' : '교통 상황이 변수입니다: 시속 15.7km 아래에서는 30초마다 ₩100이 붙습니다. 위쪽 숫자는 혼잡 시간 추정치이지 견적이 아닙니다.',
+        '버스가 낫다면? 시내버스 ₩1,500, 마을버스 ₩1,200. T-money로 30분 이내 환승(21:00–07:00은 60분)은 한 번으로 칩니다.',
+        '카카오T나 우버로 호출하세요 — 앱 추정액은 구속력이 없고 미터기가 기준입니다. 바가지요금을 받았다면 영수증을 챙겨 120(다산콜센터, 외국어 상담)이나 112에 신고하세요.'
+      ];
+    },
+    farePrefix: '예상',
+    showDriver: ' · 기사님께 보여주세요',
+    setDest: ' 목적지로 설정했습니다',
+    nowLabel: '지금',
+    nowMorning: '출근 정체 시간대입니다 — 강남·종로·성수 방향은 지하철이 빠릅니다.',
+    nowEvening: '퇴근 정체 시간대입니다 — 같은 구간이 다시 막힙니다.',
+    nowWeekend: '주말 한낮입니다 — 성수·홍대·명동은 택시 승차 대기가 깁니다.',
+    nowNight: '심야입니다 — 미터기에 야간 할증이 붙습니다(23–02시 +40%).',
+    nowClear: '지금은 평균적으로 한산한 시간대입니다.'
+  };
+
+  var rtPick = { from: null, to: null };
+  var RT_CACHE = {};
+  var RT_LAST = null;
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function haversine(a, b) {
+    var R = 6371;
+    var dLat = (b.lat - a.lat) * Math.PI / 180;
+    var dLon = (b.lon - a.lon) * Math.PI / 180;
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function nearestHub(pt) {
+    var best = null;
+    Object.keys(RT_HUBS).forEach(function (id) {
+      var h = RT_HUBS[id];
+      var d = haversine(pt, { lat: h.y, lon: h.x });
+      if (!best || d < best.km) best = { id: id, km: d, hub: h };
+    });
+    return best;
+  }
+
+  function canTransit(e) { return !!(e && (e.id || (e.near && e.near.km <= 2.5))); }
+
+  function airportIdOf(e) {
+    if (!e) return null;
+    if (e.id && isAirport(e.id)) return e.id;
+    var ids = ['icn1', 'icn2', 'gimpo'];
+    for (var i = 0; i < ids.length; i++) {
+      var h = RT_HUBS[ids[i]];
+      if (haversine(e, { lat: h.y, lon: h.x }) < 3) return ids[i];
+    }
+    return null;
+  }
+
+  function hubEndpoint(id) {
+    var h = RT_HUBS[id];
+    if (!h) return null;
+    return { id: id, lat: h.y, lon: h.x, x: h.x, y: h.y, label: h.en, ko: h.ko, st: h.st, walk: h.walk, cable: !!h.cable };
+  }
+
+  function pointEndpoint(pt) {
+    var n = nearestHub(pt);
+    return {
+      id: null, lat: pt.lat, lon: pt.lon, x: pt.lon, y: pt.lat,
+      label: pt.label, ko: pt.label,
+      st: n.hub.st, walk: Math.min(30, Math.round(n.km * 13) + 2), near: n
+    };
+  }
+
+  function osrmRoute(a, b) {
+    var key = [a.lat.toFixed(4), a.lon.toFixed(4), b.lat.toFixed(4), b.lon.toFixed(4)].join('|');
+    if (RT_CACHE[key]) return Promise.resolve(RT_CACHE[key]);
+    var url = 'https://router.project-osrm.org/route/v1/driving/' + a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=false';
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('osrm ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j.routes || !j.routes.length) throw new Error('no route');
+      var out = { km: j.routes[0].distance / 1000, min: j.routes[0].duration / 60, src: 'osrm' };
+      RT_CACHE[key] = out;
+      return out;
+    });
+  }
+
+  function geocode(q) {
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko,en&countrycodes=kr&q=' + encodeURIComponent(q);
+    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('geocode ' + r.status);
+      return r.json();
+    }).then(function (rows) {
+      return (rows || []).map(function (r) {
+        var full = r.display_name || '';
+        var parts = full.split(',');
+        var name = (r.name || parts[0] || '').trim();
+        var addr = parts.slice(1).join(',').trim();
+        return { name: name, addr: addr, lat: parseFloat(r.lat), lon: parseFloat(r.lon) };
+      }).filter(function (r) { return !isNaN(r.lat) && !isNaN(r.lon); });
+    });
+  }
+
+  function setStatus(msg) {
+    var el = $('#geoStatus');
+    if (el) el.textContent = msg;
+  }
+
+  function showPicked(side, name) {
+    var el = $('#' + side + 'Picked');
+    if (!el) return;
+    el.hidden = false;
+    el.innerHTML = '<b>' + T.geoPicked + '</b>' + escapeHtml(name) +
+      ' <button type="button" class="x" data-clear="' + side + '">' + T.geoClear + '</button>';
+  }
+
+  function clearPicked(side) {
+    var el = $('#' + side + 'Picked');
+    if (el) { el.hidden = true; el.innerHTML = ''; }
+    var inp = $('#' + side + 'Query');
+    if (inp) inp.value = '';
+  }
+
+  function fareText() {
+    var lo = $('#fareLow'), hi = $('#fareHigh');
+    if (!lo || !hi) return '';
+    var a = String(lo.value || '').replace(/[^\d]/g, '');
+    var b = String(hi.value || '').replace(/[^\d]/g, '');
+    if (!a && !b) return '';
+    if (a && b) return T.farePrefix + ' ₩' + nf.format(Number(a)) + ' ~ ₩' + nf.format(Number(b));
+    return T.farePrefix + ' ₩' + nf.format(Number(a || b));
+  }
+
+  function applyFare(range) {
+    state.lastRange = range;
+    var lo = $('#fareLow'), hi = $('#fareHigh');
+    if (!lo || !hi) return;
+    if (lo.getAttribute('data-auto') !== '0') lo.value = nf.format(range.low);
+    if (hi.getAttribute('data-auto') !== '0') hi.value = nf.format(range.high);
+    renderCard();
+  }
+
+  function bindFinder(side) {
+    var input = $('#' + side + 'Query');
+    var list = $('#' + side + 'Results');
+    var btn = $('#' + side + 'Find');
+    if (!input || !list || !btn) return;
+    function clearList() { list.innerHTML = ''; list.hidden = true; }
+    function run() {
+      var q = input.value.trim();
+      if (q.length < 2) { setStatus(T.geoShort); return; }
+      setStatus(T.geoSearching);
+      clearList();
+      geocode(q).then(function (rows) {
+        if (!rows.length) { setStatus(T.geoNone); return; }
+        setStatus(T.geoHint);
+        list.innerHTML = rows.map(function (r, i) {
+          return '<li><button type="button" data-i="' + i + '">' + escapeHtml(r.name) +
+            '<span>' + escapeHtml(r.addr) + '</span></button></li>';
+        }).join('');
+        list.hidden = false;
+        Array.prototype.forEach.call(list.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            var r = rows[Number(b.getAttribute('data-i'))];
+            rtPick[side] = pointEndpoint({ lat: r.lat, lon: r.lon, label: r.name });
+            input.value = r.name;
+            showPicked(side, r.name);
+            clearList();
+            setStatus(T.geoHint);
+            renderRoute();
+          });
+        });
+      }).catch(function () { setStatus(T.geoBlocked); });
+    }
+    btn.addEventListener('click', run);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); run(); }
+    });
+  }
+  bindFinder('from');
+  bindFinder('to');
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-clear]') : null;
+    if (!b) return;
+    var side = b.getAttribute('data-clear');
+    rtPick[side] = null;
+    clearPicked(side);
+    renderRoute();
+  });
+
+  function renderNow() {
+    var el = $('#rtNow');
+    if (!el) return;
+    var d = new Date(Date.now() + 9 * 3600000);
+    var wd = d.getUTCDay(), h = d.getUTCHours(), mi = d.getUTCMinutes();
+    var mins = h * 60 + mi;
+    var txt, weekend = (wd === 0 || wd === 6);
+    if (!weekend && mins >= 480 && mins <= 570) txt = T.nowMorning;
+    else if (!weekend && mins >= 1080 && mins <= 1200) txt = T.nowEvening;
+    else if (weekend && mins >= 840 && mins <= 1140) txt = T.nowWeekend;
+    else if (mins >= 1380 || mins <= 240) txt = T.nowNight;
+    else txt = T.nowClear;
+    el.textContent = T.nowLabel + ' ' + ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2) + ' — ' + txt;
+  }
+
+
   function taxiRange(km, band, deluxe, airport) {
     var r = (deluxe ? RT_DELUXE : RT_RATE)[band];
     var fare = r.base + (km > r.baseKm ? Math.ceil((km - r.baseKm) / r.step) * r.per : 0);
@@ -2982,129 +3473,152 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     return { low: r100(fare), high: r100(fare * (1 + cong)) };
   }
 
-  function renderRoute() {
-    var fromId = fromSel.value, toId = toSel.value;
-    var A = RT_HUBS[fromId], B = RT_HUBS[toId];
-    if (!A || !B) return;
-    var ai = RT_ORDER.indexOf(fromId), bi = RT_ORDER.indexOf(toId);
-    var km = RT_DIST[ai][bi];
-    var dur = RT_DUR[ai][bi];
-    var airport = isAirport(fromId) || isAirport(toId);
-    var same = fromId === toId || A.st === B.st;
+  var lineName = T.koLines ? lineKo : function (n) { return n; };
 
+  function paintRoute(A, B, km, durBase, src) {
+    var same = (A.id && B.id) ? (A.id === B.id) : (haversine(A, B) < 0.05);
+    var af = airportIdOf(A), at = airportIdOf(B);
+    var airport = !!(af || at);
     var taxi = taxiRange(km, RT_BAND, false, airport);
     var dx = taxiRange(km, RT_BAND, true, airport);
-    var toll = (!same && airport && !(isAirport(fromId) && isAirport(toId))) ? 3200 : 0;
-    var roadLow = Math.max(4, Math.round(dur * (airport ? 1.02 : 1.06)));
+    var toll = (!same && airport) ? 3200 : 0;
+    var roadLow = Math.max(4, Math.round(durBase * (airport ? 1.02 : 1.06)));
     var roadFactor = RT_BAND === 'day' ? (airport ? 1.16 : 1.38) : (RT_BAND === 'n40' ? 1.10 : 1.16);
-    var roadHigh = Math.max(roadLow + 4, Math.round(dur * roadFactor * 1.08));
+    var roadHigh = Math.max(roadLow + 4, Math.round(durBase * roadFactor * 1.08));
 
-    var transit = same ? null : findRoute(A.st, B.st);
+    var canTr = canTransit(A) && canTransit(B);
+    var transit = (!same && canTr) ? findRoute(A.st, B.st) : null;
     var legs = transit ? routeLegs(transit.edges) : [];
     var isArx = legs.some(function (l) { return l.line === 'AREX'; });
     var transfers = Math.max(0, legs.length - 1);
-    var walk = A.walk + B.walk + (same ? 0 : 3);
+    var walk = canTr ? (A.walk + B.walk + (same ? 0 : 3)) : 0;
     var tMin = transit ? Math.round(transit.minutes + walk) : 0;
-    var fare = 0;
-    if (same) {
-      fare = 0;
-    } else if (airport && (fromId === 'icn1' || toId === 'icn1') && (fromId === 'icn2' || toId === 'icn2')) {
-      fare = 1200;
-    } else if (airport && isArx) {
-      var firstArx = null, lastArx = null;
-      for (var li = 0; li < legs.length; li++) {
-        if (legs[li].line === 'AREX') { if (!firstArx) firstArx = legs[li]; lastArx = legs[li]; }
-      }
-      var board = firstArx ? firstArx.from : '서울역';
-      var t2 = (toId === 'icn2' || fromId === 'icn2');
-      if (board === '인천공항2터미널') fare = 5350;
-      else if (board === '인천공항1터미널') fare = 4750;
-      else if (AREX_FARE[board]) fare = t2 ? AREX_FARE[board][1] : AREX_FARE[board][0];
-      else fare = t2 ? 5550 : 4950;
-      if (AREX_FARE[board] && A.st !== board) fare += 500;
-      if (lastArx && lastArx.to !== B.st && B.st !== '서울역') fare += 200;
-    } else {
-      var tkm = transit ? transit.km : 0;
-      fare = 1550 + Math.max(0, Math.ceil((tkm - 10) / 5)) * 100;
-    }
-    fare = Math.round(fare / 50) * 50;
 
-    var bandLabel = RT_BAND === 'day' ? '주간 미터기 · 04–22' : (RT_BAND === 'n20' ? '심야 · +20% · 22–23 / 02–04' : '심야 할증 · +40% · 23–02');
-    var tLabel = transit ? (RT_BAND === 'day' ? '차로 지금' : '차로, 한산') : '—';
-    var note = '';
+    var fare = 0;
+    if (transit) {
+      if (airport && af === 'icn1' && at === 'icn2') fare = 1200;
+      else if (airport && af === 'icn2' && at === 'icn1') fare = 1200;
+      else if (airport && isArx) {
+        var firstArx = null, lastArx = null;
+        legs.forEach(function (l) { if (l.line === 'AREX') { if (!firstArx) firstArx = l; lastArx = l; } });
+        var board = firstArx ? firstArx.from : '서울역';
+        var t2 = (at === 'icn2' || af === 'icn2');
+        if (board === '인천공항2터미널') fare = 5350;
+        else if (board === '인천공항1터미널') fare = 4750;
+        else if (AREX_FARE[board]) fare = t2 ? AREX_FARE[board][1] : AREX_FARE[board][0];
+        else fare = t2 ? 5550 : 4950;
+        if (AREX_FARE[board] && A.st !== board) fare += 500;
+        if (lastArx && lastArx.to !== B.st && B.st !== '서울역') fare += 200;
+      } else {
+        fare = 1550 + Math.max(0, Math.ceil((transit.km - 10) / 5)) * 100;
+      }
+      fare = Math.round(fare / 50) * 50;
+    }
+
+    var bandLabel = RT_BAND === 'day' ? T.bandDay : (RT_BAND === 'n20' ? T.bandN20 : T.bandN40);
+    var tLabel = RT_BAND === 'day' ? T.byCarNow : T.byCarLight;
 
     var steps = '';
-    steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + A.st + '까지 도보</b><span>' + A.walk + '분' + (A.cable ? ' · 이후 남산 케이블카' : '') + '</span></div></li>';
-    legs.forEach(function (leg) {
-      steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:' + leg.color + '"></span><div>' +
-        '<b><span class="rt-tag" style="--line-c:' + leg.color + '">' + lineKo(leg.line) + '</span>' + leg.from + ' → ' + leg.to + '</b>' +
-        '<span>' + leg.stops + '개 역 · ' + Math.round(leg.t) + '분</span></div></li>';
-    });
-    if (!same) steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + B.en + '까지 도보</b><span>' + B.walk + '분</span></div></li>';
-
-    if (airport) {
-      note = '<p class="rt-alert">공항 경로: 기사님은 공식 승차장과 미터기를 이용해야 합니다. 통행료 ₩3,200은 승객 부담이고, 인천대교로 돌면 ₩2,000입니다. 인천공항–서울 구간에는 시외 할증이 없습니다.</p>';
+    if (transit) {
+      steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + T.walkTo + ' ' + A.st + '</b><span>' + A.walk + T.min + (A.cable ? T.cableTail : '') + '</span></div></li>';
+      legs.forEach(function (leg) {
+        steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:' + leg.color + '"></span><div>' +
+          '<b><span class="rt-tag" style="--line-c:' + leg.color + '">' + lineName(leg.line) + '</span>' + leg.from + ' → ' + leg.to + '</b>' +
+          '<span>' + leg.stops + T.stops + ' · ' + Math.round(leg.t) + T.min + '</span></div></li>';
+      });
+      steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + T.walkTo + ' ' + B.label + '</b><span>' + B.walk + T.min + '</span></div></li>';
     }
 
-    var bus = busAlt(fromId, toId);
-    var busLine = bus ? '<p class="rt-sub">버스 대안: ' + bus + '</p>' : '';
-    var expressLine = (isArx && (fromId === 'seoul' || toId === 'seoul')) ? '<p class="rt-sub">AREX 직통열차 ₩13,000 · 서울역까지 43분 — 별도 승차권.</p>' : '';
-
-    var dlxLine = '모범 택시 ' + nfWon(dx.low) + '–' + nfWon(dx.high) + ' · 검정 대형 세단, 같은 미터 규칙에 요금이 높습니다(기본 ₩7,000 / 3km). 국제택시는 서울시 공식 외국어 서비스로, 공항 구간 정액 ₩75,000(홍대·B존) 또는 ₩85,000(도심·C존), 통행료 포함·야간 할증 없음. intltaxi.co.kr에서 48시간 전에 예약하거나 T1 4C / T2 3C 데스크를 이용하세요.';
+    var bus = (A.id && B.id) ? busAlt(A.id, B.id) : '';
+    var expressLine = (isArx && ((A.id === 'seoul') || (B.id === 'seoul'))) ? '<p class="rt-sub">' + T.expressNote + '</p>' : '';
+    var dlxLine = T.dlx(nfWon(dx.low), nfWon(dx.high));
 
     var naverTransit = 'https://map.naver.com/p/directions/' + A.x + ',' + A.y + ',' + encodeURIComponent(A.ko) + '/' + B.x + ',' + B.y + ',' + encodeURIComponent(B.ko) + '/-/transit';
     var naverCar = 'https://map.naver.com/p/directions/' + A.x + ',' + A.y + ',' + encodeURIComponent(A.ko) + '/' + B.x + ',' + B.y + ',' + encodeURIComponent(B.ko) + '/-/car';
     var kakaoTransit = 'https://map.kakao.com/?sX=' + A.x + '&sY=' + A.y + '&sName=' + encodeURIComponent(A.ko) + '&eX=' + B.x + '&eY=' + B.y + '&eName=' + encodeURIComponent(B.ko) + '&by=transit';
     var kakaoCar = 'https://map.kakao.com/?sX=' + A.x + '&sY=' + A.y + '&sName=' + encodeURIComponent(A.ko) + '&eX=' + B.x + '&eY=' + B.y + '&eName=' + encodeURIComponent(B.ko) + '&by=car';
+    var gDir = 'https://www.google.com/maps/dir/?api=1&origin=' + A.lat + ',' + A.lon + '&destination=' + B.lat + ',' + B.lon + '&travelmode=transit';
 
     var html = '';
-    html += '<p class="rt-place"><b>' + A.en + '</b><i></i><b>' + B.en + '</b></p>';
-    html += '<p class="rt-big">' + nfWon(taxi.low + toll) + '–' + nfWon(taxi.high + toll) + '<small>중형 택시</small></p>';
-    html += '<p class="rt-bigsub">' + (toll ? '미터 ' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + ' + 통행료 ' + nfWon(toll) + ' · ' : '') + bandLabel + '.</p>';
+    html += '<p class="rt-place"><b>' + A.label + '</b><i></i><b>' + B.label + '</b></p>';
+    html += '<p class="rt-big">' + nfWon(taxi.low + toll) + '–' + nfWon(taxi.high + toll) + '<small>' + T.mediumTaxi + '</small></p>';
+    html += '<p class="rt-bigsub">' + (toll ? T.tollBig(nfWon(taxi.low), nfWon(taxi.high), nfWon(toll)) + ' · ' : '') + bandLabel + '.</p>';
     html += '<div class="rt-chips">';
-    html += '<span class="rt-chip"><b>' + km.toFixed(1) + ' km</b> 도로</span>';
-    html += '<span class="rt-chip"><b>' + roadLow + '–' + roadHigh + '분</b> ' + tLabel + '</span>';
-    if (!same) html += '<span class="rt-chip">지하철 <b>≈ ' + tMin + '분</b>' + (transfers ? ' · 환승 ' + transfers + '회' : ' · 직행') + '</span>';
-    if (!same) html += '<span class="rt-chip">T-money <b>' + nfWon(fare) + '</b></span>';
-    if (toll) html += '<span class="rt-chip rt-chip--toll">통행료 <b>' + nfWon(toll) + '</b></span>';
+    html += '<span class="rt-chip"><b>' + km.toFixed(1) + ' km</b> ' + T.roadUnit + '</span>';
+    html += '<span class="rt-chip"><b>' + roadLow + '–' + roadHigh + T.min + '</b> ' + tLabel + '</span>';
+    if (transit) html += '<span class="rt-chip">' + T.subwayWord + ' <b>≈ ' + tMin + T.min + '</b>' + (transfers ? ' · ' + T.transfersFmt(transfers) : ' · ' + T.directWord) + '</span>';
+    if (transit && fare) html += '<span class="rt-chip">T-money <b>' + nfWon(fare) + '</b></span>';
+    if (toll) html += '<span class="rt-chip rt-chip--toll">' + T.tollWord + ' <b>' + nfWon(toll) + '</b></span>';
     html += '</div>';
 
     html += '<div class="rt-cols">';
-    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg>택시 · 미터기</h4>' +
-      '<p class="rt-taxi-num">' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + '<span> 미터</span></p>' +
+    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg>' + T.taxiTitle + '</h4>' +
+      '<p class="rt-taxi-num">' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + '<span> ' + T.meterWord + '</span></p>' +
       '<p class="rt-sub">' + dlxLine + '</p>' +
-      (toll ? '<p class="rt-sub">통행료 ' + nfWon(toll) + '은 별도이며 승객이 부담합니다(영종대교). 영수증을 꼭 받으세요: 2025년 12월부터 서울 영수증은 미터 요금과 통행료를 영어로 따로 표시합니다.</p>' : '') +
+      (toll ? '<p class="rt-sub">' + T.tollNote(nfWon(toll)) + '</p>' : '') +
       '</div>';
-    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l-2 2M16 20l2 2M8 8h.01M12 8h.01"/></svg>지하철 경로</h4>';
+    html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l-2 2M16 20l2 2M8 8h.01M12 8h.01"/></svg>' + T.subwayTitle + '</h4>';
     if (same) {
-      html += '<p class="rt-main">같은 역입니다 — 걸어가거나 다른 목적지를 골라 보세요.</p>';
+      html += '<p class="rt-main">' + T.sameStop + '</p>';
+    } else if (!transit) {
+      html += '<p class="rt-main">' + T.noStation + '</p>';
     } else {
       html += '<ul class="rt-route">' + steps + '</ul>';
-      html += '<p class="rt-sub">T-money 카드로 ' + nfWon(fare) + ' · 문에서 문까지 약 ' + tMin + '분 · 30분 이내 환승은 한 번으로 계산. 하루 4회 이상 타면 기후동행카드 1일권 ₩5,000부터.</p>';
-      html += expressLine + busLine;
+      html += '<p class="rt-sub">' + T.transitNote(nfWon(fare), tMin) + '</p>';
+      html += expressLine + (bus ? '<p class="rt-sub">' + T.busPrefix + bus + '</p>' : '');
     }
     html += '</div></div>';
 
     html += '<div class="rt-links">' +
-      '<a class="rt-link rt-link--naver" href="' + naverTransit + '" target="_blank" rel="noopener">네이버 · 대중교통 ↗</a>' +
-      '<a class="rt-link rt-link--kakao" href="' + kakaoTransit + '" target="_blank" rel="noopener">카카오 · 대중교통 ↗</a>' +
-      '<a class="rt-link" href="' + naverCar + '" target="_blank" rel="noopener">네이버 · 자차 ↗</a>' +
-      '<a class="rt-link" href="' + kakaoCar + '" target="_blank" rel="noopener">카카오 · 자차 ↗</a>' +
+      '<a class="rt-link rt-link--naver" href="' + naverTransit + '" target="_blank" rel="noopener">' + T.linkNaverTransit + '</a>' +
+      '<a class="rt-link rt-link--kakao" href="' + kakaoTransit + '" target="_blank" rel="noopener">' + T.linkKakaoTransit + '</a>' +
+      '<a class="rt-link rt-link--google" href="' + gDir + '" target="_blank" rel="noopener">' + T.linkGoogle + '</a>' +
+      '<a class="rt-link" href="' + naverCar + '" target="_blank" rel="noopener">' + T.linkNaverCar + '</a>' +
+      '<a class="rt-link" href="' + kakaoCar + '" target="_blank" rel="noopener">' + T.linkKakaoCar + '</a>' +
       '</div>';
+    html += '<p class="rt-gnote">' + T.googleNote + '</p>';
 
-    if (note) html += note;
+    if (airport) html += '<p class="rt-alert">' + T.airportNote + '</p>';
 
-    html += '<ul class="rt-tips">' +
-      '<li>미터기는 ' + (RT_BAND === 'day' ? '₩4,800' : (RT_BAND === 'n20' ? '₩5,800' : '₩6,700')) + '부터 시작합니다. 더 높게 시작하거나 기사님이 정액을 제안하면 다른 택시를 타세요.</li>' +
-      '<li>야간 요금은 이미 미터기에 반영됩니다: 22–23시·02–04시 +20%, 23–02시 +40%.</li>' +
-      (toll ? '<li>통행료는 별도이고 승객 부담입니다: 영종대교 경유(보통 경로) ₩3,200, 인천대교 경유 ₩2,000.</li>' : '<li>교통 상황이 변수입니다: 시속 15.7km 아래에서는 30초마다 ₩100이 붙습니다. 위쪽 숫자는 혼잡 시간 추정치이지 견적이 아닙니다.</li>') +
-      '<li>버스가 낫다면? 시내버스 ₩1,500, 마을버스 ₩1,200. T-money로 30분 이내 환승(21:00–07:00은 60분)은 한 번으로 칩니다.</li>' +
-      '<li>카카오T나 우버로 호출하세요 — 앱 추정액은 구속력이 없고 미터기가 기준입니다. 바가지요금을 받았다면 영수증을 챙겨 120(다산콜센터, 외국어 상담)이나 112에 신고하세요.</li>' +
-      '</ul>';
+    html += '<p class="rt-note-src">' + T.srcLabel(src, km) + '</p>';
+
+    html += '<ul class="rt-tips">';
+    T.tips(toll).forEach(function (tip) { html += '<li>' + tip + '</li>'; });
+    html += '</ul>';
 
     $('#routeOut').innerHTML = html;
+
+    if (!same) {
+      var low = Math.round((taxi.low * 0.95) / 100) * 100 + toll;
+      var high = Math.round((taxi.high * 1.12) / 100) * 100 + toll;
+      applyFare({ low: low, high: high });
+    }
   }
 
+  function renderRoute() {
+    if (!fromSel || !toSel) return;
+    var A = rtPick.from || hubEndpoint(fromSel.value);
+    var B = rtPick.to || hubEndpoint(toSel.value);
+    if (!A || !B) return;
+    if (A.id && B.id) {
+      var ai = RT_ORDER.indexOf(A.id), bi = RT_ORDER.indexOf(B.id);
+      if (ai > -1 && bi > -1) {
+        paintRoute(A, B, RT_DIST[ai][bi], RT_DUR[ai][bi], 'matrix');
+        return;
+      }
+    }
+    $('#routeOut').innerHTML = '<div class="rt-loading"><span></span>' + T.loading + '</div>';
+    var token = { A: A, B: B };
+    RT_LAST = token;
+    osrmRoute(A, B).then(function (r) {
+      if (RT_LAST !== token) return;
+      paintRoute(A, B, r.km, r.min, r.src);
+    }).catch(function () {
+      if (RT_LAST !== token) return;
+      var km = haversine(A, B) * 1.32;
+      paintRoute(A, B, km, km / 0.32, 'straight');
+    });
+  }
   var fromSel = $('#fromSel'), toSel = $('#toSel');
   if (fromSel && toSel) {
     fromSel.value = 'icn1';
@@ -3116,28 +3630,67 @@ html[lang="ko"] .display{letter-spacing:-.03em}
         renderRoute();
       });
     });
-    fromSel.addEventListener('change', renderRoute);
-    toSel.addEventListener('change', renderRoute);
+    fromSel.addEventListener('change', function () { rtPick.from = null; clearPicked('from'); renderRoute(); });
+    toSel.addEventListener('change', function () { rtPick.to = null; clearPicked('to'); renderRoute(); });
     $('#swapBtn').addEventListener('click', function () {
       var a = fromSel.value;
       fromSel.value = toSel.value;
       toSel.value = a;
+      var pf = rtPick.from;
+      rtPick.from = rtPick.to;
+      rtPick.to = pf;
+      if (rtPick.from) showPicked('from', rtPick.from.label); else clearPicked('from');
+      if (rtPick.to) showPicked('to', rtPick.to.label); else clearPicked('to');
       renderRoute();
     });
     $$('.lm-route').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var hub = btn.getAttribute('data-hub');
-        if (!RT_HUBS[hub]) return;
-        toSel.value = hub;
-        if (fromSel.value === hub) fromSel.value = 'seoul';
+        var lat = parseFloat(btn.getAttribute('data-lat'));
+        var lon = parseFloat(btn.getAttribute('data-lon'));
+        var name = btn.getAttribute('data-name') || (RT_HUBS[hub] ? RT_HUBS[hub].en : '');
+        if (!isNaN(lat) && !isNaN(lon)) {
+          if (RT_HUBS[hub]) toSel.value = hub;
+          rtPick.to = pointEndpoint({ lat: lat, lon: lon, label: name });
+          var inp = $('#toQuery');
+          if (inp) inp.value = name;
+          showPicked('to', name);
+        } else if (RT_HUBS[hub]) {
+          rtPick.to = null;
+          toSel.value = hub;
+          clearPicked('to');
+        } else {
+          return;
+        }
         renderRoute();
         document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(RT_HUBS[hub].en + ' 목적지로 설정했습니다');
+        showToast(name + T.setDest);
       });
     });
+    ['fareLow', 'fareHigh'].forEach(function (id) {
+      var el = $('#' + id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        el.setAttribute('data-auto', '0');
+        var digits = el.value.replace(/[^\d]/g, '');
+        el.value = digits ? nf.format(Number(digits)) : '';
+        renderCard();
+      });
+    });
+    var fareResetEl = $('#fareReset');
+    if (fareResetEl) fareResetEl.addEventListener('click', function () {
+      var lo = $('#fareLow'), hi = $('#fareHigh');
+      if (!lo || !hi || !state.lastRange) return;
+      lo.value = nf.format(state.lastRange.low);
+      hi.value = nf.format(state.lastRange.high);
+      lo.setAttribute('data-auto', '1');
+      hi.setAttribute('data-auto', '1');
+      renderCard();
+    });
+    renderNow();
+    setInterval(renderNow, 60000);
     renderRoute();
   }
-
 })();
 </script>
 </body>
