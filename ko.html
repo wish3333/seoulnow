@@ -555,6 +555,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
 .card__img,.mini__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .card__media--photo::after{box-shadow:inset 0 -96px 80px -58px rgba(10,18,28,.72)}
 .card__media--photo .reel-cap{border-color:rgba(255,255,255,.7)}
+.card__media--photo .preview-tag{color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(10,20,30,.6)}
 .mini--photo .mini__img{filter:saturate(1.03) contrast(1.02)}
 .mini--photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:12px;
   background:linear-gradient(180deg,rgba(10,18,28,.16),transparent 30%,transparent 55%,rgba(10,18,28,.42))}
@@ -1270,7 +1271,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
         </div>
         <div class="verify-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          <span>모든 카드에 출처와 마지막 확인 날짜를 적습니다. 카드 이미지는 AI로 만든 편집용 이미지이고, 실제 운영 버전에서는 각 카드가 크리에이터 계정의 원본 쇼츠·릴스를 재생합니다.</span>
+          <span>모든 카드에 출처와 마지막 확인 날짜를 적습니다. 카드 이미지는 AI로 만든 편집용 이미지이고, 실제 릴스 3장은 크리에이터 원본 릴스의 한 장면을 씁니다. 그 카드는 원본 쇼츠·릴스를 모달에서 재생하거나 크리에이터 계정의 원본을 열어 줍니다.</span>
         </div>
       </div>
 
