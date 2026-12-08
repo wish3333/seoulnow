@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>SeoulNow — 서울의 지금 · 릴스·공식 관광지·서울 택시비 (한국어 검수판)</title>
 <meta name="description" content="서울 팝업, K뷰티 신제품, 줄 서는 카페를 한국 크리에이터의 릴스·쇼츠에서 모아 정리한 한국어 가이드. 궁궐·박물관·시장의 공식 운영시간과 입장료·예약 규칙, 서울 경로·택시비 계산기, 택스리펀 계산기, 택시·알레르기용 한국어 큰글씨 카드까지.">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231E3A5F'/%3E%3Cpath d='M12 41c9-11 15-19 20-24 5 5 11 13 20 24' fill='none' stroke='%23C9A46B' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 46h32' stroke='%23C9A46B' stroke-width='1.6' opacity='.7'/%3E%3Ccircle cx='32' cy='34' r='3.2' fill='%237FB3A7'/%3E%3C/svg%3E">
 <meta property="og:title" content="SeoulNow — 서울의 지금 · 릴스·공식 관광지·서울 택시비 (한국어 검수판)">
 <meta property="og:description" content="서울 팝업과 K뷰티 신제품, 궁궐·박물관의 공식 운영시간과 입장료, 그리고 타기 전에 미터기를 알려주는 경로·택시비 계산기.">
@@ -774,6 +774,114 @@ html[lang="ko"] .display{letter-spacing:-.03em}
 .show-fare{font-family:var(--kr);font-size:clamp(13px,2vw,22px);font-weight:700;color:var(--gold-ink);margin:0;max-width:30ch;line-height:1.4}
 .lm-card[data-lm-cat="experience"] .lm-adm{background:var(--celadon-tint);border-color:#C6DED5;color:#2F5D53}
 
+
+/* ============================================================
+   v7 — clean white canvas · vertical-groove giwa · single-tab view
+   ============================================================ */
+:root{
+  --hanji:#FFFFFF; --hanji-2:#F6F8F7; --hanji-3:#EAEFEC;
+  --line:#E3E8E5; --line-2:#C9D2CD;
+  --shadow-sm:0 1px 2px rgba(20,38,32,.05),0 10px 26px -22px rgba(30,58,95,.42);
+  --shadow:0 26px 56px -42px rgba(30,58,95,.55),0 2px 7px rgba(20,38,32,.05);
+}
+html{background:#fff}
+body{background:#fff}
+body::before{background:radial-gradient(120% 55% at 50% -12%,rgba(30,58,95,.045),transparent 62%),
+  radial-gradient(85% 45% at 100% 100%,rgba(61,122,110,.035),transparent 68%)}
+.head{background:rgba(255,255,255,.9)}
+.mnav a{background:#fff}
+.how{background:var(--hanji-2)}
+.tool,.form-card,.mini,.partner{background:#fff}
+
+/* ---- giwa band: vertical tile courses, round eave-end tiles ---- */
+.giwa{background:#0C1828;line-height:0;box-shadow:inset 0 -14px 22px -14px rgba(2,8,16,.9)}
+.giwa svg{display:block;width:100%;height:88px}
+
+/* ---- header: "all of Seoul" home button ---- */
+.home-btn{display:none;align-items:center;gap:6px;border:1px solid var(--line-2);background:#fff;
+  border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:650;letter-spacing:.01em;
+  color:var(--ink-2);cursor:pointer;font-family:var(--sans);transition:border-color .18s,color .18s,background .18s}
+.home-btn svg{width:13px;height:13px;flex:0 0 auto}
+.home-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.home-btn[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#FBF9F3}
+@media(min-width:920px){.home-btn{display:inline-flex}}
+
+/* ---- tab bar (only in single-section view) ---- */
+.tabbar{display:none;position:sticky;top:0;z-index:58;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -22px rgba(30,58,95,.5)}
+body.is-tab .tabbar{display:block}
+.tabbar__inner{display:flex;align-items:center;gap:9px;padding:9px 0}
+.tabbar__back{flex:0 0 auto;border:1px solid var(--indigo);background:var(--indigo);color:#FBF9F3;
+  border-radius:999px;padding:6px 13px;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.tabbar__back:hover{background:var(--indigo-2)}
+.tabbar__links{display:flex;gap:6px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent 100%)}
+.tabbar__links::-webkit-scrollbar{display:none}
+.tabbar__links a{flex:0 0 auto;font-size:10.5px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);
+  border-radius:999px;padding:5px 11px;color:var(--ink-2);white-space:nowrap;background:#fff}
+.tabbar__links a:hover{border-color:var(--indigo);color:var(--indigo)}
+.tabbar__links a[aria-current="page"]{background:var(--gold-tint);border-color:var(--gold-2);color:var(--gold-ink)}
+
+/* ---- single-section view ---- */
+body.is-tab .head{position:relative}
+body.is-tab .mnav{display:none}
+body.is-tab main > section:not(.is-active-tab),
+body.is-tab main > .hero,
+body.is-tab main > .partners,
+body.is-tab main > .how,
+body.is-tab main > .ticker{display:none!important}
+body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.6vw,40px);min-height:62vh}
+@media(prefers-reduced-motion:no-preference){body.is-tab main > section.is-active-tab{animation:v7in .26s ease both}}
+@keyframes v7in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---- 3-step band: compact, centred ---- */
+.how{padding:clamp(24px,3.6vw,38px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how__inner{max-width:min(720px,92vw);margin-inline:auto;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:#fff;box-shadow:var(--shadow-sm);padding:8px 0;text-align:center;gap:0}
+.how__step{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 18px;
+  border-top:1px dashed var(--line)}
+.how__step:first-child{border-top:0}
+.how__step p{max-width:30ch;margin-inline:auto}
+.how__step strong{margin-bottom:3px}
+@media(min-width:840px){
+  .how__step{border-top:0;border-left:1px dashed var(--line);padding:20px 18px}
+  .how__step:first-child{border-left:0}
+}
+
+/* ---- closing-soon ticker: centred, width-limited ---- */
+.ticker{max-width:min(760px,92vw);margin:18px auto 0;background:#fff;border:1px solid var(--line);
+  border-radius:999px;box-shadow:var(--shadow-sm);
+  mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.ticker__track{padding:11px 0}
+
+/* ---- taxi block: breathing room under the buttons ---- */
+.hail{margin:16px 0 0;padding-bottom:8px}
+.hail__note{margin:10px 0 0;padding-bottom:2px;line-height:1.65}
+.hail--compact{margin-top:16px;padding-top:14px;padding-bottom:14px;margin-bottom:4px}
+.hail--compact + .fine,.hail + .fine{margin-top:16px}
+
+/* ---- four seasons band ---- */
+.season-band{margin:0 0 26px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,#FCFDFD,#F4F8F6)}
+.season-band__t{margin:0 0 13px;text-align:center;font-family:var(--serif);font-size:15.5px;font-weight:600;
+  letter-spacing:-.01em;color:var(--ink)}
+.season-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.season{border:1px solid var(--line);border-top:3px solid var(--line-2);border-radius:14px;background:#fff;padding:11px 13px}
+.season b{display:block;font-family:var(--serif);font-size:14.5px;letter-spacing:-.01em;color:var(--ink)}
+.season span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  font-weight:700;margin:2px 0 6px}
+.season p{margin:0;font-size:11px;line-height:1.55;color:var(--ink-2)}
+.season--spring{border-top-color:#E3A5B7}
+.season--summer{border-top-color:#4E97D4}
+.season--autumn{border-top-color:#CE8A41}
+.season--winter{border-top-color:#6C89AE}
+
+/* ---- contact form -> Google Form ---- */
+.form-alt{display:inline-block;margin:12px 0 0;font-size:11.5px;font-weight:600;color:var(--indigo);
+  text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.form-alt:hover{border-color:var(--indigo)}
+.success .btn+.btn{margin-top:9px}
+
 </style>
 <style>
 /* ==================== v6 additions ==================== */
@@ -888,7 +996,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
 <a class="skip" href="#feed">라이브 피드로 바로 가기</a>
 
 <!-- giwa roof-tile band -->
-<div class="giwa" aria-hidden="true"><svg width="100%" height="64" focusable="false"><defs><linearGradient id="gwtile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31557F"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient><pattern id="gwpat" width="90" height="64" patternUnits="userSpaceOnUse"><rect width="90" height="64" fill="#152A44"/><rect x="0" y="0" width="90" height="1" fill="#5E86AE" fill-opacity=".22"/><path d="M-45.0 16 A15 15 0 0 1 -15.0 16 Z" fill="url(#gwtile)"/><path d="M-15.0 16 A15 15 0 0 1 15.0 16 Z" fill="url(#gwtile)"/><path d="M15.0 16 A15 15 0 0 1 45.0 16 Z" fill="url(#gwtile)"/><path d="M45.0 16 A15 15 0 0 1 75.0 16 Z" fill="url(#gwtile)"/><path d="M75.0 16 A15 15 0 0 1 105.0 16 Z" fill="url(#gwtile)"/><path d="M105.0 16 A15 15 0 0 1 135.0 16 Z" fill="url(#gwtile)"/><path d="M-30.0 31 A15 15 0 0 1 0.0 31 Z" fill="url(#gwtile)"/><path d="M0.0 31 A15 15 0 0 1 30.0 31 Z" fill="url(#gwtile)"/><path d="M30.0 31 A15 15 0 0 1 60.0 31 Z" fill="url(#gwtile)"/><path d="M60.0 31 A15 15 0 0 1 90.0 31 Z" fill="url(#gwtile)"/><path d="M90.0 31 A15 15 0 0 1 120.0 31 Z" fill="url(#gwtile)"/><path d="M-45.0 46 A15 15 0 0 1 -15.0 46 Z" fill="url(#gwtile)"/><path d="M-15.0 46 A15 15 0 0 1 15.0 46 Z" fill="url(#gwtile)"/><path d="M15.0 46 A15 15 0 0 1 45.0 46 Z" fill="url(#gwtile)"/><path d="M45.0 46 A15 15 0 0 1 75.0 46 Z" fill="url(#gwtile)"/><path d="M75.0 46 A15 15 0 0 1 105.0 46 Z" fill="url(#gwtile)"/><path d="M105.0 46 A15 15 0 0 1 135.0 46 Z" fill="url(#gwtile)"/><path d="M-30.0 61 A15 15 0 0 1 0.0 61 Z" fill="url(#gwtile)"/><path d="M0.0 61 A15 15 0 0 1 30.0 61 Z" fill="url(#gwtile)"/><path d="M30.0 61 A15 15 0 0 1 60.0 61 Z" fill="url(#gwtile)"/><path d="M60.0 61 A15 15 0 0 1 90.0 61 Z" fill="url(#gwtile)"/><path d="M90.0 61 A15 15 0 0 1 120.0 61 Z" fill="url(#gwtile)"/><rect x="0" y="60.8" width="90" height="1.2" fill="#C9A46B" fill-opacity=".7"/><rect x="0" y="59.2" width="90" height=".5" fill="#C9A46B" fill-opacity=".16"/><circle cx="45.0" cy="50" r="13" fill="#1A3250" stroke="#C9A46B" stroke-opacity=".88" stroke-width=".95"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(0.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(45.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(90.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(135.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(180.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(225.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(270.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(315.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><circle cx="45.0" cy="50" r="3.64" fill="none" stroke="#D3AE74" stroke-opacity="0.48" stroke-width="0.7200000000000001"/><circle cx="45.0" cy="50" r="1.30" fill="#E0C289" fill-opacity=".85"/><circle cx="135.0" cy="50" r="13" fill="#1A3250" stroke="#C9A46B" stroke-opacity=".88" stroke-width=".95"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(22.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(67.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(112.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(157.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(202.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(247.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(292.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(337.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><circle cx="135.0" cy="50" r="3.64" fill="none" stroke="#D3AE74" stroke-opacity="0.48" stroke-width="0.7200000000000001"/><circle cx="135.0" cy="50" r="1.30" fill="#E0C289" fill-opacity=".85"/></pattern></defs><rect width="100%" height="64" fill="url(#gwpat)"/></svg></div>
+<div class="giwa" aria-hidden="true"><svg width="100%" height="88" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="gwRidge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17293E"/><stop offset="0.10" stop-color="#3D5E88"/><stop offset="0.34" stop-color="#7EA0C4"/><stop offset="0.52" stop-color="#6A8DB4"/><stop offset="0.78" stop-color="#2E4A6C"/><stop offset="0.92" stop-color="#1B2F47"/><stop offset="1" stop-color="#101E2F"/></linearGradient><linearGradient id="gwValley" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08111D"/><stop offset="0.16" stop-color="#122234"/><stop offset="0.33" stop-color="#1E3349"/><stop offset="0.5" stop-color="#27405F"/><stop offset="0.67" stop-color="#1E3349"/><stop offset="0.84" stop-color="#122234"/><stop offset="1" stop-color="#08111D"/></linearGradient><linearGradient id="gwEave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152740"/><stop offset="0.45" stop-color="#0A1626"/><stop offset="1" stop-color="#050D18"/></linearGradient><radialGradient id="gwDisc" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#8DAECE"/><stop offset="0.42" stop-color="#42618A"/><stop offset="1" stop-color="#132235"/></radialGradient><pattern id="gwpat" width="56" height="88" patternUnits="userSpaceOnUse"><rect width="56" height="64" fill="url(#gwValley)"/><rect x="19.0" y="0" width="18" height="64" fill="url(#gwRidge)"/><rect x="19.0" y="0" width="1.7" height="64" fill="#A6C1DC" opacity=".30"/><rect x="35.3" y="0" width="1.7" height="64" fill="#05101C" opacity=".60"/><rect x="0" y="14" width="56" height="1.5" fill="#050D18" opacity=".55"/><rect x="0" y="16" width="56" height="0.9" fill="#A9C4DE" opacity=".17"/><rect x="19.0" y="12" width="18" height="3.2" fill="#0A1524" opacity=".35"/><rect x="0" y="30" width="56" height="1.5" fill="#050D18" opacity=".55"/><rect x="0" y="32" width="56" height="0.9" fill="#A9C4DE" opacity=".17"/><rect x="19.0" y="28" width="18" height="3.2" fill="#0A1524" opacity=".35"/><rect x="0" y="46" width="56" height="1.5" fill="#050D18" opacity=".55"/><rect x="0" y="48" width="56" height="0.9" fill="#A9C4DE" opacity=".17"/><rect x="19.0" y="44" width="18" height="3.2" fill="#0A1524" opacity=".35"/><rect x="0" y="64" width="56" height="24" fill="url(#gwEave)"/><rect x="0" y="64" width="56" height="1.7" fill="#C9A46B" opacity=".72"/><rect x="0" y="66.4" width="56" height="0.7" fill="#7FB3A7" opacity=".55"/><circle cx="28.0" cy="76.0" r="10.6" fill="url(#gwDisc)" stroke="#C9A46B" stroke-opacity=".78" stroke-width="1"/><circle cx="28.0" cy="76.0" r="6.3" fill="none" stroke="#DBBC86" stroke-opacity=".45" stroke-width=".8"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(0 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(60 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(120 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(180 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(240 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(300 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><circle cx="28.0" cy="76.0" r="1.6" fill="#EBD09E" fill-opacity=".9"/><path d="M-6 66 h12 v22 h-12 z" fill="#0D1A2A" stroke="#223A58" stroke-width=".8"/><rect x="-6" y="66" width="12" height="1" fill="#C9A46B" opacity=".32"/></pattern></defs><rect width="100%" height="100%" fill="url(#gwpat)"/></svg></div>
 
 <div class="topbar">
   <div class="wrap topbar__inner">
@@ -908,6 +1016,10 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       </svg>
       <span>SeoulNow<small>서울의 지금</small></span>
     </a>
+    <button class="home-btn" type="button" data-home aria-pressed="true" aria-label="전체 화면으로 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6M6.2 9.4V20h11.6V9.4"/></svg>
+      <span>전체 보기</span>
+    </button>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#feed">실시간 핫플</a>
       <a href="#landmarks">대표 관광지</a>
@@ -923,6 +1035,20 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     </a>
   </div>
 </header>
+<div class="tabbar" id="tabBar" hidden>
+  <div class="wrap tabbar__inner">
+    <button class="tabbar__back" type="button" data-home aria-pressed="true">← 전체 보기</button>
+    <nav class="tabbar__links" aria-label="섹션">
+      <a href="#feed">실시간 핫플</a>
+      <a href="#landmarks">대표 관광지</a>
+      <a href="#tools">여행 편리도구</a>
+      <a href="#caution">주의사항</a>
+      <a href="#basics">기본 인사말</a>
+      <a href="#contact">문의/요청</a>
+      <a href="#creators">크리에이터</a>
+    </nav>
+  </div>
+</div>
 <nav class="wrap mnav" aria-label="섹션">
   <a href="#feed">실시간 핫플</a>
   <a href="#landmarks">대표 관광지</a>
@@ -2622,6 +2748,8 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
         </div>
       </div>
 
+      <div class="season-band"><p class="season-band__t">사계절, 도시 하나 — 언제 오느냐에 따라 달라지는 것</p><div class="season-grid"><div class="season season--spring"><b>백</b><span>3월 말 ~ 4월 초</span><p>벚꽃 시즌. <b>여의도·석촌호수는 주말에 인파가 몰리니 오전 9시 전에.</b> 아침은 아직 5도까지 떨어지니 얇은 겉옷을 챙기세요.</p></div><div class="season season--summer"><b>여름</b><span>6월 ~ 8월</span><p>계곡·해수욕장·한강 물놀이 — 그리고 <b>장마</b>. 6월 말~7월은 갑작스러운 폭우가 잦아 접이식 우산이 필수이고, 야외 팝업은 일찍 닫습니다.</p></div><div class="season season--autumn"><b>가을</b><span>10월 ~ 11월</span><p>1년 중 걷기 가장 좋은 날씨. <b>단풍은 10월 말~11월 초 절정</b>, 후원(비원)은 몇 칠 전에 매진. 아침 8도·낮 20도라 겹쳐 입는 게 좋습니다.</p></div><div class="season season--winter"><b>겨울</b><span>12월 ~ 2월</span><p><b>한파 주의.</b> 바람까지 불면 촴감 -10도 아래로 갑니다. 롱패딩·핫팬·내복은 선택이 아니고, 궁궐·야외 대기는 매우 혹독합니다.</p></div></div></div>
+
       <div class="caution-tabs" role="tablist" aria-label="주의사항"><button class="filter" type="button" role="tab" aria-selected="true" data-ct="crowd">혼잡·공휴일</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="emergency">위급상황</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="translate">바로 번역</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="daily">생활·예절</button></div>
 
       <div class="ct-panel" id="ct-crowd" role="tabpanel">
@@ -2666,7 +2794,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       </div>
 
       <div class="ct-panel" id="ct-daily" role="tabpanel" hidden>
-        <div class="caution-grid caution-grid--three"><div class="ct-card"><h4>돈·카드</h4><p>팁은 어디서도 기대하지 않습니다. 택시·시장·편의점 모두 카드가 되고, 작은 노점을 위해 1~2만 원 현금을 두세요. 택스리펀은 공항이나 계산대에서 즉시.</p></div><div class="ct-card"><h4>전압·물</h4><p>220V, C/F 둥근 두 구 플러그 — 어댑터를 챙기세요. 수돗물은 마셔도 되고, 생수는 어디서나 쌉니다.</p></div><div class="ct-card"><h4>신발·실내</h4><p>집·게스트하우스·일부 식당에서는 신발을 벗습니다. 실내 흡연은 전자담배까지 금지입니다.</p></div><div class="ct-card"><h4>지하철</h4><p>통화는 짧고 조용히, 대부분 노선에서 음식물 섭취 금지, 내리는 사람 먼저. 양 끝 우선석은 비워 두는 게 규칙입니다.</p></div><div class="ct-card"><h4>쓰레기·화장실</h4><p>길거리 쓰레기통은 드뭅니다 — 컵은 편의점이나 역까지 들고 가세요. 무료 화장실은 쇼핑몰·역·카페에 있습니다.</p></div><div class="ct-card"><h4>사진·사람</h4><p>사람을 찍을 때는 먼저 물어보고, 북촌·한옥마을에서는 집 창문 쪽으로 찍지 마세요. 궁궐 삼각대·상업 촬영은 허가가 필요합니다.</p></div></div>
+        <div class="caution-grid caution-grid--three"><div class="ct-card"><h4>돈·카드</h4><p>팁은 어디서도 기대하지 않습니다. 택시·시장·편의점 모두 카드가 되고, 작은 노점을 위해 1~2만 원 현금을 두세요. 택스리펀은 공항이나 계산대에서 즉시.</p></div><div class="ct-card"><h4>전압·물</h4><p>220V, C/F 둥근 두 구 플러그 — 어댑터를 챙기세요. 수돗물은 마셔도 되고, 생수는 어디서나 쌉니다.</p></div><div class="ct-card"><h4>신발·실내</h4><p>집·게스트하우스·일부 식당에서는 신발을 벗습니다. 실내 흡연은 전자담배까지 금지입니다.</p></div><div class="ct-card"><h4>지하철</h4><p>통화는 짧고 조용히, 대부분 노선에서 음식물 섭취 금지, 내리는 사람 먼저. 양 끝 우선석은 비워 두는 게 규칙입니다.</p></div><div class="ct-card"><h4>쓰레기·화장실</h4><p>길거리 쓰레기통은 드뭅니다 — 컵은 편의점이나 역까지 들고 가세요. 무료 화장실은 쇼핑몰·역·카페에 있습니다.</p></div><div class="ct-card"><h4>사진·사람</h4><p><b>한국인은 사진에 진심이에요! 부탁하면 인생샷 각도로 열정적으로 찍어 줍니다.</b> 다만 북촌·한옥마을에서는 집 창문 쪽으로 찍지 말고, 궁궐 삼각대·상업 촬영은 허가가 필요합니다.</p></div></div>
       </div>
     </div>
   </section>
@@ -2676,7 +2804,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-head__eyebrow">기본 인사말 & 신조어 · KOREAN BASICS</p>
+          <p class="sec-head__eyebrow">기본 인사말 · KOREAN BASICS</p>
           <h2 class="sec-title">한마디면<br>훨씬 편해집니다.</h2>
           <p class="sec-ko" lang="ko">주문·계산·길 묻기·도움 요청까지 14마디면 충분합니다.</p>
           <p class="sec-sub">여행에서 쓰는 말은 정해져 있습니다. 카드를 누르면 큰 한국어로 화면에 뜨니, 그대로 보여주면 됩니다.</p>
@@ -2688,10 +2816,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       </div>
       <div class="ct-lead ct-lead--sm"><h3>이 14마디면 대부분 해결됩니다</h3><p>발음은 영어권 기준으로 적었습니다. 상대가 읽는 것은 화면의 한국어입니다.</p></div>
       <div class="basic-grid"><button class="basic" type="button" data-phrase="안녕하세요" data-ro="an-nyeong-ha-se-yo" data-en="인사 · 아침부터 밤까지 씁니다"><span class="ko">안녕하세요</span><span class="ro">an-nyeong-ha-se-yo</span><span class="en">인사 · 아침부터 밤까지 씁니다</span></button><button class="basic" type="button" data-phrase="감사합니다" data-ro="gam-sa-ham-ni-da" data-en="고마울 때"><span class="ko">감사합니다</span><span class="ro">gam-sa-ham-ni-da</span><span class="en">고마울 때</span></button><button class="basic" type="button" data-phrase="죄송합니다" data-ro="joe-song-ham-ni-da" data-en="미안할 때"><span class="ko">죄송합니다</span><span class="ro">joe-song-ham-ni-da</span><span class="en">미안할 때</span></button><button class="basic" type="button" data-phrase="잠시만요" data-ro="jam-si-man-yo" data-en="기다려 달라고 할 때"><span class="ko">잠시만요</span><span class="ro">jam-si-man-yo</span><span class="en">기다려 달라고 할 때</span></button><button class="basic" type="button" data-phrase="이거 얼마예요?" data-ro="i-geo eol-ma-ye-yo?" data-en="가격을 물을 때"><span class="ko">이거 얼마예요?</span><span class="ro">i-geo eol-ma-ye-yo?</span><span class="en">가격을 물을 때</span></button><button class="basic" type="button" data-phrase="포장해 주세요" data-ro="po-jang-hae ju-se-yo" data-en="포장 요청"><span class="ko">포장해 주세요</span><span class="ro">po-jang-hae ju-se-yo</span><span class="en">포장 요청</span></button><button class="basic" type="button" data-phrase="화장실 어디예요?" data-ro="hwa-jang-sil eo-di-ye-yo?" data-en="화장실 위치"><span class="ko">화장실 어디예요?</span><span class="ro">hwa-jang-sil eo-di-ye-yo?</span><span class="en">화장실 위치</span></button><button class="basic" type="button" data-phrase="계산해 주세요" data-ro="gye-san-hae ju-se-yo" data-en="계산 요청"><span class="ko">계산해 주세요</span><span class="ro">gye-san-hae ju-se-yo</span><span class="en">계산 요청</span></button><button class="basic" type="button" data-phrase="카드 돼요?" data-ro="ka-deu dwae-yo?" data-en="카드 결제가 되는지"><span class="ko">카드 돼요?</span><span class="ro">ka-deu dwae-yo?</span><span class="en">카드 결제가 되는지</span></button><button class="basic" type="button" data-phrase="여기요" data-ro="yeo-gi-yo" data-en="직원을 부를 때"><span class="ko">여기요</span><span class="ro">yeo-gi-yo</span><span class="en">직원을 부를 때</span></button><button class="basic" type="button" data-phrase="영어 하세요?" data-ro="yeong-eo ha-se-yo?" data-en="영어 가능 여부"><span class="ko">영어 하세요?</span><span class="ro">yeong-eo ha-se-yo?</span><span class="en">영어 가능 여부</span></button><button class="basic" type="button" data-phrase="맵지 않게 해 주세요" data-ro="maep-ji an-ke hae ju-se-yo" data-en="맵기 조절 요청"><span class="ko">맵지 않게 해 주세요</span><span class="ro">maep-ji an-ke hae ju-se-yo</span><span class="en">맵기 조절 요청</span></button><button class="basic" type="button" data-phrase="사진 찍어 주세요" data-ro="sa-jin jjik-eo ju-se-yo" data-en="사진을 부탁할 때"><span class="ko">사진 찍어 주세요</span><span class="ro">sa-jin jjik-eo ju-se-yo</span><span class="en">사진을 부탁할 때</span></button><button class="basic" type="button" data-phrase="택시 불러 주세요" data-ro="taek-si bul-leo ju-se-yo" data-en="택시 호출 부탁"><span class="ko">택시 불러 주세요</span><span class="ro">taek-si bul-leo ju-se-yo</span><span class="en">택시 호출 부탁</span></button></div>
-      <div class="ct-lead ct-lead--sm" style="margin-top:34px"><h3>요즘 실제로 보게 되는 신조어</h3><p>릴스 자막, 메뉴, 카카오톡에서 만나는 말들. 읽는 재미로 — 나이 많은 사장님께 존맛탱은 쓰지 마세요.</p></div>
-      <div class="slang-grid"><div class="slang"><span class="ko">대박</span><span class="ro">dae-bak</span><p><b>“완전 대단” · 좋든 나쁘든 놀라움</b></p><p class="ex">좋은 일에도 나쁜 일에도 씁니다. 대박, 이거 진짜 싸다!</p><span class="tag">어디서나</span></div><div class="slang"><span class="ko">존맛탱 · JMT</span><span class="ro">jon-mat-taeng</span><p><b>“엄청 맛있다”</b></p><p class="ex">센 표현을 부드럽게 줄인 말. 이 치킨 존맛탱.</p><span class="tag">온라인·먹방</span></div><div class="slang"><span class="ko">럭키비키</span><span class="ro">lucky-vi-ki</span><p><b>“운이 좋다” · 무엇이든 긍정으로</b></p><p class="ex">장원영의 “럭키비키”에서. 비 와서 우산 샀는데 럭키비키지.</p><span class="tag">Z세대·SNS</span></div><div class="slang"><span class="ko">킹받네</span><span class="ro">king-bat-ne</span><p><b>“열받네” 강조형</b></p><p class="ex">킹 + 열받네. 택시가 안 잡히네, 킹받네.</p><span class="tag">온라인·친한 사이</span></div><div class="slang"><span class="ko">인생샷</span><span class="ro">in-saeng-shot</span><p><b>“인생 최고의 사진”</b></p><p class="ex">여기서 인생샷 건졌다 — 여기서 최고의 사진을 건졌다.</p><span class="tag">여행·인스타</span></div><div class="slang"><span class="ko">가성비</span><span class="ro">ga-seong-bi</span><p><b>“가격 대비 성능”</b></p><p class="ex">이 식당 가성비 미쳤다 — 값에 비해 훌륭하다.</p><span class="tag">쇼핑·리뷰</span></div><div class="slang"><span class="ko">갓생</span><span class="ro">gat-saeng</span><p><b>“갓(god) + 인생” · 성실한 삶</b></p><p class="ex">오늘 아침 6시에 일어났어, 갓생 살기.</p><span class="tag">Z세대·SNS</span></div><div class="slang"><span class="ko">눈치</span><span class="ro">nun-chi</span><p><b>“분위기 파악”</b></p><p class="ex">눈치 있게 자리 좀 빼줘 — 알아서 자리를 피해 달라.</p><span class="tag">일상</span></div></div>
-      <p class="ct-small ct-small--wide">일부는 욕에서 나온 말입니다. 친구끼리 온라인에서는 괜찮지만 가게·직장에서는 쓰지 않습니다.</p>
-    </div>
+          </div>
   </section>
 
   <!-- ================= CONTACT ================= -->
@@ -2708,10 +2833,10 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       <div class="contact-wrap">
         <div class="contact-side">
           <h3>이런 내용이 도움이 됩니다</h3>
-          <ul class="contact-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>추가했으면 하는 장소 — 이름, 지역, 그 정보를 본 링크까지.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>다음에 다뤄 주길 원하는 지역 — 부산·제주·대구·수원 요청이 많습니다.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>잘못된 정보 — 운영시간, 이미 끝난 팝업, 바뀐 가격.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>페이지가 안 되는 부분 — 눌러도 반응 없는 버튼, 엉뚱한 곳으로 열리는 지도.</span></li></ul>
+          <ul class="contact-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>추가했으면 하는 장소 — 이름, 지역, 그 정보를 본 링크까지.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>다음에 다뤄 주길 원하는 지역 — 부산·제주·대구·수원 요청이 많습니다.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>잘못된 정보 — 운영시간, 이미 끝난 팝업, 바뀐 가격.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>페이지가 안 되는 부분 — 눌러도 반응 없는 버튼, 엉뚱한 곳으로 열리는 지도.<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>알고 싶은 정보</b> — 페이지에서 못 찾은 것, 떠나기 전에 궁금한 것.</span></li></span></li></ul>
           <div class="notice-strip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:15px;height:15px;flex:0 0 auto;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-            <span>데모 접수입니다. 정적 페이지는 내용을 저장할 수 없어, 아래 버튼이 메일 앱에 내용을 채워 엽니다. 실운영 시에는 무료 Google Forms를 연결하면 서버비 0원으로 자동 수집됩니다.</span>
+            <span><b>Google 폼으로 접수됩니다.</b> 적은 내용이 폼에 미리 채워진 채로 열리니, 폼에서 제출만 누르면 저희에게 도착합니다. 가입도 서버비도 없습니다.</span>
           </div>
         </div>
         <div class="form-card">
@@ -2721,11 +2846,11 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
             <div class="row2">
               <div>
                 <label for="cArea">어느 지역에 대한 내용인가요?</label>
-                <select id="cArea"><option>성수</option><option>홍대</option><option>명동</option><option>여의도</option><option>강남·코엑스</option><option>궁궐·고궁</option><option>서울 밖 (부산·제주 등)</option><option>아직 모름</option></select>
+                <select id="cArea"><option value="Seongsu 성수">성수</option><option value="Hongdae 홍대">홍대</option><option value="Myeongdong 명동">명동</option><option value="Yeouido 여의도">여의도</option><option value="Gangnam / COEX 강남">강남·코엑스</option><option value="Palaces &amp; old town 궁궐·종로">궁궐·고궁</option><option value="Outside Seoul · Busan / Jeju 지방">서울 밖 (부산·제주 등)</option><option value="Not sure 잘 모르겠음">아직 모름</option></select>
               </div>
               <div>
                 <label for="cType">어떤 종류의 메시지인가요?</label>
-                <select id="cType"><option>장소 추가</option><option>정보가 틀렸어요</option><option>페이지가 안 돼요</option><option>여행 중 문제가 생겼어요</option><option>크리에이터·제휴</option><option>기타</option></select>
+                <select id="cType"><option value="Place to add 장소 추가">장소 추가</option><option value="Wrong info 정보 오류">정보가 틀렸어요</option><option value="Page error 페이지 오류">페이지가 안 돼요</option><option value="Info you want to know 알고 싶은 정보">알고 싶은 정보</option><option value="Partnership 제휴·크리에이터">크리에이터·제휴</option><option value="">기타</option></select>
               </div>
             </div>
             <div>
@@ -2745,13 +2870,15 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
             <button class="btn btn--lime" type="submit">요청 보내기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <p class="form-note">이 사이트는 메시지를 저장하지 않습니다.</p>
+            <a class="form-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSedaHWMw1vCDcTvpUteA8VbT1wNC7suF_TMjBA4o1O7czH8bg/viewform" target="_blank" rel="noopener">Google 폼으로 바로 보내기 ↗</a>
+            <p class="form-note">마무리는 Google 폼에서 — 이 페이지는 아무것도 저장하지 않습니다.</p>
           </form>
           <div class="success" id="contactSuccess" role="status">
             <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF8F4" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <h4>보낼 준비가 됐습니다.</h4>
-            <p>이 페이지는 정적 페이지라 아직 전송되지 않았습니다. 아래 버튼을 누르면 메일 앱에 내용이 채워진 채로 열립니다 — 폼 서비스를 붙이기 전까지는 이게 정직한 방법입니다.</p>
-            <a class="btn" id="cMail" href="mailto:wishlab.official@gmail.com">메일 앱으로 열기</a>
+            <h4>폼으로 넘겼습니다.</h4>
+            <p>새 탭에 Google 폼이 열리고 적은 내용이 미리 채워져 있습니다. 폼에서 <b>제출</b>을 누르면 저희에게 전달됩니다. 탭이 열리지 않았다면 아래 버튼을 누르세요.</p>
+            <a class="btn" id="cFormOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSedaHWMw1vCDcTvpUteA8VbT1wNC7suF_TMjBA4o1O7czH8bg/viewform" target="_blank" rel="noopener">Google 폼 열기</a>
+            <a class="btn btn--ghost" id="cMail" href="mailto:wishlab.official@gmail.com">메일로 보내기</a>
             <button type="button" id="cAgain">다시 쓰기</button>
           </div>
         </div>
@@ -4261,27 +4388,83 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') phShow.classList.remove('on'); });
   }
 
-  /* -------- contact form (static demo -> mail app) -------- */
+  /* -------- single-tab view: the nav shows one section at a time -------- */
+  var TABS = ['feed','landmarks','tools','caution','basics','contact','creators'];
+  var tabBar = $('#tabBar');
+  function currentTab() { var h = (location.hash || '').replace(/^#/, ''); return TABS.indexOf(h) > -1 ? h : null; }
+  function applyView() {
+    var id = currentTab(), on = !!id;
+    document.body.classList.toggle('is-tab', on);
+    TABS.forEach(function (t) {
+      var el = document.getElementById(t);
+      if (el) el.classList.toggle('is-active-tab', on && t === id);
+    });
+    if (tabBar) tabBar.hidden = !on;
+    $$('.tabbar__links a').forEach(function (a) {
+      if (on && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    $$('[data-home]').forEach(function (b) { b.setAttribute('aria-pressed', String(!on)); });
+    var main = document.getElementById('top');
+    if (main) main.setAttribute('aria-busy', 'false');
+  }
+  function setView(id, push) {
+    var url = id ? ('#' + id) : (location.pathname + location.search);
+    try { (push ? history.pushState : history.replaceState).call(history, { v: id || '' }, '', url); }
+    catch (err) { if (id) location.hash = id; }
+    applyView();
+    window.scrollTo(0, 0);
+    var el = id ? document.getElementById(id) : null;
+    if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest('[data-home]')) { e.preventDefault(); setView(null, true); return; }
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = (a.getAttribute('href') || '').slice(1);
+    if (TABS.indexOf(id) > -1) { e.preventDefault(); setView(id, true); return; }
+    if (id === 'top' || id === '') { e.preventDefault(); setView(null, true); }
+  }, false);
+  window.addEventListener('popstate', applyView);
+  window.addEventListener('hashchange', applyView);
+  applyView();
+  if (document.body.classList.contains('is-tab')) window.scrollTo(0, 0);
+
+  /* -------- contact form -> Google Form (prefilled, opens in a new tab) -------- */
+  var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSedaHWMw1vCDcTvpUteA8VbT1wNC7suF_TMjBA4o1O7czH8bg/viewform';
   var cForm = $('#contactForm');
   if (cForm) {
     cForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = $('#cMsg'), area = $('#cArea'), type = $('#cType'), nm = $('#cName'), ct = $('#cContact');
       if (!msg || !msg.value.trim()) { if (msg) msg.focus(); return; }
-      var typeText = type ? type.options[type.selectedIndex].text : '';
-      var areaText = area ? area.value : '';
-      var subject = '[SeoulNow] ' + typeText + (areaText ? ' · ' + areaText : '');
-      var body = msg.value.trim()
-        + '\n\n---\nArea: ' + areaText
-        + '\nType: ' + typeText
-        + '\nName: ' + (nm && nm.value ? nm.value : '-')
-        + '\nContact: ' + (ct && ct.value ? ct.value : '-')
-        + '\nPage: ' + location.href;
-      var link = $('#cMail');
-      if (link) link.href = 'mailto:' + L.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var areaVal = area ? area.value : '';
+      var typeVal = type ? type.value : '';
+      var nameVal = nm && nm.value ? nm.value.trim() : '';
+      var contactVal = ct && ct.value ? ct.value.trim() : '';
+      var details = msg.value.trim();
+      if (nameVal) details += '\n\n이름: ' + nameVal;
+      details += '\n' + location.href;
+      var q = new URLSearchParams();
+      q.set('usp', 'pp_url');
+      if (areaVal) q.set('entry.2117616665', areaVal);
+      if (typeVal) q.set('entry.407078777', typeVal);
+      q.set('entry.2051512596', details);
+      if (contactVal) q.set('entry.56110503', contactVal);
+      q.set('entry.209586623', '한국어 (KO)');
+      var url = GFORM + '?' + q.toString();
+      var opener = $('#cFormOpen'); if (opener) opener.href = url;
+      var mail = $('#cMail');
+      if (mail) {
+        var subject = '[SeoulNow] ' + (typeVal || 'Ask') + (areaVal ? ' \u00b7 ' + areaVal : '');
+        var body = details + '\nTYPE: ' + typeVal + '\nCONTACT: ' + (contactVal || '-');
+        mail.href = 'mailto:' + L.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      try { window.open(url, '_blank', 'noopener'); } catch (err) {}
       cForm.hidden = true;
       var ok = $('#contactSuccess');
-      if (ok) ok.classList.add('on');
+      if (ok) { ok.classList.add('on'); if (ok.scrollIntoView) ok.scrollIntoView({ block: 'center' }); }
     });
     var again = $('#cAgain');
     if (again) again.addEventListener('click', function () {
@@ -4291,6 +4474,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       if (ok) ok.classList.remove('on');
     });
   }
+
 
   var fromSel = $('#fromSel'), toSel = $('#toSel');
   if (fromSel && toSel) {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SeoulNow — 서울의 지금 · Reels, official landmarks &amp; Seoul taxi fares</title>
 <meta name="description" content="A live English guide to Seoul pop-ups, K-beauty drops and the cafes locals queue for — built from Korean creators' Reels and Shorts, with official hours, admission and booking rules for the palaces, museums and markets, plus a Seoul route and taxi-fare calculator, a tax-refund calculator and a Korean big-text card for taxis and allergies.">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231E3A5F'/%3E%3Cpath d='M12 41c9-11 15-19 20-24 5 5 11 13 20 24' fill='none' stroke='%23C9A46B' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 46h32' stroke='%23C9A46B' stroke-width='1.6' opacity='.7'/%3E%3Ccircle cx='32' cy='34' r='3.2' fill='%237FB3A7'/%3E%3C/svg%3E">
 <meta property="og:title" content="SeoulNow — 서울의 지금 · Reels, official landmarks &amp; Seoul taxi fares">
 <meta property="og:description" content="Pop-ups and K-beauty drops in English, official hours and admission for Seoul's palaces and museums, and a route + taxi-fare calculator that tells you the meter before you get in.">
@@ -766,6 +766,114 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
 .show-fare{font-family:var(--kr);font-size:clamp(13px,2vw,22px);font-weight:700;color:var(--gold-ink);margin:0;max-width:30ch;line-height:1.4}
 .lm-card[data-lm-cat="experience"] .lm-adm{background:var(--celadon-tint);border-color:#C6DED5;color:#2F5D53}
 
+
+/* ============================================================
+   v7 — clean white canvas · vertical-groove giwa · single-tab view
+   ============================================================ */
+:root{
+  --hanji:#FFFFFF; --hanji-2:#F6F8F7; --hanji-3:#EAEFEC;
+  --line:#E3E8E5; --line-2:#C9D2CD;
+  --shadow-sm:0 1px 2px rgba(20,38,32,.05),0 10px 26px -22px rgba(30,58,95,.42);
+  --shadow:0 26px 56px -42px rgba(30,58,95,.55),0 2px 7px rgba(20,38,32,.05);
+}
+html{background:#fff}
+body{background:#fff}
+body::before{background:radial-gradient(120% 55% at 50% -12%,rgba(30,58,95,.045),transparent 62%),
+  radial-gradient(85% 45% at 100% 100%,rgba(61,122,110,.035),transparent 68%)}
+.head{background:rgba(255,255,255,.9)}
+.mnav a{background:#fff}
+.how{background:var(--hanji-2)}
+.tool,.form-card,.mini,.partner{background:#fff}
+
+/* ---- giwa band: vertical tile courses, round eave-end tiles ---- */
+.giwa{background:#0C1828;line-height:0;box-shadow:inset 0 -14px 22px -14px rgba(2,8,16,.9)}
+.giwa svg{display:block;width:100%;height:88px}
+
+/* ---- header: "all of Seoul" home button ---- */
+.home-btn{display:none;align-items:center;gap:6px;border:1px solid var(--line-2);background:#fff;
+  border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:650;letter-spacing:.01em;
+  color:var(--ink-2);cursor:pointer;font-family:var(--sans);transition:border-color .18s,color .18s,background .18s}
+.home-btn svg{width:13px;height:13px;flex:0 0 auto}
+.home-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.home-btn[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#FBF9F3}
+@media(min-width:920px){.home-btn{display:inline-flex}}
+
+/* ---- tab bar (only in single-section view) ---- */
+.tabbar{display:none;position:sticky;top:0;z-index:58;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -22px rgba(30,58,95,.5)}
+body.is-tab .tabbar{display:block}
+.tabbar__inner{display:flex;align-items:center;gap:9px;padding:9px 0}
+.tabbar__back{flex:0 0 auto;border:1px solid var(--indigo);background:var(--indigo);color:#FBF9F3;
+  border-radius:999px;padding:6px 13px;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.tabbar__back:hover{background:var(--indigo-2)}
+.tabbar__links{display:flex;gap:6px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent 100%)}
+.tabbar__links::-webkit-scrollbar{display:none}
+.tabbar__links a{flex:0 0 auto;font-size:10.5px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);
+  border-radius:999px;padding:5px 11px;color:var(--ink-2);white-space:nowrap;background:#fff}
+.tabbar__links a:hover{border-color:var(--indigo);color:var(--indigo)}
+.tabbar__links a[aria-current="page"]{background:var(--gold-tint);border-color:var(--gold-2);color:var(--gold-ink)}
+
+/* ---- single-section view ---- */
+body.is-tab .head{position:relative}
+body.is-tab .mnav{display:none}
+body.is-tab main > section:not(.is-active-tab),
+body.is-tab main > .hero,
+body.is-tab main > .partners,
+body.is-tab main > .how,
+body.is-tab main > .ticker{display:none!important}
+body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.6vw,40px);min-height:62vh}
+@media(prefers-reduced-motion:no-preference){body.is-tab main > section.is-active-tab{animation:v7in .26s ease both}}
+@keyframes v7in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---- 3-step band: compact, centred ---- */
+.how{padding:clamp(24px,3.6vw,38px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how__inner{max-width:min(720px,92vw);margin-inline:auto;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:#fff;box-shadow:var(--shadow-sm);padding:8px 0;text-align:center;gap:0}
+.how__step{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 18px;
+  border-top:1px dashed var(--line)}
+.how__step:first-child{border-top:0}
+.how__step p{max-width:30ch;margin-inline:auto}
+.how__step strong{margin-bottom:3px}
+@media(min-width:840px){
+  .how__step{border-top:0;border-left:1px dashed var(--line);padding:20px 18px}
+  .how__step:first-child{border-left:0}
+}
+
+/* ---- closing-soon ticker: centred, width-limited ---- */
+.ticker{max-width:min(760px,92vw);margin:18px auto 0;background:#fff;border:1px solid var(--line);
+  border-radius:999px;box-shadow:var(--shadow-sm);
+  mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.ticker__track{padding:11px 0}
+
+/* ---- taxi block: breathing room under the buttons ---- */
+.hail{margin:16px 0 0;padding-bottom:8px}
+.hail__note{margin:10px 0 0;padding-bottom:2px;line-height:1.65}
+.hail--compact{margin-top:16px;padding-top:14px;padding-bottom:14px;margin-bottom:4px}
+.hail--compact + .fine,.hail + .fine{margin-top:16px}
+
+/* ---- four seasons band ---- */
+.season-band{margin:0 0 26px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,#FCFDFD,#F4F8F6)}
+.season-band__t{margin:0 0 13px;text-align:center;font-family:var(--serif);font-size:15.5px;font-weight:600;
+  letter-spacing:-.01em;color:var(--ink)}
+.season-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.season{border:1px solid var(--line);border-top:3px solid var(--line-2);border-radius:14px;background:#fff;padding:11px 13px}
+.season b{display:block;font-family:var(--serif);font-size:14.5px;letter-spacing:-.01em;color:var(--ink)}
+.season span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  font-weight:700;margin:2px 0 6px}
+.season p{margin:0;font-size:11px;line-height:1.55;color:var(--ink-2)}
+.season--spring{border-top-color:#E3A5B7}
+.season--summer{border-top-color:#4E97D4}
+.season--autumn{border-top-color:#CE8A41}
+.season--winter{border-top-color:#6C89AE}
+
+/* ---- contact form -> Google Form ---- */
+.form-alt{display:inline-block;margin:12px 0 0;font-size:11.5px;font-weight:600;color:var(--indigo);
+  text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.form-alt:hover{border-color:var(--indigo)}
+.success .btn+.btn{margin-top:9px}
+
 </style>
 <style>
 /* ==================== v6 additions ==================== */
@@ -880,7 +988,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
 <a class="skip" href="#feed">Skip to the live feed</a>
 
 <!-- giwa roof-tile band -->
-<div class="giwa" aria-hidden="true"><svg width="100%" height="64" focusable="false"><defs><linearGradient id="gwtile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31557F"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient><pattern id="gwpat" width="90" height="64" patternUnits="userSpaceOnUse"><rect width="90" height="64" fill="#152A44"/><rect x="0" y="0" width="90" height="1" fill="#5E86AE" fill-opacity=".22"/><path d="M-45.0 16 A15 15 0 0 1 -15.0 16 Z" fill="url(#gwtile)"/><path d="M-15.0 16 A15 15 0 0 1 15.0 16 Z" fill="url(#gwtile)"/><path d="M15.0 16 A15 15 0 0 1 45.0 16 Z" fill="url(#gwtile)"/><path d="M45.0 16 A15 15 0 0 1 75.0 16 Z" fill="url(#gwtile)"/><path d="M75.0 16 A15 15 0 0 1 105.0 16 Z" fill="url(#gwtile)"/><path d="M105.0 16 A15 15 0 0 1 135.0 16 Z" fill="url(#gwtile)"/><path d="M-30.0 31 A15 15 0 0 1 0.0 31 Z" fill="url(#gwtile)"/><path d="M0.0 31 A15 15 0 0 1 30.0 31 Z" fill="url(#gwtile)"/><path d="M30.0 31 A15 15 0 0 1 60.0 31 Z" fill="url(#gwtile)"/><path d="M60.0 31 A15 15 0 0 1 90.0 31 Z" fill="url(#gwtile)"/><path d="M90.0 31 A15 15 0 0 1 120.0 31 Z" fill="url(#gwtile)"/><path d="M-45.0 46 A15 15 0 0 1 -15.0 46 Z" fill="url(#gwtile)"/><path d="M-15.0 46 A15 15 0 0 1 15.0 46 Z" fill="url(#gwtile)"/><path d="M15.0 46 A15 15 0 0 1 45.0 46 Z" fill="url(#gwtile)"/><path d="M45.0 46 A15 15 0 0 1 75.0 46 Z" fill="url(#gwtile)"/><path d="M75.0 46 A15 15 0 0 1 105.0 46 Z" fill="url(#gwtile)"/><path d="M105.0 46 A15 15 0 0 1 135.0 46 Z" fill="url(#gwtile)"/><path d="M-30.0 61 A15 15 0 0 1 0.0 61 Z" fill="url(#gwtile)"/><path d="M0.0 61 A15 15 0 0 1 30.0 61 Z" fill="url(#gwtile)"/><path d="M30.0 61 A15 15 0 0 1 60.0 61 Z" fill="url(#gwtile)"/><path d="M60.0 61 A15 15 0 0 1 90.0 61 Z" fill="url(#gwtile)"/><path d="M90.0 61 A15 15 0 0 1 120.0 61 Z" fill="url(#gwtile)"/><rect x="0" y="60.8" width="90" height="1.2" fill="#C9A46B" fill-opacity=".7"/><rect x="0" y="59.2" width="90" height=".5" fill="#C9A46B" fill-opacity=".16"/><circle cx="45.0" cy="50" r="13" fill="#1A3250" stroke="#C9A46B" stroke-opacity=".88" stroke-width=".95"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(0.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(45.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(90.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(135.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(180.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(225.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(270.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="45.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(315.00 45.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><circle cx="45.0" cy="50" r="3.64" fill="none" stroke="#D3AE74" stroke-opacity="0.48" stroke-width="0.7200000000000001"/><circle cx="45.0" cy="50" r="1.30" fill="#E0C289" fill-opacity=".85"/><circle cx="135.0" cy="50" r="13" fill="#1A3250" stroke="#C9A46B" stroke-opacity=".88" stroke-width=".95"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(22.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(67.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(112.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(157.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(202.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(247.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(292.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><ellipse cx="135.0" cy="44.02" rx="2.47" ry="3.90" transform="rotate(337.50 135.0 50)" fill="none" stroke="#D3AE74" stroke-opacity="0.6" stroke-width="0.8"/><circle cx="135.0" cy="50" r="3.64" fill="none" stroke="#D3AE74" stroke-opacity="0.48" stroke-width="0.7200000000000001"/><circle cx="135.0" cy="50" r="1.30" fill="#E0C289" fill-opacity=".85"/></pattern></defs><rect width="100%" height="64" fill="url(#gwpat)"/></svg></div>
+<div class="giwa" aria-hidden="true"><svg width="100%" height="88" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="gwRidge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17293E"/><stop offset="0.10" stop-color="#3D5E88"/><stop offset="0.34" stop-color="#7EA0C4"/><stop offset="0.52" stop-color="#6A8DB4"/><stop offset="0.78" stop-color="#2E4A6C"/><stop offset="0.92" stop-color="#1B2F47"/><stop offset="1" stop-color="#101E2F"/></linearGradient><linearGradient id="gwValley" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08111D"/><stop offset="0.16" stop-color="#122234"/><stop offset="0.33" stop-color="#1E3349"/><stop offset="0.5" stop-color="#27405F"/><stop offset="0.67" stop-color="#1E3349"/><stop offset="0.84" stop-color="#122234"/><stop offset="1" stop-color="#08111D"/></linearGradient><linearGradient id="gwEave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152740"/><stop offset="0.45" stop-color="#0A1626"/><stop offset="1" stop-color="#050D18"/></linearGradient><radialGradient id="gwDisc" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#8DAECE"/><stop offset="0.42" stop-color="#42618A"/><stop offset="1" stop-color="#132235"/></radialGradient><pattern id="gwpat" width="56" height="88" patternUnits="userSpaceOnUse"><rect width="56" height="64" fill="url(#gwValley)"/><rect x="19.0" y="0" width="18" height="64" fill="url(#gwRidge)"/><rect x="19.0" y="0" width="1.7" height="64" fill="#A6C1DC" opacity=".30"/><rect x="35.3" y="0" width="1.7" height="64" fill="#05101C" opacity=".60"/><rect x="0" y="14" width="56" height="1.5" fill="#050D18" opacity=".55"/><rect x="0" y="16" width="56" height="0.9" fill="#A9C4DE" opacity=".17"/><rect x="19.0" y="12" width="18" height="3.2" fill="#0A1524" opacity=".35"/><rect x="0" y="30" width="56" height="1.5" fill="#050D18" opacity=".55"/><rect x="0" y="32" width="56" height="0.9" fill="#A9C4DE" opacity=".17"/><rect x="19.0" y="28" width="18" height="3.2" fill="#0A1524" opacity=".35"/><rect x="0" y="46" width="56" height="1.5" fill="#050D18" opacity=".55"/><rect x="0" y="48" width="56" height="0.9" fill="#A9C4DE" opacity=".17"/><rect x="19.0" y="44" width="18" height="3.2" fill="#0A1524" opacity=".35"/><rect x="0" y="64" width="56" height="24" fill="url(#gwEave)"/><rect x="0" y="64" width="56" height="1.7" fill="#C9A46B" opacity=".72"/><rect x="0" y="66.4" width="56" height="0.7" fill="#7FB3A7" opacity=".55"/><circle cx="28.0" cy="76.0" r="10.6" fill="url(#gwDisc)" stroke="#C9A46B" stroke-opacity=".78" stroke-width="1"/><circle cx="28.0" cy="76.0" r="6.3" fill="none" stroke="#DBBC86" stroke-opacity=".45" stroke-width=".8"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(0 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(60 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(120 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(180 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(240 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="28.0" cy="72.9" rx="1.45" ry="3.05" transform="rotate(300 28.0 76.0)" fill="none" stroke="#E4C995" stroke-opacity=".55" stroke-width=".7"/><circle cx="28.0" cy="76.0" r="1.6" fill="#EBD09E" fill-opacity=".9"/><path d="M-6 66 h12 v22 h-12 z" fill="#0D1A2A" stroke="#223A58" stroke-width=".8"/><rect x="-6" y="66" width="12" height="1" fill="#C9A46B" opacity=".32"/></pattern></defs><rect width="100%" height="100%" fill="url(#gwpat)"/></svg></div>
 
 <div class="topbar">
   <div class="wrap topbar__inner">
@@ -900,6 +1008,10 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       </svg>
       <span>SeoulNow<small>서울의 지금</small></span>
     </a>
+    <button class="home-btn" type="button" data-home aria-pressed="true" aria-label="Show the whole page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6M6.2 9.4V20h11.6V9.4"/></svg>
+      <span>All of Seoul</span>
+    </button>
     <nav class="nav" aria-label="Main">
       <a href="#feed">Live hotspots</a>
       <a href="#landmarks">Top landmarks</a>
@@ -915,6 +1027,20 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     </a>
   </div>
 </header>
+<div class="tabbar" id="tabBar" hidden>
+  <div class="wrap tabbar__inner">
+    <button class="tabbar__back" type="button" data-home aria-pressed="true">← All of Seoul</button>
+    <nav class="tabbar__links" aria-label="Sections">
+      <a href="#feed">Live hotspots</a>
+      <a href="#landmarks">Top landmarks</a>
+      <a href="#tools">Travel tools</a>
+      <a href="#caution">Cautions</a>
+      <a href="#basics">Korean basics</a>
+      <a href="#contact">Ask us</a>
+      <a href="#creators">Creators</a>
+    </nav>
+  </div>
+</div>
 <nav class="wrap mnav" aria-label="Sections">
   <a href="#feed">Live hotspots</a>
   <a href="#landmarks">Top landmarks</a>
@@ -2614,6 +2740,8 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
         </div>
       </div>
 
+      <div class="season-band"><p class="season-band__t">Four seasons, one city — what changes when you come</p><div class="season-grid"><div class="season season--spring"><b>Spring</b><span>Late Mar – early Apr</span><p>Cherry blossom everywhere. <b>Yeouido and Seokchon Lake are jammed at weekends — go before 9 a.m.</b> Mornings still drop to 5 °C, so bring a light jacket.</p></div><div class="season season--summer"><b>Summer</b><span>Jun – Aug</span><p>Valleys, beaches and the Hangang pools — and <b>jangma</b>, the monsoon: late June to July brings sudden downpours, so a folding umbrella is a daily item and outdoor pop-ups close early.</p></div><div class="season season--autumn"><b>Autumn</b><span>Oct – Nov</span><p>The best walking weather of the year. <b>Foliage peaks late Oct – early Nov</b>; the Secret Garden sells out days ahead. 8 °C mornings, 20 °C afternoons — layers.</p></div><div class="season season--winter"><b>Winter</b><span>Dec – Feb</span><p><b>Cold-wave days</b> drop below −10 °C with wind. Long padded coat, hot packs and thermals are not optional; palace and outdoor queues get brutal.</p></div></div></div>
+
       <div class="caution-tabs" role="tablist" aria-label="Cautions"><button class="filter" type="button" role="tab" aria-selected="true" data-ct="crowd">Crowds &amp; holidays</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="emergency">Emergencies</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="translate">Translate now</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="daily">Daily etiquette</button></div>
 
       <div class="ct-panel" id="ct-crowd" role="tabpanel">
@@ -2658,7 +2786,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       </div>
 
       <div class="ct-panel" id="ct-daily" role="tabpanel" hidden>
-        <div class="caution-grid caution-grid--three"><div class="ct-card"><h4>Money</h4><p>Tipping is not expected anywhere. Cards work in taxis, markets and convenience stores; keep ₩10,000–20,000 in cash for tiny stalls. Tax refunds are claimed at the airport or instantly at the till.</p></div><div class="ct-card"><h4>Plugs and water</h4><p>220 V, type C/F round two-pin — bring an adapter. Tap water is safe to drink; bottled water is cheap everywhere.</p></div><div class="ct-card"><h4>Shoes and indoors</h4><p>Shoes come off in homes, guesthouses and some restaurants. Indoor smoking is banned; e-cigarettes included.</p></div><div class="ct-card"><h4>On the subway</h4><p>Keep calls short and quiet, no eating on most lines, and let people off first. Priority seats at the ends are strictly left empty.</p></div><div class="ct-card"><h4>Trash and toilets</h4><p>Public bins are rare — carry your cup until a convenience store or station. Free toilets are in malls, stations and cafés.</p></div><div class="ct-card"><h4>Photos and people</h4><p>Ask before photographing people, and never into windows in Bukchon or hanok neighbourhoods. Tripods and commercial shoots need permits at palaces.</p></div></div>
+        <div class="caution-grid caution-grid--three"><div class="ct-card"><h4>Money</h4><p>Tipping is not expected anywhere. Cards work in taxis, markets and convenience stores; keep ₩10,000–20,000 in cash for tiny stalls. Tax refunds are claimed at the airport or instantly at the till.</p></div><div class="ct-card"><h4>Plugs and water</h4><p>220 V, type C/F round two-pin — bring an adapter. Tap water is safe to drink; bottled water is cheap everywhere.</p></div><div class="ct-card"><h4>Shoes and indoors</h4><p>Shoes come off in homes, guesthouses and some restaurants. Indoor smoking is banned; e-cigarettes included.</p></div><div class="ct-card"><h4>On the subway</h4><p>Keep calls short and quiet, no eating on most lines, and let people off first. Priority seats at the ends are strictly left empty.</p></div><div class="ct-card"><h4>Trash and toilets</h4><p>Public bins are rare — carry your cup until a convenience store or station. Free toilets are in malls, stations and cafés.</p></div><div class="ct-card"><h4>Photos and people</h4><p><b>Koreans take photos seriously! Ask a local to take yours and they’ll find the best angle.</b> Never shoot into windows in Bukchon or hanok neighbourhoods, and tripods or commercial shoots need permits at palaces.</p></div></div>
       </div>
     </div>
   </section>
@@ -2680,10 +2808,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       </div>
       <div class="ct-lead ct-lead--sm"><h3>Fourteen phrases that do the work</h3><p>Pronunciation is written the way it sounds to an English speaker. The Korean on screen is what the other person reads.</p></div>
       <div class="basic-grid"><button class="basic" type="button" data-phrase="안녕하세요" data-ro="an-nyeong-ha-se-yo" data-en="Hello — works morning to night"><span class="ko">안녕하세요</span><span class="ro">an-nyeong-ha-se-yo</span><span class="en">Hello — works morning to night</span></button><button class="basic" type="button" data-phrase="감사합니다" data-ro="gam-sa-ham-ni-da" data-en="Thank you"><span class="ko">감사합니다</span><span class="ro">gam-sa-ham-ni-da</span><span class="en">Thank you</span></button><button class="basic" type="button" data-phrase="죄송합니다" data-ro="joe-song-ham-ni-da" data-en="I am sorry"><span class="ko">죄송합니다</span><span class="ro">joe-song-ham-ni-da</span><span class="en">I am sorry</span></button><button class="basic" type="button" data-phrase="잠시만요" data-ro="jam-si-man-yo" data-en="One moment, please"><span class="ko">잠시만요</span><span class="ro">jam-si-man-yo</span><span class="en">One moment, please</span></button><button class="basic" type="button" data-phrase="이거 얼마예요?" data-ro="i-geo eol-ma-ye-yo?" data-en="How much is this?"><span class="ko">이거 얼마예요?</span><span class="ro">i-geo eol-ma-ye-yo?</span><span class="en">How much is this?</span></button><button class="basic" type="button" data-phrase="포장해 주세요" data-ro="po-jang-hae ju-se-yo" data-en="Please pack it to go"><span class="ko">포장해 주세요</span><span class="ro">po-jang-hae ju-se-yo</span><span class="en">Please pack it to go</span></button><button class="basic" type="button" data-phrase="화장실 어디예요?" data-ro="hwa-jang-sil eo-di-ye-yo?" data-en="Where is the toilet?"><span class="ko">화장실 어디예요?</span><span class="ro">hwa-jang-sil eo-di-ye-yo?</span><span class="en">Where is the toilet?</span></button><button class="basic" type="button" data-phrase="계산해 주세요" data-ro="gye-san-hae ju-se-yo" data-en="The bill, please"><span class="ko">계산해 주세요</span><span class="ro">gye-san-hae ju-se-yo</span><span class="en">The bill, please</span></button><button class="basic" type="button" data-phrase="카드 돼요?" data-ro="ka-deu dwae-yo?" data-en="Can I pay by card?"><span class="ko">카드 돼요?</span><span class="ro">ka-deu dwae-yo?</span><span class="en">Can I pay by card?</span></button><button class="basic" type="button" data-phrase="여기요" data-ro="yeo-gi-yo" data-en="Excuse me — calling staff"><span class="ko">여기요</span><span class="ro">yeo-gi-yo</span><span class="en">Excuse me — calling staff</span></button><button class="basic" type="button" data-phrase="영어 하세요?" data-ro="yeong-eo ha-se-yo?" data-en="Do you speak English?"><span class="ko">영어 하세요?</span><span class="ro">yeong-eo ha-se-yo?</span><span class="en">Do you speak English?</span></button><button class="basic" type="button" data-phrase="맵지 않게 해 주세요" data-ro="maep-ji an-ke hae ju-se-yo" data-en="Not spicy, please"><span class="ko">맵지 않게 해 주세요</span><span class="ro">maep-ji an-ke hae ju-se-yo</span><span class="en">Not spicy, please</span></button><button class="basic" type="button" data-phrase="사진 찍어 주세요" data-ro="sa-jin jjik-eo ju-se-yo" data-en="Please take a photo of us"><span class="ko">사진 찍어 주세요</span><span class="ro">sa-jin jjik-eo ju-se-yo</span><span class="en">Please take a photo of us</span></button><button class="basic" type="button" data-phrase="택시 불러 주세요" data-ro="taek-si bul-leo ju-se-yo" data-en="Please call me a taxi"><span class="ko">택시 불러 주세요</span><span class="ro">taek-si bul-leo ju-se-yo</span><span class="en">Please call me a taxi</span></button></div>
-      <div class="ct-lead ct-lead--sm" style="margin-top:34px"><h3>Slang you will actually see</h3><p>From Reels captions, menus and KakaoTalk. Fun to read — but don’t try 존맛탱 on a shop owner twice your age.</p></div>
-      <div class="slang-grid"><div class="slang"><span class="ko">대박</span><span class="ro">dae-bak</span><p><b>“Jackpot” or “no way”</b></p><p class="ex">Works for both good and bad surprise: 대박, 이거 진짜 싸다 (no way, this is so cheap).</p><span class="tag">everywhere</span></div><div class="slang"><span class="ko">존맛탱 · JMT</span><span class="ro">jon-mat-taeng</span><p><b>“Freaking delicious”</b></p><p class="ex">A softened form of a strong swear plus 맛있다. This 치킨 존맛탱 — this chicken is unreal.</p><span class="tag">online, food posts</span></div><div class="slang"><span class="ko">럭키비키</span><span class="ro">lucky-vi-ki</span><p><b>“So lucky” — reframing anything positively</b></p><p class="ex">From Wonyoung’s “Lucky Vicky”. 비 와서 우산 샀는데 럭키비키지 — it rained, I bought an umbrella, lucky me.</p><span class="tag">Gen Z, SNS</span></div><div class="slang"><span class="ko">킹받네</span><span class="ro">king-bat-ne</span><p><b>“That is so annoying”</b></p><p class="ex">킹 (king) + 열받네 (I’m heated). 택시가 안 잡히네, 킹받네 — no taxi, so annoying.</p><span class="tag">online, casual</span></div><div class="slang"><span class="ko">인생샷</span><span class="ro">in-saeng-shot</span><p><b>“The photo of my life”</b></p><p class="ex">The perfect photo. 여기서 인생샷 건졌다 — I got the shot of a lifetime here.</p><span class="tag">travel, Instagram</span></div><div class="slang"><span class="ko">가성비</span><span class="ro">ga-seong-bi</span><p><b>“Value for money”</b></p><p class="ex">가격 대비 성능 (price vs performance). 이 식당 가성비 미쳤다 — this restaurant is incredible value.</p><span class="tag">shopping, reviews</span></div><div class="slang"><span class="ko">갓생</span><span class="ro">gat-saeng</span><p><b>“God-tier life” — productive, disciplined living</b></p><p class="ex">오늘 아침 6시에 일어났어, 갓생 살기 — up at 6, living the god life.</p><span class="tag">Gen Z, SNS</span></div><div class="slang"><span class="ko">눈치</span><span class="ro">nun-chi</span><p><b>“Reading the room”</b></p><p class="ex">The social sense of knowing when to act. 눈치 있게 자리 좀 빼줘 — read the room and step aside.</p><span class="tag">everyday</span></div></div>
-      <p class="ct-small ct-small--wide">Some of these come from swearing. They are fine between friends online, not in a shop or an office.</p>
-    </div>
+          </div>
   </section>
 
   <!-- ================= CONTACT ================= -->
@@ -2700,10 +2825,10 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       <div class="contact-wrap">
         <div class="contact-side">
           <h3>What is useful to send</h3>
-          <ul class="contact-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>A place you want added — the name, the area, and the link you saw it on.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>An area you want covered next — Busan, Jeju, Daegu and Suwon are the usual requests.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Something that is wrong — opening hours, a closed pop-up, a price that changed.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Something that broke on the page — a button that did nothing, a map that opened nowhere.</span></li></ul>
+          <ul class="contact-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>A place you want added — the name, the area, and the link you saw it on.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>An area you want covered next — Busan, Jeju, Daegu and Suwon are the usual requests.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Something that is wrong — opening hours, a closed pop-up, a price that changed.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Something that broke on the page — a button that did nothing, a map that opened nowhere.<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Info you want to know</b> — something you could not find here, or want answered before you fly.</span></li></span></li></ul>
           <div class="notice-strip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:15px;height:15px;flex:0 0 auto;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-            <span>Demo receipt. A static page cannot store submissions: the button below opens your mail app with the text. In live operation this connects to a free Google Form, which collects replies automatically at no server cost.</span>
+            <span><b>Goes into our Google Form.</b> Your answers open in the form with the boxes already filled — press <b>Submit</b> there and it lands in our inbox. No account, no server cost.</span>
           </div>
         </div>
         <div class="form-card">
@@ -2713,11 +2838,11 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
             <div class="row2">
               <div>
                 <label for="cArea">Which area is this about?</label>
-                <select id="cArea"><option>Seongsu</option><option>Hongdae</option><option>Myeongdong</option><option>Yeouido</option><option>Gangnam / COEX</option><option>Palaces &amp; old town</option><option>Outside Seoul (Busan, Jeju…)</option><option>Not sure</option></select>
+                <select id="cArea"><option value="Seongsu 성수">Seongsu</option><option value="Hongdae 홍대">Hongdae</option><option value="Myeongdong 명동">Myeongdong</option><option value="Yeouido 여의도">Yeouido</option><option value="Gangnam / COEX 강남">Gangnam / COEX</option><option value="Palaces &amp; old town 궁궐·종로">Palaces &amp; old town</option><option value="Outside Seoul · Busan / Jeju 지방">Outside Seoul (Busan, Jeju…)</option><option value="Not sure 잘 모르겠음">Not sure</option></select>
               </div>
               <div>
                 <label for="cType">What kind of message?</label>
-                <select id="cType"><option>Add a place</option><option>Info looks wrong</option><option>Something broke</option><option>Travelling now and stuck</option><option>Creator / partnership</option><option>Other</option></select>
+                <select id="cType"><option value="Place to add 장소 추가">Add a place</option><option value="Wrong info 정보 오류">Info looks wrong</option><option value="Page error 페이지 오류">Something broke</option><option value="Info you want to know 알고 싶은 정보">Info you want to know</option><option value="Partnership 제휴·크리에이터">Creator / partnership</option><option value="">Other</option></select>
               </div>
             </div>
             <div>
@@ -2737,13 +2862,15 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
             <button class="btn btn--lime" type="submit">Send request
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <p class="form-note">Your message is not stored on this site.</p>
+            <a class="form-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSedaHWMw1vCDcTvpUteA8VbT1wNC7suF_TMjBA4o1O7czH8bg/viewform" target="_blank" rel="noopener">Or open the Google Form directly ↗</a>
+            <p class="form-note">You finish on Google Forms — this page stores nothing.</p>
           </form>
           <div class="success" id="contactSuccess" role="status">
             <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF8F4" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <h4>Ready to send.</h4>
-            <p>This page is static, so nothing has been sent yet. Press the button and your message opens in your mail app, already filled in — that is the honest version until a form service is connected.</p>
-            <a class="btn" id="cMail" href="mailto:wishlab.official@gmail.com">Open in mail app</a>
+            <h4>Over to the form.</h4>
+            <p>A Google Form opened in a new tab with your answers already filled in. Press <b>Submit</b> there to send it — if the tab did not open, use the button.</p>
+            <a class="btn" id="cFormOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSedaHWMw1vCDcTvpUteA8VbT1wNC7suF_TMjBA4o1O7czH8bg/viewform" target="_blank" rel="noopener">Open the Google Form</a>
+            <a class="btn btn--ghost" id="cMail" href="mailto:wishlab.official@gmail.com">Email instead</a>
             <button type="button" id="cAgain">Write another</button>
           </div>
         </div>
@@ -4250,27 +4377,83 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') phShow.classList.remove('on'); });
   }
 
-  /* -------- contact form (static demo -> mail app) -------- */
+  /* -------- single-tab view: the nav shows one section at a time -------- */
+  var TABS = ['feed','landmarks','tools','caution','basics','contact','creators'];
+  var tabBar = $('#tabBar');
+  function currentTab() { var h = (location.hash || '').replace(/^#/, ''); return TABS.indexOf(h) > -1 ? h : null; }
+  function applyView() {
+    var id = currentTab(), on = !!id;
+    document.body.classList.toggle('is-tab', on);
+    TABS.forEach(function (t) {
+      var el = document.getElementById(t);
+      if (el) el.classList.toggle('is-active-tab', on && t === id);
+    });
+    if (tabBar) tabBar.hidden = !on;
+    $$('.tabbar__links a').forEach(function (a) {
+      if (on && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    $$('[data-home]').forEach(function (b) { b.setAttribute('aria-pressed', String(!on)); });
+    var main = document.getElementById('top');
+    if (main) main.setAttribute('aria-busy', 'false');
+  }
+  function setView(id, push) {
+    var url = id ? ('#' + id) : (location.pathname + location.search);
+    try { (push ? history.pushState : history.replaceState).call(history, { v: id || '' }, '', url); }
+    catch (err) { if (id) location.hash = id; }
+    applyView();
+    window.scrollTo(0, 0);
+    var el = id ? document.getElementById(id) : null;
+    if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest('[data-home]')) { e.preventDefault(); setView(null, true); return; }
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = (a.getAttribute('href') || '').slice(1);
+    if (TABS.indexOf(id) > -1) { e.preventDefault(); setView(id, true); return; }
+    if (id === 'top' || id === '') { e.preventDefault(); setView(null, true); }
+  }, false);
+  window.addEventListener('popstate', applyView);
+  window.addEventListener('hashchange', applyView);
+  applyView();
+  if (document.body.classList.contains('is-tab')) window.scrollTo(0, 0);
+
+  /* -------- contact form -> Google Form (prefilled, opens in a new tab) -------- */
+  var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSedaHWMw1vCDcTvpUteA8VbT1wNC7suF_TMjBA4o1O7czH8bg/viewform';
   var cForm = $('#contactForm');
   if (cForm) {
     cForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = $('#cMsg'), area = $('#cArea'), type = $('#cType'), nm = $('#cName'), ct = $('#cContact');
       if (!msg || !msg.value.trim()) { if (msg) msg.focus(); return; }
-      var typeText = type ? type.options[type.selectedIndex].text : '';
-      var areaText = area ? area.value : '';
-      var subject = '[SeoulNow] ' + typeText + (areaText ? ' · ' + areaText : '');
-      var body = msg.value.trim()
-        + '\n\n---\nArea: ' + areaText
-        + '\nType: ' + typeText
-        + '\nName: ' + (nm && nm.value ? nm.value : '-')
-        + '\nContact: ' + (ct && ct.value ? ct.value : '-')
-        + '\nPage: ' + location.href;
-      var link = $('#cMail');
-      if (link) link.href = 'mailto:' + L.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var areaVal = area ? area.value : '';
+      var typeVal = type ? type.value : '';
+      var nameVal = nm && nm.value ? nm.value.trim() : '';
+      var contactVal = ct && ct.value ? ct.value.trim() : '';
+      var details = msg.value.trim();
+      if (nameVal) details += '\n\nNAME: ' + nameVal;
+      details += '\n' + location.href;
+      var q = new URLSearchParams();
+      q.set('usp', 'pp_url');
+      if (areaVal) q.set('entry.2117616665', areaVal);
+      if (typeVal) q.set('entry.407078777', typeVal);
+      q.set('entry.2051512596', details);
+      if (contactVal) q.set('entry.56110503', contactVal);
+      q.set('entry.209586623', 'English (EN)');
+      var url = GFORM + '?' + q.toString();
+      var opener = $('#cFormOpen'); if (opener) opener.href = url;
+      var mail = $('#cMail');
+      if (mail) {
+        var subject = '[SeoulNow] ' + (typeVal || 'Ask') + (areaVal ? ' \u00b7 ' + areaVal : '');
+        var body = details + '\nTYPE: ' + typeVal + '\nCONTACT: ' + (contactVal || '-');
+        mail.href = 'mailto:' + L.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      try { window.open(url, '_blank', 'noopener'); } catch (err) {}
       cForm.hidden = true;
       var ok = $('#contactSuccess');
-      if (ok) ok.classList.add('on');
+      if (ok) { ok.classList.add('on'); if (ok.scrollIntoView) ok.scrollIntoView({ block: 'center' }); }
     });
     var again = $('#cAgain');
     if (again) again.addEventListener('click', function () {
@@ -4280,6 +4463,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       if (ok) ok.classList.remove('on');
     });
   }
+
 
   var fromSel = $('#fromSel'), toSel = $('#toSel');
   if (fromSel && toSel) {
