@@ -1836,7 +1836,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
         </div>
         <div class="verify-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          <span>Every card links to the operator’s own page. Hours and prices are checked on 7 Dec 2026 and can change on public holidays — the official page is the final word.</span>
+          <span>Every card links to the operator’s own page. Hours and prices are checked on 8 Dec 2026 and can change on public holidays — the official page is the final word.</span>
         </div>
       </div>
 
@@ -1975,7 +1975,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
               <div><dt>Admission</dt><dd><b>Free</b> — permanent galleries, Children’s Museum and free special shows. Paid special exhibitions are separate</dd></div>
               <div><dt>Booking</dt><dd>General entry needs no booking. Children’s Museum and guided tours are booked online</dd></div>
               <div><dt>Metro</dt><dd>Ichon Stn <b>Line 4 / Gyeongui–Jungang</b>, Exit 2 · 10 min walk</dd></div>
-            </dl>Today, 7 Dec 2026: permanent galleries are closed for the quarterly maintenance day; the outdoor garden stays open.
+            </dl>Quarterly maintenance day: the first Monday of March, June, September and December closes the permanent galleries (7 Dec 2026 was one); the outdoor garden stays open.
             <div class="lm-foot">
               <a class="lm-src" href="https://www.museum.go.kr/MUSEUM/main/index.do" target="_blank" rel="noopener">Official site ↗ · checked 8 Dec 2026</a>
               <button class="lm-route" type="button" data-hub="yongsan" data-lat="37.5240" data-lon="126.9803" data-name="National Museum of Korea">
@@ -2238,7 +2238,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
             <h3 class="lm-title">Seoul Forest</h3>
             <p class="lm-ko" lang="ko">서울숲</p>
             <p class="lm-sub">A huge park on the north bank of the Han where Seongsu ends — deer, a metasequoia boardwalk and the city’s calmest lawn.</p>
-            <dl class="lm-facts"><div><dt>Hours</dt><dd>Park open 24 h · eco forest 05:30–21:30 · insectarium 10:00–16:00 (Nov–Feb)</dd></div><div><dt>Booking</dt><dd>None — walk in. Insectarium and butterfly garden closed Mondays</dd></div><div><dt>Entry</dt><dd><b>Free</b> · bike rental and some courts are paid</dd></div><div><dt>Metro</dt><dd>Ttukseom Stn <b>Line 2</b>, Exit 3 · 5 min · or Seoul Forest Stn (Suin–Bundang), Exit 3</dd></div><div><dt>Tip</dt><dd>Locals come at 08:00 to walk the loop before work. Weekend afternoons the lawn is full of picnic mats.</dd></div></dl>
+            <dl class="lm-facts"><div><dt>Hours</dt><dd>Park open 24 h · eco forest 05:30–21:30 · insectarium 10:00–16:00 (Nov–Feb)</dd></div><div><dt>Entry</dt><dd><b>Free</b> · bike rental and some courts are paid</dd></div><div><dt>Booking</dt><dd>None — walk in. Insectarium and butterfly garden closed Mondays</dd></div><div><dt>Metro</dt><dd>Ttukseom Stn <b>Line 2</b>, Exit 3 · 5 min · or Seoul Forest Stn (Suin–Bundang), Exit 3</dd></div><div><dt>Tip</dt><dd>Locals come at 08:00 to walk the loop before work. Weekend afternoons the lawn is full of picnic mats.</dd></div></dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://parks.seoul.go.kr/mini/content.do?key=2605260009" target="_blank" rel="noopener">Official site ↗ · checked 8 Dec 2026</a>
               <button class="lm-route" type="button" data-hub="seongsu" data-lat="37.5444" data-lon="127.0374" data-name="Seoul Forest">
@@ -3745,7 +3745,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     var key = [a.lat.toFixed(4), a.lon.toFixed(4), b.lat.toFixed(4), b.lon.toFixed(4)].join('|');
     if (RT_CACHE[key]) return Promise.resolve(RT_CACHE[key]);
     var url = 'https://router.project-osrm.org/route/v1/driving/' + a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=false';
-    return fetch(url).then(function (r) {
+    return fetchT(url, null, 9000).then(function (r) {
       if (!r.ok) throw new Error('osrm ' + r.status);
       return r.json();
     }).then(function (j) {
@@ -3762,7 +3762,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     }
     function nominatim(qq) {
       var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko,en&countrycodes=kr&q=' + encodeURIComponent(qq);
-      return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      return fetchT(url, { headers: { 'Accept': 'application/json' } }, 8000).then(function (r) {
         if (!r.ok) throw new Error('geocode ' + r.status);
         return r.json();
       }).then(function (rows) {
@@ -3781,7 +3781,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     }
     function photon(qq) {
       var url = 'https://photon.komoot.io/api/?limit=5&q=' + encodeURIComponent(qq);
-      return fetch(url).then(function (r) {
+      return fetchT(url, null, 8000).then(function (r) {
         if (!r.ok) throw new Error('photon ' + r.status);
         return r.json();
       }).then(function (j) {
@@ -4167,6 +4167,16 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     });
 
   /* ==================== v6 additions ==================== */
+  function fetchT(url, opts, ms) {
+    if (!window.AbortController) return fetch(url, opts);
+    var ctl = new AbortController();
+    var o = {}, k;
+    if (opts) { for (k in opts) o[k] = opts[k]; }
+    o.signal = ctl.signal;
+    var t = setTimeout(function () { ctl.abort(); }, ms || 9000);
+    return fetch(url, o).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
+
   T.tollBadge = 'Toll &middot; car only';
   T.subwayEst = function (min, fare) { return 'No station within walking distance, so this is estimated from distance: about ' + min + ' min by subway and ' + fare + ' with T-money.'; };
   T.subwayEstNote = 'A distance-based estimate — check the Naver or Kakao button for the real route and fare.';
@@ -4214,7 +4224,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
   function reverseGeocode(lat, lon) {
     var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language='
       + L.revLang + '&lat=' + lat + '&lon=' + lon;
-    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+    return fetchT(url, { headers: { 'Accept': 'application/json' } }, 9000).then(function (r) {
       if (!r.ok) throw new Error('rev ' + r.status);
       return r.json();
     }).then(function (j) {

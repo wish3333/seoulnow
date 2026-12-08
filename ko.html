@@ -1983,7 +1983,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
               <div><dt>입장료</dt><dd><b>무료</b> — 상설관, 어린이박물관, 무료 특별전. 유료 특별전은 별도</dd></div>
               <div><dt>예약</dt><dd>일반 입장은 예약 없이. 어린이박물관과 해설 투어는 온라인 예약</dd></div>
               <div><dt>지하철</dt><dd>이촌역 <b>4호선 / 경의중앙선</b> 2번 출구 · 도보 10분</dd></div>
-            </dl>2026년 12월 7일(월)은 분기 정기휴관일이라 상설관이 닫았습니다. 야외 정원은 열려 있습니다.
+            </dl>3·6·9·12월 첫 월요일은 분기 정기휴관일로 상설관이 닫습니다(2026년 12월 7일이 그날이었습니다). 야외 정원은 열려 있습니다.
             <div class="lm-foot">
               <a class="lm-src" href="https://www.museum.go.kr/MUSEUM/main/index.do" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
               <button class="lm-route" type="button" data-hub="yongsan" data-lat="37.5240" data-lon="126.9803" data-name="국립중앙박물관">
@@ -2246,7 +2246,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
             <h3 class="lm-title">서울숲</h3>
             <p class="lm-ko" lang="ko">서울숲</p>
             <p class="lm-sub">성수 끝, 한강 북쪽의 큰 공원 — 사슴우리와 메타세쿼이아 산책로, 서울에서 가장 조용한 잔디밭.</p>
-            <dl class="lm-facts"><div><dt>운영시간</dt><dd>공원 24시간 · 생태숲 05:30~21:30 · 곤충식물원 10:00~16:00(11~2월)</dd></div><div><dt>예약</dt><dd>예약 없음 · 곤충식물원·나비정원은 월요일 휴관</dd></div><div><dt>입장료</dt><dd><b>무료</b> · 자전거 대여와 일부 체육시설은 유료</dd></div><div><dt>지하철</dt><dd>뚝섬역 <b>2호선</b> 3번 출구 · 도보 5분 · 또는 서울숲역(수인분당) 3번 출구</dd></div><div><dt>팁</dt><dd>주민들은 출근 전 08:00에 한 바퀴 돕니다. 주말 오후 잔디밭은 돗자리로 가득합니다.</dd></div></dl>
+            <dl class="lm-facts"><div><dt>운영시간</dt><dd>공원 24시간 · 생태숲 05:30~21:30 · 곤충식물원 10:00~16:00(11~2월)</dd></div><div><dt>입장료</dt><dd><b>무료</b> · 자전거 대여와 일부 체육시설은 유료</dd></div><div><dt>예약</dt><dd>예약 없음 · 곤충식물원·나비정원은 월요일 휴관</dd></div><div><dt>지하철</dt><dd>뚝섬역 <b>2호선</b> 3번 출구 · 도보 5분 · 또는 서울숲역(수인분당) 3번 출구</dd></div><div><dt>팁</dt><dd>주민들은 출근 전 08:00에 한 바퀴 돕니다. 주말 오후 잔디밭은 돗자리로 가득합니다.</dd></div></dl>
             <div class="lm-foot">
               <a class="lm-src" href="https://parks.seoul.go.kr/mini/content.do?key=2605260009" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
               <button class="lm-route" type="button" data-hub="seongsu" data-lat="37.5444" data-lon="127.0374" data-name="서울숲">
@@ -3756,7 +3756,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     var key = [a.lat.toFixed(4), a.lon.toFixed(4), b.lat.toFixed(4), b.lon.toFixed(4)].join('|');
     if (RT_CACHE[key]) return Promise.resolve(RT_CACHE[key]);
     var url = 'https://router.project-osrm.org/route/v1/driving/' + a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=false';
-    return fetch(url).then(function (r) {
+    return fetchT(url, null, 9000).then(function (r) {
       if (!r.ok) throw new Error('osrm ' + r.status);
       return r.json();
     }).then(function (j) {
@@ -3773,7 +3773,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     }
     function nominatim(qq) {
       var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko,en&countrycodes=kr&q=' + encodeURIComponent(qq);
-      return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      return fetchT(url, { headers: { 'Accept': 'application/json' } }, 8000).then(function (r) {
         if (!r.ok) throw new Error('geocode ' + r.status);
         return r.json();
       }).then(function (rows) {
@@ -3792,7 +3792,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     }
     function photon(qq) {
       var url = 'https://photon.komoot.io/api/?limit=5&q=' + encodeURIComponent(qq);
-      return fetch(url).then(function (r) {
+      return fetchT(url, null, 8000).then(function (r) {
         if (!r.ok) throw new Error('photon ' + r.status);
         return r.json();
       }).then(function (j) {
@@ -4178,6 +4178,16 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     });
 
   /* ==================== v6 additions ==================== */
+  function fetchT(url, opts, ms) {
+    if (!window.AbortController) return fetch(url, opts);
+    var ctl = new AbortController();
+    var o = {}, k;
+    if (opts) { for (k in opts) o[k] = opts[k]; }
+    o.signal = ctl.signal;
+    var t = setTimeout(function () { ctl.abort(); }, ms || 9000);
+    return fetch(url, o).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
+
   T.tollBadge = '통행료 &middot; 차량 전용';
   T.subwayEst = function (min, fare) { return '도보 거리에 역이 없어 거리로 추정했습니다 — 지하철 약 ' + min + '분 · 티머니 ' + fare + '.'; };
   T.subwayEstNote = '거리 기반 추정값입니다. 실제 경로·요금은 위의 네이버·카카오 버튼에서 확인하세요.';
@@ -4225,7 +4235,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
   function reverseGeocode(lat, lon) {
     var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language='
       + L.revLang + '&lat=' + lat + '&lon=' + lon;
-    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+    return fetchT(url, { headers: { 'Accept': 'application/json' } }, 9000).then(function (r) {
       if (!r.ok) throw new Error('rev ' + r.status);
       return r.json();
     }).then(function (j) {
