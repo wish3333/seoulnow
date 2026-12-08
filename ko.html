@@ -882,6 +882,18 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
 .form-alt:hover{border-color:var(--indigo)}
 .success .btn+.btn{margin-top:9px}
 
+
+/* ---- v7.1 refinements ---- */
+.ticker{mask-image:none;-webkit-mask-image:none;position:relative;overflow:hidden}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:30px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,#fff 25%,rgba(255,255,255,0))}
+.ticker::after{right:0;background:linear-gradient(270deg,#fff 25%,rgba(255,255,255,0))}
+.section--tools{background:linear-gradient(180deg,#FAFCFB 0%,#FFFFFF 100%)}
+.section--landmarks{background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF9 48%,#FFFFFF 100%)}
+.section--caution{background:linear-gradient(180deg,#FBFDFC 0%,#FFFFFF 60%,#F8FBF9 100%)}
+.section--basics{background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF9 52%,#FFFFFF 100%)}
+.section--contact{background:linear-gradient(180deg,#F8FBF9 0%,#FFFFFF 70%)}
+
 </style>
 <style>
 /* ==================== v6 additions ==================== */
@@ -4448,11 +4460,11 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       details += '\n' + location.href;
       var q = new URLSearchParams();
       q.set('usp', 'pp_url');
-      if (areaVal) q.set('entry.2117616665', areaVal);
-      if (typeVal) q.set('entry.407078777', typeVal);
-      q.set('entry.2051512596', details);
-      if (contactVal) q.set('entry.56110503', contactVal);
-      q.set('entry.209586623', '한국어 (KO)');
+      if (areaVal) q.set('entry.1269272300', areaVal);
+      if (typeVal) q.set('entry.2051257332', typeVal);
+      q.set('entry.84617577', details);
+      if (contactVal) q.set('entry.2002544156', contactVal);
+      q.set('entry.1433815630', '한국어 (KO)');
       var url = GFORM + '?' + q.toString();
       var opener = $('#cFormOpen'); if (opener) opener.href = url;
       var mail = $('#cMail');
