@@ -3232,7 +3232,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     meterWord: '미터',
     subwayTitle: '지하철 경로',
     sameStop: '같은 지점입니다 — 걸어가거나 다른 목적지를 골라 보세요.',
-    noStation: '가까운 지하철역이 2.5km 넘게 떨어져 있어 지하철 경로는 생략했습니다 — 위 지도 링크에서 확인하세요.',
+    noStation: '이 주소는 서울 지하철역 목록 밖이라 지하철 경로를 계산하지 못했습니다 — 위 지도 링크에서 확인하세요.',
     transitNote: function (fare, min) { return 'T-money 카드로 ' + fare + ' · 문에서 문까지 약 ' + min + '분 · 30분 이내 환승은 한 번으로 계산. 하루 4회 이상 타면 기후동행카드 1일권 ₩5,000부터.'; },
     expressNote: 'AREX 직통열차 ₩13,000 · 서울역까지 43분 — 별도 승차권.',
     busPrefix: '버스 대안: ',
@@ -3361,6 +3361,10 @@ html[lang="ko"] .display{letter-spacing:-.03em}
           var parts = full.split(',');
           var name = (r.name || parts[0] || '').trim();
           var addr = parts.slice(1).join(',').trim();
+          if (/^\d+$/.test(name) && parts[1] && /^\d+$/.test(parts[1].trim()) && parts[2]) {
+            name = parts[2].trim() + ' ' + parts[1].trim();
+            addr = parts.slice(3).join(',').trim();
+          }
           return { name: name, addr: addr, lat: parseFloat(r.lat), lon: parseFloat(r.lon) };
         }).filter(function (r) { return !isNaN(r.lat) && !isNaN(r.lon); });
       });

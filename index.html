@@ -3221,7 +3221,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
     meterWord: 'meter',
     subwayTitle: 'Subway route',
     sameStop: 'Same point — walk, or pick a different destination.',
-    noStation: 'The nearest subway station is more than 2.5 km away, so the subway route is left out — check the map links above.',
+    noStation: 'This address is outside the Seoul station list we can route, so the subway leg is left out — check the map links above.',
     transitNote: function (fare, min) { return fare + ' with a T-money card · about ' + min + ' min door to door · transfers inside 30 min count as one ride. Climate Card day pass from ₩5,000 if you ride 4+ times.'; },
     expressNote: 'AREX Express (non-stop) ₩13,000 · 43 min to Seoul Station — separate ticket.',
     busPrefix: 'Bus alternative: ',
@@ -3350,6 +3350,10 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
           var parts = full.split(',');
           var name = (r.name || parts[0] || '').trim();
           var addr = parts.slice(1).join(',').trim();
+          if (/^\d+$/.test(name) && parts[1] && /^\d+$/.test(parts[1].trim()) && parts[2]) {
+            name = parts[2].trim() + ' ' + parts[1].trim();
+            addr = parts.slice(3).join(',').trim();
+          }
           return { name: name, addr: addr, lat: parseFloat(r.lat), lon: parseFloat(r.lon) };
         }).filter(function (r) { return !isNaN(r.lat) && !isNaN(r.lon); });
       });
