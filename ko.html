@@ -4101,81 +4101,6 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
       paintRoute(A, B, km, km / 0.32, 'straight');
     });
   }
-  var fromSel = $('#fromSel'), toSel = $('#toSel');
-  if (fromSel && toSel) {
-    fromSel.value = 'icn1';
-    toSel.value = 'myeongdong';
-    $$('.rt-seg button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        RT_BAND = b.getAttribute('data-band');
-        $$('.rt-seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        renderRoute();
-      });
-    });
-    fromSel.addEventListener('change', function () { rtPick.from = null; clearPicked('from'); renderRoute(); });
-    fromSel.addEventListener('change', function () { dropCustomOption('from'); });
-    toSel.addEventListener('change', function () { rtPick.to = null; clearPicked('to'); renderRoute(); });
-    toSel.addEventListener('change', function () { dropCustomOption('to'); });
-    $('#swapBtn').addEventListener('click', function () {
-      var a = fromSel.value;
-      var aCustom = String(a).indexOf('__custom_') === 0;
-      var bCustom = String(toSel.value).indexOf('__custom_') === 0;
-      dropCustomOption('from');
-      dropCustomOption('to');
-      fromSel.value = (bCustom ? fromSel.options[0].value : toSel.value);
-      toSel.value = (aCustom ? toSel.options[0].value : a);
-      var pf = rtPick.from;
-      rtPick.from = rtPick.to;
-      rtPick.to = pf;
-      if (rtPick.from) { setCustomOption('from', rtPick.from.label); showPicked('from', rtPick.from.label); } else clearPicked('from');
-      if (rtPick.to) { setCustomOption('to', rtPick.to.label); showPicked('to', rtPick.to.label); } else clearPicked('to');
-      renderRoute();
-    });
-    $$('.lm-route').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var hub = btn.getAttribute('data-hub');
-        var lat = parseFloat(btn.getAttribute('data-lat'));
-        var lon = parseFloat(btn.getAttribute('data-lon'));
-        var name = btn.getAttribute('data-name') || (RT_HUBS[hub] ? RT_HUBS[hub].en : '');
-        if (!isNaN(lat) && !isNaN(lon)) {
-          if (RT_HUBS[hub]) toSel.value = hub;
-          rtPick.to = pointEndpoint({ lat: lat, lon: lon, label: name });
-          var inp = $('#toQuery');
-          if (inp) inp.value = name;
-          setCustomOption('to', name);
-          showPicked('to', name);
-        } else if (RT_HUBS[hub]) {
-          rtPick.to = null;
-          toSel.value = hub;
-          clearPicked('to');
-        } else {
-          return;
-        }
-        renderRoute();
-        document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(name + T.setDest);
-      });
-    });
-    ['fareLow', 'fareHigh'].forEach(function (id) {
-      var el = $('#' + id);
-      if (!el) return;
-      el.addEventListener('input', function () {
-        el.setAttribute('data-auto', '0');
-        var digits = el.value.replace(/[^\d]/g, '');
-        el.value = digits ? nf.format(Number(digits)) : '';
-        renderCard();
-      });
-    });
-    var fareResetEl = $('#fareReset');
-    if (fareResetEl) fareResetEl.addEventListener('click', function () {
-      var lo = $('#fareLow'), hi = $('#fareHigh');
-      if (!lo || !hi || !state.lastRange) return;
-      lo.value = nf.format(state.lastRange.low);
-      hi.value = nf.format(state.lastRange.high);
-      lo.setAttribute('data-auto', '1');
-      hi.setAttribute('data-auto', '1');
-      renderCard();
-    });
 
   /* ==================== v6 additions ==================== */
   function fetchT(url, opts, ms) {
@@ -4366,6 +4291,81 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
     });
   }
 
+  var fromSel = $('#fromSel'), toSel = $('#toSel');
+  if (fromSel && toSel) {
+    fromSel.value = 'icn1';
+    toSel.value = 'myeongdong';
+    $$('.rt-seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        RT_BAND = b.getAttribute('data-band');
+        $$('.rt-seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        renderRoute();
+      });
+    });
+    fromSel.addEventListener('change', function () { rtPick.from = null; clearPicked('from'); renderRoute(); });
+    fromSel.addEventListener('change', function () { dropCustomOption('from'); });
+    toSel.addEventListener('change', function () { rtPick.to = null; clearPicked('to'); renderRoute(); });
+    toSel.addEventListener('change', function () { dropCustomOption('to'); });
+    $('#swapBtn').addEventListener('click', function () {
+      var a = fromSel.value;
+      var aCustom = String(a).indexOf('__custom_') === 0;
+      var bCustom = String(toSel.value).indexOf('__custom_') === 0;
+      dropCustomOption('from');
+      dropCustomOption('to');
+      fromSel.value = (bCustom ? fromSel.options[0].value : toSel.value);
+      toSel.value = (aCustom ? toSel.options[0].value : a);
+      var pf = rtPick.from;
+      rtPick.from = rtPick.to;
+      rtPick.to = pf;
+      if (rtPick.from) { setCustomOption('from', rtPick.from.label); showPicked('from', rtPick.from.label); } else clearPicked('from');
+      if (rtPick.to) { setCustomOption('to', rtPick.to.label); showPicked('to', rtPick.to.label); } else clearPicked('to');
+      renderRoute();
+    });
+    $$('.lm-route').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var hub = btn.getAttribute('data-hub');
+        var lat = parseFloat(btn.getAttribute('data-lat'));
+        var lon = parseFloat(btn.getAttribute('data-lon'));
+        var name = btn.getAttribute('data-name') || (RT_HUBS[hub] ? RT_HUBS[hub].en : '');
+        if (!isNaN(lat) && !isNaN(lon)) {
+          if (RT_HUBS[hub]) toSel.value = hub;
+          rtPick.to = pointEndpoint({ lat: lat, lon: lon, label: name });
+          var inp = $('#toQuery');
+          if (inp) inp.value = name;
+          setCustomOption('to', name);
+          showPicked('to', name);
+        } else if (RT_HUBS[hub]) {
+          rtPick.to = null;
+          toSel.value = hub;
+          clearPicked('to');
+        } else {
+          return;
+        }
+        renderRoute();
+        document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(name + T.setDest);
+      });
+    });
+    ['fareLow', 'fareHigh'].forEach(function (id) {
+      var el = $('#' + id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        el.setAttribute('data-auto', '0');
+        var digits = el.value.replace(/[^\d]/g, '');
+        el.value = digits ? nf.format(Number(digits)) : '';
+        renderCard();
+      });
+    });
+    var fareResetEl = $('#fareReset');
+    if (fareResetEl) fareResetEl.addEventListener('click', function () {
+      var lo = $('#fareLow'), hi = $('#fareHigh');
+      if (!lo || !hi || !state.lastRange) return;
+      lo.value = nf.format(state.lastRange.low);
+      hi.value = nf.format(state.lastRange.high);
+      lo.setAttribute('data-auto', '1');
+      hi.setAttribute('data-auto', '1');
+      renderCard();
+    });
     renderNow();
     setInterval(renderNow, 60000);
     renderRoute();
