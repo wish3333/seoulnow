@@ -281,6 +281,37 @@ button{font:inherit;color:inherit}
 .art--daelim{background:linear-gradient(155deg,#20261F 0%,#455248 55%,#B3BEB2 100%)}
 .art--dore{background:linear-gradient(155deg,#F2E2C9 0%,#F7DDB5 55%,#E2B48F 100%)}
 .art--disney{background:linear-gradient(155deg,#1A2238 0%,#35406B 48%,#8F94C4 100%)}
+/* ============================================================
+   v9 — real creator reels: pastel tiles, Instagram embed stage,
+   translated brief under the reel, live ticker
+   ============================================================ */
+.art--ongredients{background:linear-gradient(155deg,#3B1220 0%,#8E2C43 52%,#F4B7C4 100%)}
+.art--nyunyu{background:linear-gradient(155deg,#0F2E2A 0%,#21685A 50%,#C7E0CD 100%)}
+dialog.reel-modal{position:relative;max-height:94vh;overflow:auto}
+.rm__media--ig{max-height:min(72vh,760px);background:#0B1016}
+.rm__frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0B1016}
+.rm__body .rm__quote{margin:0 0 12px;padding:9px 11px;border-left:2px solid var(--gold-2);background:var(--hanji-2);
+  border-radius:0 8px 8px 0;font-family:var(--kr);font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+.rm__body .rm__tr-label{margin:0 0 7px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+.rm__sum{margin:0 0 14px}
+.rm__sum li{font-size:11.6px;line-height:1.55}
+.rm__sum .num{font-size:8.5px;height:17px;width:17px}
+.card__media .preview-tag--ig{color:rgba(255,255,255,.78)}
+/* translation toggle (card + modal) */
+.brief-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.brief-line .brief-tag{margin:0}
+.tr-toggle{border:1px solid var(--line-2);background:#fff;color:var(--muted);border-radius:999px;padding:3px 9px;
+  font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:650;cursor:pointer;white-space:nowrap;
+  transition:border-color .18s,background .18s,color .18s;line-height:1.5}
+.tr-toggle:hover{border-color:var(--gold);background:var(--gold-tint);color:var(--gold-ink)}
+.tr-toggle[aria-pressed="false"]{background:var(--hanji-2);color:var(--faint)}
+.rm__tr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.rm__body .rm__tr-head .rm__tr-label{margin:0}
+.rm__tr-head .tr-toggle{background:var(--hanji);border-color:var(--line-2)}
+.rm__tr-body{display:grid}
+.rm__tr-body[hidden]{display:none!important}
+.rm__tr-body p{margin:0 0 10px}
+
 .mini > .mini__art{position:relative;inset:auto;aspect-ratio:9/16;z-index:0}
 .reel-top{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .platform{display:inline-flex;align-items:center;gap:6px;background:rgba(250,248,244,.9);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.55);
@@ -1190,21 +1221,8 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     </div>
   </div>
 
-  <div class="ticker" aria-label="서울에서 곧 열고 닫는 것">
-    <div class="ticker__track" id="tickerTrack">
-      <span class="ticker__item"><b>12/7 종료</b><i></i>태연 “NU : SPECIAL” · 성수</span>
-      <span class="ticker__item"><b>12/6 종료</b><i></i>캐나다구스 · 무신사 엠프티</span>
-      <span class="ticker__item"><b>12/4 신규</b><i></i>스트레인저 씽스 10주년</span>
-      <span class="ticker__item"><b>12/8 오픈</b><i></i>디즈니 스타라이트 빌리지 · 성수</span>
-      <span class="ticker__item"><b>12/7 14:00 예약</b><i></i>치이카와 클리닉 · 더현대 서울</span>
-      <span class="ticker__item"><b>12/17</b><i></i>해리 포터: 호그와트 특별전</span>
-      <span class="ticker__item"><b>12/7 종료</b><i></i>태연 “NU : SPECIAL” · 성수</span>
-      <span class="ticker__item"><b>12/6 종료</b><i></i>캐나다구스 · 무신사 엠프티</span>
-      <span class="ticker__item"><b>12/4 신규</b><i></i>스트레인저 씽스 10주년</span>
-      <span class="ticker__item"><b>12/8 오픈</b><i></i>디즈니 스타라이트 빌리지 · 성수</span>
-      <span class="ticker__item"><b>12/7 14:00 예약</b><i></i>치이카와 클리닉 · 더현대 서울</span>
-      <span class="ticker__item"><b>12/17</b><i></i>해리 포터: 호그와트 특별전</span>
-    </div>
+  <div class="ticker" id="tickerBar" aria-label="서울에서 곧 열고 닫는 것" hidden>
+    <div class="ticker__track" id="tickerTrack"></div>
   </div>
 
   <!-- ================= TRAVEL PREP ================= -->
@@ -1271,36 +1289,161 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
         </div>
       </div>
       <p class="sort-note">인기순은 실시간 조회수가 아니라, 저장·공유·댓글 반응을 편집자가 매긴 <b>큐레이션 반응 점수</b> 순입니다 — 정적 페이지라 조회수를 직접 세지 않습니다.</p>
-      <p class="feed-meta"><span>전체 12곳 중 <b id="feedCount">12</b>곳 표시 · 2026년 12월 8일 확인</span><span>지역 <b id="feedFilter">전체</b> · 정렬 <b id="feedSortLabel">최신순</b></span></p>
+      <p class="feed-meta"><span>전체 <b id="feedTotal">12</b>곳 중 <b id="feedCount">12</b>곳 표시 · 2026년 12월 8일 확인</span><span>지역 <b id="feedFilter">전체</b> · 정렬 <b id="feedSortLabel">최신순</b></span></p>
 
       <div class="feed" id="feedGrid">
 
-        <!-- 1 CHANEL -->
-        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="96" data-new="2026-12-06" data-end="2026-12-31">
-          <div class="card__media card__media--photo">
-            <img class="card__img" src="assets/feed-chanel.jpg" alt="성수 CHANEL 홀리데이 팝업의 거울 눈방">
-            <div class="art art--chanel">
-              <span class="ghost">홀리데이</span>
-              <svg class="glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M50 8v84M13 29l74 42M87 29L13 71"/><path d="M50 8l-7 9M50 8l7 9M50 92l-7-9M50 92l7-9M13 29l3 11M13 29l11-3M87 71l-11 3M87 71l-3-11"/>
-              </svg>
+        <!-- REAL REEL — 온그리디언츠 딸기하우스 (@sy_mm_i · 인스타그램) -->
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="94" data-new="2026-12-08" data-end="2027-02-10">
+          <div class="card__media">
+            <div class="art art--ongredients">
+              <span class="ghost">딸기하우스</span>
+              <svg class="glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M50 26c13 0 23 8 23 19 0 14-11 25-23 33-12-8-23-19-23-33 0-11 10-19 23-19z"/><path d="M50 26c-1-8-6-12-13-13M50 26c1-8 6-12 13-13M50 26v-9"/><circle cx="41" cy="46" r="1.6" fill="currentColor"/><circle cx="59" cy="46" r="1.6" fill="currentColor"/><circle cx="50" cy="39" r="1.6" fill="currentColor"/><circle cx="41" cy="58" r="1.6" fill="currentColor"/><circle cx="59" cy="58" r="1.6" fill="currentColor"/><circle cx="50" cy="67" r="1.6" fill="currentColor"/></svg>
             </div>
             <div class="reel-top">
               <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#1E3A5F"/><path d="M10 9.5l5 2.5-5 2.5z" fill="#FAF8F4"/></svg>
-                <span>유튜브 쇼츠 · @seongsu_diary</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#1E3A5F" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#1E3A5F" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#1E3A5F"/></svg>
+                <span>Instagram Reels · @sy_mm_i</span>
               </span>
-              <span class="duration">0:24</span>
+              <span class="duration">REEL</span>
             </div>
-            <span class="preview-tag">임베드 미리보기</span>
-            <button class="play" type="button" aria-label="CHANEL 홀리데이 팝업 릴스 미리보기"
-              data-modal data-art="art--chanel" data-title="CHANEL 홀리데이 팝업" data-handle="@seongsu_diary · 유튜브 쇼츠"
-              data-place="성수, 생모리츠 샬레" data-query="CHANEL Holiday Pop-up Seongsu">
+            <span class="preview-tag preview-tag--ig">Original reel · plays on Instagram</span>
+            <button class="play" type="button" aria-label="Play the Instagram reel for 온그리디언츠 딸기하우스"
+              data-modal data-ig="DgXZVgTySNN" data-art="art--ongredients" data-title="온그리디언츠 딸기하우스"
+              data-handle="@sy_mm_i · 인스타그램 릴스" data-place="성수 · 렉트 성수, 연무장길 65"
+              data-query="온그리디언츠 딸기하우스 Seongsu">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </button>
             <div class="reel-cap">
-              <p class="cap-kr">성수에 생모리츠가 왔어요 ❄️ 눈 내리는 N°5 룸 실화?</p>
-              <p class="cap-en">“St. Moritz landed in Seongsu — is the snowing N°5 room real?”</p>
+              <p class="cap-kr">방문만 하면 로션 본품 주는 딸기하우스 🍓</p>
+              <p class="cap-en">“Walk in and leave with a full-size lotion — the Ddalgi House in Seongsu.”</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__kicker"><span class="dot dot--line2"></span><span>팝업</span><span class="area"><b>성수</b>SEONGSU</span><span class="dchip">2/10</span></div>
+            <h3 class="card__title">온그리디언츠 딸기하우스</h3>
+            <p class="card__ko" lang="en">Ongredients — Ddalgi House</p>
+            <p class="card__area">11월 13일 – 2월 10일 · 12:00–21:00</p>
+            <div class="brief-line">
+              <p class="brief-tag"><i></i>AI 요약 · 한국어</p>
+              <button class="tr-toggle" type="button" data-tr-toggle aria-pressed="true">자막 끄기</button>
+            </div>
+            <ol class="sum" data-tr-body>
+              <li><span class="num">01</span><span>입장만 하면 베리 베리 핑크 로션 80ml 본품과 핑크 타포린백을 줍니다. 구매 조건은 없습니다.</span></li>
+              <li><span class="num">02</span><span>미니어처 3종은 9,900원, 랜덤박스는 20,000원 — 뷰티 디바이스가 들어간 상자도 있습니다.</span></li>
+              <li><span class="num">03</span><span>렉트 성수 한 층이 분홍 딸기하우스입니다. 미백·수분·진정 라인을 직접 테스트할 수 있고, 붕어빵 트럭이 깜짝 등장하는 날도 있습니다.</span></li>
+            </ol>
+            <div class="entry">
+              <span class="badge badge--walk"><i></i>현장 방문 · 입장 무료</span>
+              <p>예약 없이 가면 됩니다. 입장은 무료이고, 현장 QR로 공식 SNS를 팔로우하면 증정품을 받습니다. 렉트 성수에는 주차할 수 없습니다.</p>
+            </div>
+            <div class="facts">
+              <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:00–21:00</span>
+              <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>성수역 3번 출구 · 도보 4분</span>
+              <span class="fact">입장 무료</span>
+            </div>
+            <div class="actions">
+              <a class="act act--naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2065" target="_blank" rel="noopener"><i></i>네이버 지도</a>
+              <a class="act act--google" href="https://www.google.com/maps/search/?api=1&amp;query=65%20Yeonmujang-gil%2C%20Seongdong-gu%2C%20Seoul" target="_blank" rel="noopener"><i></i>구글 지도</a>
+              <button class="act act--taxi" type="button" data-taxi="서울 성동구 연무장길 65 렉트 성수" data-taxi-label="온그리디언츠 딸기하우스">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1" fill="currentColor" stroke="none"/></svg>
+                기사님께 보여줄 한국어
+              </button>
+            </div>
+            <div class="perf"></div>
+            <a class="aff" href="https://www.klook.com/en-US/city/24-seoul-things-to-do/" target="_blank" rel="noopener sponsored"><b>Klook</b> · K뷰티·서울 패스<span>→</span></a>
+            <div class="card__foot"><a class="src" href="https://www.instagram.com/reel/DgXZVgTySNN/" target="_blank" rel="noopener">출처: @sy_mm_i · 인스타그램</a><span class="check">12월 8일 확인</span></div>
+          </div>
+        </article>
+
+        <!-- REAL REEL — 뉴뉴 기프트샵 크리스마스 (@bubblesoap__ · 인스타그램) -->
+        <article class="card reveal" data-cat="popup" data-area="myeongdong" data-score="92" data-new="2026-12-08" data-end="2027-01-31">
+          <div class="card__media">
+            <div class="art art--nyunyu">
+              <span class="ghost">선물가게</span>
+              <svg class="glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="24" y="42" width="52" height="42" rx="4"/><path d="M20 42h60M50 42v42"/><path d="M50 34c-6-13-21-11-21-3 0 6 9 8 21 8s21-2 21-8c0-8-15-10-21 3z"/></svg>
+            </div>
+            <div class="reel-top">
+              <span class="platform">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#1E3A5F" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#1E3A5F" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#1E3A5F"/></svg>
+                <span>Instagram Reels · @bubblesoap__</span>
+              </span>
+              <span class="duration">REEL</span>
+            </div>
+            <span class="preview-tag preview-tag--ig">Original reel · plays on Instagram</span>
+            <button class="play" type="button" aria-label="Play the Instagram reel for 뉴뉴 기프트샵 크리스마스 기획전"
+              data-modal data-ig="DgjJLqHy728" data-art="art--nyunyu" data-title="뉴뉴 기프트샵 크리스마스 기획전"
+              data-handle="@bubblesoap__ · 인스타그램 릴스" data-place="명동 · 뉴뉴 명동점 4F, 명동4길 22"
+              data-query="뉴뉴 기프트샵 크리스마스 기획전 Seongsu">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="reel-cap">
+              <p class="cap-kr">명동에서 난리난 초대형 크리스마스 팝업 🎄</p>
+              <p class="cap-en">“The huge new Christmas gift shop that has Myeongdong queueing.”</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__kicker"><span class="dot dot--line2"></span><span>팝업</span><span class="area"><b>명동</b>MYEONGDONG</span><span class="dchip">1/31</span></div>
+            <h3 class="card__title">뉴뉴 기프트샵 크리스마스 기획전</h3>
+            <p class="card__ko" lang="en">NYUNYU Gift Shop — Christmas</p>
+            <p class="card__area">1월 31일까지 · 09:00–22:45</p>
+            <div class="brief-line">
+              <p class="brief-tag"><i></i>AI 요약 · 한국어</p>
+              <button class="tr-toggle" type="button" data-tr-toggle aria-pressed="true">자막 끄기</button>
+            </div>
+            <ol class="sum" data-tr-body>
+              <li><span class="num">01</span><span>명동 뉴뉴 4층이 동화 속 선물 가게로 바뀌었습니다. 요정 일러스트와 국내외 작가의 문구·파우치·인테리어 소품·디퓨저가 한자리에 모입니다.</span></li>
+              <li><span class="num">02</span><span>직접 선물을 꾸미는 셀프 포장존이 있고, 현장에서 택스리펀(TAX FREE)도 됩니다. 볼거리가 많아 한 시간은 잡고 도세요.</span></li>
+              <li><span class="num">03</span><span>1월 31일까지 매일 09:00–22:45. 명동성당과 신세계 본점 크리스마스 미디어파사드가 바로 옆입니다.</span></li>
+            </ol>
+            <div class="entry">
+              <span class="badge badge--walk"><i></i>예약 없이 방문</span>
+              <p>별도 예약 없이 명동점 4층으로 가면 됩니다. 주말 오후에는 계산 줄이 깁니다.</p>
+            </div>
+            <div class="facts">
+              <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00–22:45</span>
+              <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>명동역 7번 출구 · 도보 6분</span>
+              <span class="fact">TAX FREE</span>
+            </div>
+            <div class="actions">
+              <a class="act act--naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%994%EA%B8%B8%2022" target="_blank" rel="noopener"><i></i>네이버 지도</a>
+              <a class="act act--google" href="https://www.google.com/maps/search/?api=1&amp;query=22%20Myeongdong%204-gil%2C%20Jung-gu%2C%20Seoul" target="_blank" rel="noopener"><i></i>구글 지도</a>
+              <button class="act act--taxi" type="button" data-taxi="서울 중구 명동4길 22 뉴뉴 명동점" data-taxi-label="뉴뉴 기프트샵 명동점">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1" fill="currentColor" stroke="none"/></svg>
+                기사님께 보여줄 한국어
+              </button>
+            </div>
+            <div class="perf"></div>
+            <a class="aff" href="https://www.klook.com/en-US/city/24-seoul-things-to-do/" target="_blank" rel="noopener sponsored"><b>Klook</b> · 서울 패스·티켓<span>→</span></a>
+            <div class="card__foot"><a class="src" href="https://www.instagram.com/reel/DgjJLqHy728/" target="_blank" rel="noopener">출처: @bubblesoap__ · 인스타그램</a><span class="check">12월 8일 확인</span></div>
+          </div>
+        </article>
+
+
+                <!-- 1 CHANEL — 실제 릴스 @pop_up_bro -->
+        <article class="card reveal" data-cat="popup" data-area="seongsu" data-score="96" data-new="2026-12-08" data-end="2026-12-31">
+          <div class="card__media">
+            <div class="art art--chanel">
+              <span class="ghost">홀리데이</span>
+              <svg class="glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M50 8v84M13 29l74 42M87 29L13 71"/><path d="M50 8l-7 9M50 8l7 9M50 92l-7-9M50 92l7-9M13 29l3 11M13 29l11-3M87 71l-11 3M87 71l-3-11"/></svg>
+            </div>
+            <div class="reel-top">
+              <span class="platform">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#1E3A5F" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#1E3A5F" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#1E3A5F"/></svg>
+                <span>Instagram Reels · @pop_up_bro</span>
+              </span>
+              <span class="duration">REEL</span>
+            </div>
+            <span class="preview-tag preview-tag--ig">Original reel · plays on Instagram</span>
+            <button class="play" type="button" aria-label="Play the Instagram reel for CHANEL 홀리데이 팝업"
+              data-modal data-ig="DgRE6zxPRo9" data-art="art--chanel" data-title="CHANEL 홀리데이 팝업"
+              data-handle="@pop_up_bro · 인스타그램 릴스" data-place="성수 · 성수이로7가길 9"
+              data-query="CHANEL 홀리데이 팝업 Seongsu">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="reel-cap">
+              <p class="cap-kr">3가지 미션 완료하면 랜덤 기프트, 스키 게임까지 🎄</p>
+              <p class="cap-en">“Finish three missions for a random gift — plus a ski game and a photo booth.”</p>
             </div>
           </div>
           <div class="card__body">
@@ -1308,15 +1451,18 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
             <h3 class="card__title">CHANEL 홀리데이 팝업</h3>
             <p class="card__ko" lang="en">CHANEL Holiday Pop-up</p>
             <p class="card__area">11월 21일 – 12월 31일 · 11:00–20:00</p>
-            <p class="brief-tag"><i></i>AI 요약 · 한국어</p>
-            <ol class="sum">
-              <li><span class="num">01</span><span>샤넬이 2년 만에 여는 홀리데이 팝업. 성수 창고를 생모리츠 스키 샬레로 바꾸고, 눈이 내리는 N°5 룸과 움직임에 반응하는 스키 부스를 만들었습니다.</span></li>
-              <li><span class="num">02</span><span>입장은 무료이고 평일 저녁이 가장 한산합니다. 주말에는 대기가 가장 길어집니다.</span></li>
-              <li><span class="num">03</span><span>마지막 입장 19:30. 성수이로7가길 9, 성수역 3번 출구에서 5분.</span></li>
+            <div class="brief-line">
+              <p class="brief-tag"><i></i>AI 요약 · 한국어</p>
+              <button class="tr-toggle" type="button" data-tr-toggle aria-pressed="true">자막 끄기</button>
+            </div>
+            <ol class="sum" data-tr-body>
+              <li><span class="num">01</span><span>성수에 열린 샤넬 홀리데이 팝업은 놀면 선물을 줍니다. 미션 3가지를 완료하면 랜덤 기프트, 스키 게임 체험, 크리스마스 포토존·포토부스까지 있습니다.</span></li>
+              <li><span class="num">02</span><span>팝업 한정 구매 혜택과 사은품도 있고 입장은 무료입니다. 사전예약도, 현장 방문도 됩니다.</span></li>
+              <li><span class="num">03</span><span>12월 31일까지 매일 11:00–20:00, 입장 마감 19:30. 성수이로7가길 9, 성수역 3번 출구에서 5분.</span></li>
             </ol>
             <div class="entry">
-              <span class="badge badge--book"><i></i>예약 또는 현장 입장</span>
-              <p>샤넬 뷰티 카카오톡 채널로 예약하거나(카카오 계정 필요) 현장 입장하세요. 현장 입장은 수용 인원 안에서만 가능하고, 주말은 운에 맡겨야 합니다.</p>
+              <span class="badge badge--walk"><i></i>예약 또는 현장 입장</span>
+              <p>크리에이터 설명 기준으로 사전예약과 현장 방문이 모두 됩니다. 현장 입장은 수용 인원 안에서만 가능하고, 주말은 운에 맡겨야 합니다.</p>
             </div>
             <div class="facts">
               <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11:00–20:00</span>
@@ -1333,7 +1479,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
             </div>
             <div class="perf"></div>
             <a class="aff" href="https://www.klook.com/en-US/city/24-seoul-things-to-do/" target="_blank" rel="noopener sponsored"><b>Klook</b> · 서울 패스·티켓<span>→</span></a>
-            <div class="card__foot"><a class="src" href="https://www.elle.co.kr/article/1912415" target="_blank" rel="noopener">출처: 엘르 코리아</a><span class="check">12월 8일 확인</span></div>
+            <div class="card__foot"><a class="src" href="https://www.instagram.com/reel/DgRE6zxPRo9/" target="_blank" rel="noopener">출처: @pop_up_bro · 인스타그램</a><span class="check">12월 8일 확인</span></div>
           </div>
         </article>
 
@@ -3060,20 +3206,26 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     </div>
   </div>
 </footer>
-<!-- reel preview dialog -->
-<dialog class="reel-modal" id="reelModal" aria-label="릴스 임베드 미리보기">
-  <div class="rm__media" id="rmMedia">
-    <button class="rm__close" type="button" id="rmClose" aria-label="미리보기 닫기">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="reel-top"><span class="platform" id="rmPlatform"></span><span class="duration">미리보기</span></div>
-  </div>
+<!-- reel dialog (v9: real Instagram embed, lazily loaded on click) -->
+<dialog class="reel-modal" id="reelModal" aria-label="Reel">
+  <button class="rm__close" type="button" id="rmClose" aria-label="닫기">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="rm__media" id="rmMedia"></div>
   <div class="rm__body">
     <p class="rm__meta" id="rmMeta"></p>
     <h4 id="rmTitle"></h4>
-    <p id="rmText">이 자리에 크리에이터의 원본 영상이 임베드됩니다 — 본인 유튜브·인스타그램 계정에서 재생되고 핸들이 함께 표시됩니다. 저희는 영상을 내려받거나 재업로드하지 않습니다.</p>
+    <div class="rm__tr-head" id="rmTrHead" hidden>
+      <p class="rm__tr-label" id="rmTrLabel">영상 핵심 요약</p>
+      <button class="tr-toggle" type="button" id="rmToggle" aria-pressed="true">자막 끄기</button>
+    </div>
+    <div class="rm__tr-body" id="rmTrBody" hidden>
+      <p class="rm__quote" id="rmQuote" lang="ko"></p>
+      <ol class="sum rm__sum" id="rmSum"></ol>
+    </div>
+    <p id="rmText">크리에이터가 올린 원본 영상을 그대로 불러옵니다. 유튜브·인스타그램 계정에서 재생되고, 저희는 내려받거나 다시 올리지 않습니다.</p>
     <div class="rm__actions">
-      <a class="btn" id="rmSearch" href="https://www.youtube.com/" target="_blank" rel="noopener">유튜브에서 찾기</a>
+      <a class="btn" id="rmOpen" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램에서 보기</a>
       <button class="btn-soft" type="button" id="rmBack">피드로 돌아가기</button>
     </div>
   </div>
@@ -3111,6 +3263,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
   var MONTH = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
   var TODAY_N = (function () { var d = new Date(Date.now() + 9 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000; })();
   function ymdNum(v) { var p = String(v).split('-'); return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000; }
+  function ymdParts(v) { var p = String(v).split('-'); return { m: Number(p[1]), d: Number(p[2]) }; }
   $$('.card').forEach(function (card) {
     var chip = card.querySelector('.dchip');
     var end = card.getAttribute('data-end');
@@ -3119,20 +3272,26 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     if (start) {
       var ds = ymdNum(start) - TODAY_N;
       if (ds > 0) {
-        var sd = new Date(start + 'T00:00:00+09:00');
-        chip.textContent = '오픈 ' + MONTH[sd.getMonth()] + ' ' + sd.getDate() + '일 · D-' + ds;
+        var sd = ymdParts(start);
+        chip.textContent = '오픈 ' + MONTH[sd.m - 1] + ' ' + sd.d + '일 · D-' + ds;
         chip.classList.add('is-soon');
         return;
       }
     }
     if (!end) { chip.textContent = '상시 운영'; chip.classList.add('is-open'); return; }
     var de = ymdNum(end) - TODAY_N;
-    var ed = new Date(end + 'T00:00:00+09:00');
-    var label = MONTH[ed.getMonth()] + ' ' + ed.getDate() + '일';
+    var ep = ymdParts(end);
+    var label = MONTH[ep.m - 1] + ' ' + ep.d + '일';
     if (de < 0) { chip.textContent = '종료됨'; chip.classList.add('is-ended'); }
     else if (de === 0) { chip.textContent = '오늘 종료'; chip.classList.add('is-urgent'); }
     else if (de <= 7) { chip.textContent = 'D-' + de; chip.classList.add('is-urgent'); }
     else { chip.textContent = label + ' · D-' + de; }
+  });
+
+  /* ---------- v9: pop-ups whose end date has passed never reach the feed ---------- */
+  $$('.feed .card').forEach(function (c) {
+    var e = c.getAttribute('data-end');
+    if (e && ymdNum(e) < TODAY_N) { c.setAttribute('data-ended', '1'); c.hidden = true; }
   });
 
   /* ---------- feed filter: sort + area ---------- */
@@ -3140,7 +3299,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
   var SORT_LABEL = { new: '최신순', hot: '인기순' };
   var sortBtns = $$('[data-sort]');
   var areaBtns = $$('[data-area]');
-  var cards = $$('.feed .card');
+  var cards = $$('.feed .card').filter(function (c) { return c.getAttribute('data-ended') !== '1'; });
   var feedGrid = $('#feedGrid');
   var countEl = $('#feedCount');
   var areaEl = $('#feedFilter');
@@ -3156,6 +3315,10 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     var cnt = b.querySelector('.filter__count');
     if (cnt) cnt.textContent = String(areaCount(b.getAttribute('data-area')));
   });
+  var sortCntEl = $('[data-sort="new"] .filter__count');
+  if (sortCntEl) sortCntEl.textContent = String(cards.length);
+  var totalEl = $('#feedTotal');
+  if (totalEl) totalEl.textContent = String(cards.length);
 
   function applyFeed() {
     var shown = 0;
@@ -3188,6 +3351,66 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     b.addEventListener('click', function () { feedArea = b.getAttribute('data-area'); applyFeed(); });
   });
   if (cards.length) applyFeed();
+
+  var LANG_T = document.documentElement.lang === 'ko' ? 'ko' : 'en';
+  /* ---------- v9: live closing-soon ticker (ended pop-ups never appear) ---------- */
+  (function buildTicker() {
+    var bar = $('#tickerBar');
+    var track = $('#tickerTrack');
+    if (!bar || !track) return;
+    var ko = LANG_T === 'ko';
+    var items = [];
+
+    function endLabel(end) {
+      var ep = ymdParts(end);
+      var left = ymdNum(end) - TODAY_N;
+      if (ko) return left === 0 ? '오늘 종료' : ep.m + '/' + ep.d + ' 종료';
+      if (left === 0) return 'ENDS TODAY';
+      return 'ENDS ' + MONTH[ep.m - 1].toUpperCase() + ' ' + ep.d;
+    }
+    function opensLabel(start) {
+      var sp = ymdParts(start);
+      if (ko) return sp.m + '/' + sp.d + ' 오픈';
+      return 'OPENS ' + MONTH[sp.m - 1].toUpperCase() + ' ' + sp.d;
+    }
+    function throughLabel(end) {
+      var ep = ymdParts(end);
+      if (ko) return ep.m + '/' + ep.d + '까지';
+      return 'THROUGH ' + MONTH[ep.m - 1].toUpperCase() + ' ' + ep.d;
+    }
+
+    cards.forEach(function (card) {
+      var end = card.getAttribute('data-end');
+      var start = card.getAttribute('data-start');
+      var t = card.querySelector('.card__title');
+      var name = card.getAttribute('data-ticker') || (t ? t.textContent.trim() : '');
+      if (!name) return;
+      var area = AREA_LABEL[card.getAttribute('data-area')] || '';
+      var label = null, rank = 999;
+      if (start && ymdNum(start) > TODAY_N) {
+        label = opensLabel(start);
+        rank = 100 + (ymdNum(start) - TODAY_N);
+      } else if (end) {
+        var left = ymdNum(end) - TODAY_N;
+        if (left < 0) return;
+        if (left <= 45) { label = endLabel(end); rank = left; }
+        else { label = throughLabel(end); rank = 200 + Math.min(left, 200); }
+      } else {
+        return;
+      }
+      items.push({ label: label, text: name + (area ? ' · ' + area : ''), rank: rank });
+    });
+
+    items.sort(function (a, b) { return a.rank - b.rank; });
+    if (!items.length) { bar.hidden = true; return; }
+    var html = items.slice(0, 8).map(function (it) {
+      var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+      return '<span class="ticker__item"><b>' + esc(it.label) + '</b><i></i>' + esc(it.text) + '</span>';
+    }).join('');
+    track.innerHTML = html + html;
+    bar.hidden = false;
+  })();
+
 
   /* ---------- reveal on scroll ---------- */
   var reveals = $$('.reveal');
@@ -3477,41 +3700,188 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     });
   });
 
-  /* ---------- reel dialog ---------- */
+  var REELS = {
+  "DgXZVgTySNN": {
+    "quote": "방문만 하면 로션 본품 받는 팝업?!🍓 여러분 성수에 방문만 해도 로션 본품, 타포린백 선물 받을 수 있는 딸기하우스 팝업이 열렸어요! 미니어처 3종 골라서 9900원으로 구매도 가능하고 2만원 랜덤박스도 구매할 수 있어요! 미백, 수분, 진정 등 온그리디언츠의 다양한 제품 테스트도 가능하고 여러가지 제품들을 만나볼 수 있으니 놓치지 말고 방문해보세요! 📍온그리디언츠 팝업 연무장길 65 (성수동2가, 영남공업사) LECT 성수 ◻️26.11.13 - 27.02.10 ◻️매일 12:00 - 21:00",
+    "sum": {
+      "en": [
+        "Walk in and you leave with a full-size Berry Berry Pink lotion (80 ml) and a pink tote bag — no purchase needed.",
+        "Pick any three miniatures for ₩9,900, or take a ₩20,000 random box; beauty devices are among the prizes.",
+        "The LECT Seongsu floor is one pink strawberry house — test the brightening, hydrating and calming lines, and watch for the surprise bungeoppang truck."
+      ],
+      "ko": [
+        "입장만 하면 베리 베리 핑크 로션 80ml 본품과 핑크 타포린백을 줍니다. 구매 조건은 없습니다.",
+        "미니어처 3종은 9,900원, 랜덤박스는 20,000원 — 뷰티 디바이스가 들어간 상자도 있습니다.",
+        "렉트 성수 한 층이 분홍 딸기하우스입니다. 미백·수분·진정 라인을 직접 테스트할 수 있고, 붕어빵 트럭이 깜짝 등장하는 날도 있습니다."
+      ]
+    }
+  },
+  "DgRE6zxPRo9": {
+    "quote": "🎄 CHANEL HOLIDAY POP-UP 샤넬 제품을 선물로 받을 수 있는 홀리데이 팝업이 성수에 열렸어요. 🎁 ✔️ 3가지 미션 완료 시 랜덤 기프트 증정 ✔️ 재미있는 스키 게임 체험 ✔️ 크리스마스 포토존 및 포토부스 ✔️ 팝업 한정 구매 혜택 및 사은품 📅 2026.11.21(토) ~ 12.31(목) ⏰ 11:00 ~ 20:00 (입장 마감 19:30) 📍 서울 성동구 성수이로7가길 9 🎫 사전예약 및 현장 방문 가능",
+    "sum": {
+      "en": [
+        "CHANEL's holiday pop-up in Seongsu hands out gifts for playing: clear three missions for a random gift, try the ski game, and shoot Christmas photos in the photo zone and booth.",
+        "Pop-up-only purchase gifts sit on top of that, and entry is free — book ahead or simply walk in.",
+        "Daily 11:00–20:00 until Dec 31, last entry 19:30, at 9 Seongsui-ro 7ga-gil — five minutes from Seongsu Station Exit 3."
+      ],
+      "ko": [
+        "성수에 열린 샤넬 홀리데이 팝업은 놀면 선물을 줍니다. 미션 3가지를 완료하면 랜덤 기프트, 스키 게임 체험, 크리스마스 포토존·포토부스까지 있습니다.",
+        "팝업 한정 구매 혜택과 사은품도 있고 입장은 무료입니다. 사전예약도, 현장 방문도 됩니다.",
+        "12월 31일까지 매일 11:00–20:00, 입장 마감 19:30. 성수이로7가길 9, 성수역 3번 출구에서 5분."
+      ]
+    }
+  },
+  "DgjJLqHy728": {
+    "quote": "실시간 명동에서 난리난! 신상 초대형 크리스마스 팝업..★ 뉴뉴 기프트샵의 크리스마스 기획전이 드디어 오픈했습니다! 귀여운 요정 일러스트와 함께 국내 및 해외 인기 작가님들의 감성 가득한 제품들을 한자리에서 만나볼 수 있는데요. 스티커, 엽서, 파우치 같은 문구&잡화류부터 인테리어 소품, 디퓨저까지 정말 다채롭게 준비되어 있습니다. 직접 선물을 꾸밀 수 있는 '셀프 포장존'까지..! 📍 뉴뉴 기프트샵 명동점 (뉴뉴 명동점 4F) 🕛 09:00 ~ 22:45 🗓️ ~ 2027.01.31(일) ✅️ TAX FREE",
+    "sum": {
+      "en": [
+        "The fourth floor of NYUNYU in Myeongdong turns into a storybook Christmas gift shop: fairy illustrations plus stationery, pouches, home scent and diffusers from Korean and overseas artists.",
+        "Wrap your own gifts at the self-wrapping zone, and claim TAX FREE on the spot — give it at least an hour.",
+        "Open 09:00–22:45 daily until Jan 31; Myeongdong Cathedral and the Shinsegae Christmas facade are next door."
+      ],
+      "ko": [
+        "명동 뉴뉴 4층이 동화 속 선물 가게로 바뀌었습니다. 요정 일러스트와 국내외 작가의 문구·파우치·인테리어 소품·디퓨저가 한자리에 모입니다.",
+        "직접 선물을 꾸미는 셀프 포장존이 있고, 현장에서 택스리펀(TAX FREE)도 됩니다. 볼거리가 많아 한 시간은 잡고 도세요.",
+        "1월 31일까지 매일 09:00–22:45. 명동성당과 신세계 본점 크리스마스 미디어파사드가 바로 옆입니다."
+      ]
+    }
+  }
+};
+
+  /* ---------- reel dialog (v9: real Instagram embed, lazily loaded) ---------- */
   var modal = $('#reelModal');
   var lastTrigger = null;
+  var LANG = document.documentElement.lang === 'ko' ? 'ko' : 'en';
+
+  function clearModalMedia() {
+    var media = $('#rmMedia');
+    if (!media) return;
+    media.className = 'rm__media';
+    media.innerHTML = '';
+  }
+
+  function fillSum(items) {
+    var sumEl = $('#rmSum');
+    sumEl.innerHTML = '';
+    items.forEach(function (t, i) {
+      var li = document.createElement('li');
+      var n = document.createElement('span');
+      n.className = 'num';
+      n.textContent = '0' + (i + 1);
+      var sp = document.createElement('span');
+      sp.textContent = t;
+      li.appendChild(n);
+      li.appendChild(sp);
+      sumEl.appendChild(li);
+    });
+  }
+
   $$('[data-modal]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       lastTrigger = btn;
-      var art = btn.getAttribute('data-art') || 'art--chanel';
       var media = $('#rmMedia');
-      media.className = 'rm__media art ' + art;
-      // keep close button + top row after class reset
-      if ($('#rmClose')) media.appendChild($('#rmClose'));
-      var ghost = media.querySelector('.rm__ghost');
-      if (!ghost) { ghost = document.createElement('span'); ghost.className = 'rm__ghost'; media.appendChild(ghost); }
-      ghost.textContent = btn.getAttribute('data-title') || '';
-      var platform = $('#rmPlatform');
-      platform.textContent = btn.getAttribute('data-handle') || '';
+      var ig = btn.getAttribute('data-ig');
+      var reel = ig ? REELS[ig] : null;
+      var headEl = $('#rmTrHead');
+      var bodyEl = $('#rmTrBody');
+      var quoteEl = $('#rmQuote');
+      var sumEl = $('#rmSum');
+      var toggleEl = $('#rmToggle');
+      var textEl = $('#rmText');
+      var openEl = $('#rmOpen');
+
+      clearModalMedia();
       $('#rmTitle').textContent = btn.getAttribute('data-title') || '';
-      $('#rmMeta').textContent = btn.getAttribute('data-place') || '';
-      var q = btn.getAttribute('data-query') || btn.getAttribute('data-title') || '';
-      $('#rmSearch').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+      $('#rmMeta').textContent = btn.getAttribute('data-handle') || '';
+
+      if (ig) {
+        media.classList.add('rm__media--ig');
+        var frame = document.createElement('iframe');
+        frame.className = 'rm__frame';
+        frame.setAttribute('src', 'https://www.instagram.com/reel/' + ig + '/embed/');
+        frame.setAttribute('title', btn.getAttribute('data-title') || 'Instagram reel');
+        frame.setAttribute('frameborder', '0');
+        frame.setAttribute('scrolling', 'no');
+        frame.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+        media.appendChild(frame);
+
+        if (reel) {
+          quoteEl.textContent = reel.quote;
+          fillSum(reel.sum[LANG] || reel.sum.en);
+          headEl.hidden = false;
+          bodyEl.hidden = false;                       // default: translation shown
+          toggleEl.setAttribute('aria-pressed', 'true');
+          toggleEl.textContent = LANG === 'ko' ? '자막 끄기' : 'Hide translation';
+        } else {
+          headEl.hidden = true;
+          bodyEl.hidden = true;
+        }
+        textEl.hidden = true;
+        openEl.textContent = LANG === 'ko' ? '인스타그램에서 보기' : 'Watch on Instagram';
+        openEl.href = 'https://www.instagram.com/reel/' + ig + '/';
+      } else {
+        media.classList.add('art', btn.getAttribute('data-art') || 'art--chanel');
+        var ghost = document.createElement('span');
+        ghost.className = 'rm__ghost';
+        ghost.textContent = btn.getAttribute('data-title') || '';
+        media.appendChild(ghost);
+        var top = document.createElement('div');
+        top.className = 'reel-top';
+        var plat = document.createElement('span');
+        plat.className = 'platform';
+        plat.textContent = btn.getAttribute('data-handle') || '';
+        var dur = document.createElement('span');
+        dur.className = 'duration';
+        dur.textContent = 'PREVIEW';
+        top.appendChild(plat);
+        top.appendChild(dur);
+        media.appendChild(top);
+
+        headEl.hidden = true;
+        bodyEl.hidden = true;
+        textEl.hidden = false;
+        var q = btn.getAttribute('data-query') || btn.getAttribute('data-title') || '';
+        openEl.textContent = LANG === 'ko' ? '유튜브에서 찾기' : 'Find it on YouTube';
+        openEl.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+      }
+
       if (typeof modal.showModal === 'function') modal.showModal();
       else modal.setAttribute('open', '');
-      $('#rmClose').focus();
+      var closeBtn = $('#rmClose');
+      if (closeBtn) closeBtn.focus();
     });
   });
+
   function closeModal() {
     if (typeof modal.close === 'function') modal.close();
     else modal.removeAttribute('open');
-    if (lastTrigger) lastTrigger.focus();
   }
   $('#rmClose').addEventListener('click', closeModal);
   $('#rmBack').addEventListener('click', closeModal);
+  modal.addEventListener('close', function () {
+    clearModalMedia();
+    if (lastTrigger) lastTrigger.focus();
+  });
   modal.addEventListener('click', function (e) {
     var r = modal.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeModal();
+  });
+
+  /* ---------- v9: translation on/off (reel modal + reel cards) ---------- */
+  var TR_HIDE = LANG === 'ko' ? '자막 끄기' : 'Hide translation';
+  var TR_SHOW = LANG === 'ko' ? '자막 켜기' : 'Show English CC';
+  function bindReader(btn, body) {
+    if (!btn || !body) return;
+    btn.addEventListener('click', function () {
+      var opening = body.hidden;
+      body.hidden = !opening;
+      btn.setAttribute('aria-pressed', String(opening));
+      btn.textContent = opening ? TR_HIDE : TR_SHOW;
+    });
+  }
+  bindReader($('#rmToggle'), $('#rmTrBody'));
+  $$('[data-tr-toggle]').forEach(function (btn) {
+    bindReader(btn, btn.closest('.brief-line').parentNode.querySelector('[data-tr-body]'));
   });
 
   /* ---------- creator form ---------- */
