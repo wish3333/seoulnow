@@ -230,7 +230,7 @@ button{font:inherit;color:inherit}
 
 /* ============ sections ============ */
 .section{padding:clamp(56px,7.6vw,96px) 0}
-#feed,#tools,#creators{scroll-margin-top:92px}
+#feed,#tools,#creators{scroll-margin-top:calc(var(--sticky-h,92px) + 12px)}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 30px;justify-content:space-between;margin-bottom:30px}
 .sec-head__eyebrow{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px;font-weight:650}
 .sec-head__eyebrow::before{content:"";width:22px;height:1px;background:var(--gold-2)}
@@ -562,7 +562,7 @@ dialog.reel-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4
 .mini--photo .mini__label{z-index:4}
 
 /* ---------- official landmarks ---------- */
-#landmarks,#route{scroll-margin-top:92px}
+#landmarks,#route{scroll-margin-top:calc(var(--sticky-h,92px) + 12px)}
 .section--landmarks{background:linear-gradient(180deg,#FAF8F4 0%,#F4F0E7 48%,#FAF8F4 100%);
   border-top:1px solid var(--line);position:relative;overflow:hidden}
 .section--landmarks::before{content:"";position:absolute;right:-120px;top:-60px;width:560px;height:560px;
@@ -914,7 +914,7 @@ a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
 .hail__dest:empty{display:none}
 .hail--compact{margin-top:14px;border-top:1px dashed var(--line-2);padding-top:12px}
 .nav{flex-wrap:wrap}
-#caution,#basics,#contact{scroll-margin-top:92px}
+#caution,#basics,#contact{scroll-margin-top:calc(var(--sticky-h,92px) + 12px)}
 @media(min-width:920px){.nav a{font-size:11.5px}}
 @media(max-width:919px){.nav{display:none}}
 /* ============================================================
@@ -1096,7 +1096,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
 .addr__btn--map{padding:5px 7px}
 
 .section--map{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#map{scroll-margin-top:92px}
+#map{scroll-margin-top:calc(var(--sticky-h,92px) + 12px)}
 .map-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
 .mapwrap{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:880px){.mapwrap{grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr)}}
@@ -1144,7 +1144,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
 
 /* mobile: keep the section tabs reachable */
 @media(max-width:919px){
-  .mnav{position:sticky;top:54px;z-index:56;background:rgba(255,255,255,.96);
+  .mnav{position:sticky;top:var(--head-h,77px);z-index:56;background:rgba(255,255,255,.96);
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
     padding:8px 4vw 9px;margin-bottom:2px}
   .mnav a{font-size:11px;padding:6px 11px;background:#fff}
@@ -1170,6 +1170,33 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
 .qnav-sheet__top{display:block;width:100%;margin-top:10px;border:1px solid var(--line-2);background:#fff;
   border-radius:12px;padding:11px;font-size:12px;font-weight:650;color:var(--ink-2);cursor:pointer;font-family:inherit}
 
+
+/* ===== v12.1: sticky tab row rides exactly on the sticky header ===== */
+:root{--head-h:77px;--sticky-h:92px}
+@media(max-width:919px){.mnav{top:var(--head-h,77px)}}
+
+/* ===== v12.1: reel modal gets its own close bar, never clipped, never over the player ===== */
+dialog.reel-modal[open]{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:hidden}
+.rm__bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--hanji);
+  border-bottom:1px solid var(--line);border-radius:22px 22px 0 0}
+.rm__bar__t{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm__close{position:static;top:auto;right:auto;width:38px;height:38px;flex:0 0 auto;border-radius:50%;
+  border:1px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(12,24,40,.10)}
+.rm__close:hover{border-color:var(--gold);color:var(--gold-ink)}
+.rm__close svg{width:16px;height:16px}
+dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba(12,24,40,.10)}
+.rm__media{flex:0 0 auto;max-height:min(58vh,calc(100dvh - 340px))}
+.rm__body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media(max-width:919px){
+  dialog.reel-modal{width:min(440px,calc(100vw - 24px))}
+  .rm__media{max-height:min(56vh,calc(100dvh - 360px))}
+}
 </style>
 </head>
 <body>
@@ -4560,9 +4587,12 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
 </footer>
 <!-- reel dialog (v9: real Instagram embed, lazily loaded on click) -->
 <dialog class="reel-modal" id="reelModal" aria-label="Reel">
-  <button class="rm__close" type="button" id="rmClose" aria-label="닫기">
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
+  <div class="rm__bar">
+    <p class="rm__bar__t" id="rmBarTitle"></p>
+    <button class="rm__close" type="button" id="rmClose" aria-label="닫기" title="닫기">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
   <div class="rm__media" id="rmMedia"></div>
   <div class="rm__body">
     <p class="rm__meta" id="rmMeta"></p>
@@ -5194,6 +5224,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
       clearModalMedia();
       var noteEl0 = $('#rmNote'); if (noteEl0) { noteEl0.hidden = true; noteEl0.textContent = ''; }
       $('#rmTitle').textContent = btn.getAttribute('data-title') || '';
+      var barT = $('#rmBarTitle'); if (barT) barT.textContent = btn.getAttribute('data-title') || (LANG === 'ko' ? '영상 미리보기' : 'Video preview');
       $('#rmMeta').textContent = btn.getAttribute('data-handle') || '';
 
       modal.classList.toggle('is-ig', !!ig);
@@ -6743,6 +6774,34 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
     if (top) top.addEventListener('click', function () { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   }
+})();
+</script>
+
+<script>
+/* v12.1 — keep the sticky section tab row exactly under the sticky header,
+   whatever height the header has on this device/font size. */
+(function () {
+  var root = document.documentElement;
+  var head = document.querySelector('.head');
+  var mnav = document.querySelector('.mnav');
+  function sync() {
+    if (!head) return;
+    var h = Math.round(head.getBoundingClientRect().height);
+    if (!h) return;
+    root.style.setProperty('--head-h', h + 'px');
+    var m = 0;
+    if (mnav && getComputedStyle(mnav).display !== 'none') {
+      m = Math.round(mnav.getBoundingClientRect().height);
+    }
+    root.style.setProperty('--sticky-h', (h + (m ? m + 8 : 0)) + 'px');
+  }
+  sync();
+  window.addEventListener('load', sync);
+  window.addEventListener('resize', sync, { passive: true });
+  window.addEventListener('orientationchange', sync);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', sync);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync, sync);
+  if (window.ResizeObserver && head) new ResizeObserver(sync).observe(head);
 })();
 </script>
 </body>
