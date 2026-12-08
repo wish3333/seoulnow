@@ -775,6 +775,113 @@ html[lang="ko"] .display{letter-spacing:-.03em}
 .lm-card[data-lm-cat="experience"] .lm-adm{background:var(--celadon-tint);border-color:#C6DED5;color:#2F5D53}
 
 </style>
+<style>
+/* ==================== v6 additions ==================== */
+.section--caution{background:linear-gradient(180deg,#FBF7EF 0%,#FAF8F4 60%,#F7F3EA 100%);border-top:1px solid var(--line);position:relative;overflow:hidden}
+.section--basics{background:linear-gradient(180deg,#FAF8F4 0%,#F4F0E7 52%,#FAF8F4 100%);border-top:1px solid var(--line)}
+.section--contact{background:linear-gradient(180deg,#F7F3EA 0%,#FAF8F4 70%);border-top:1px solid var(--line)}
+.ct-lead{margin:0 0 16px;max-width:70ch}
+.ct-lead h3{margin:0 0 6px;font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);font-weight:600;letter-spacing:-.015em}
+.ct-lead p{margin:0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.ct-lead--sm h3{font-size:clamp(16px,2vw,20px)}
+.ct-lead--sm{margin-top:26px}
+.caution-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.caution-tabs .filter[aria-selected="true"]{background:var(--indigo);color:#FBF9F3;border-color:var(--indigo)}
+.ct-panel[hidden]{display:none}
+.caution-grid{display:grid;gap:14px}
+@media(min-width:860px){.caution-grid{grid-template-columns:1.05fr .95fr;align-items:start}
+  .caution-grid--three{grid-template-columns:repeat(3,1fr)}}
+.ct-stack{display:grid;gap:12px}
+.ct-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 17px 15px;box-shadow:var(--shadow-sm)}
+.ct-card h4{margin:0 0 7px;font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.ct-card p{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.ct-small{margin:12px 0 0;font-size:10px;line-height:1.6;color:var(--faint)}
+.ct-small--wide{max-width:80ch}
+.ct-ul{margin:0;padding-left:16px;display:grid;gap:7px}
+.ct-ul li{font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.hol{width:100%;border-collapse:collapse;font-size:11.5px}
+.hol th{text-align:left;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:0 10px 6px 0;border-bottom:1px solid var(--line)}
+.hol td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--line);vertical-align:top;color:var(--ink-2);line-height:1.5}
+.hol tr:last-child td{border-bottom:0}
+.hol td b{color:var(--ink)}
+.badge{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:2px 7px;background:var(--terra-tint);color:var(--terra-ink)}
+.badge.passed{background:#EFECE4;color:var(--faint)}
+.badge.soon{background:var(--gold-tint);color:var(--gold-ink)}
+.emg-grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.emg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;text-decoration:none;color:inherit;display:block}
+a.emg:hover{border-color:var(--terra);box-shadow:var(--shadow-sm)}
+.emg b{display:block;font-size:21px;font-family:var(--serif);letter-spacing:-.01em;color:var(--terra-ink);line-height:1.1}
+.emg span{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.emg--link b{font-size:12.5px;font-family:inherit;color:var(--indigo);letter-spacing:0}
+.emg-grid--links{grid-template-columns:1fr 1fr;margin-top:4px}
+.tr-card{display:grid;gap:10px}
+.tr-text{width:100%;box-sizing:border-box;min-height:76px;border:1.5px solid var(--line-2);border-radius:14px;padding:11px 13px;font:inherit;font-size:13px;background:#fff;color:var(--ink);resize:vertical}
+.tr-text:focus{outline:0;border-color:var(--celadon);box-shadow:0 0 0 3px var(--celadon-tint)}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tr-go{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:650;text-decoration:none;border:1px solid var(--indigo);background:var(--indigo);color:#FBF9F3}
+.tr-go:hover{background:var(--indigo-2)}
+.tr-go.alt{background:#fff;color:var(--indigo)}
+.tr-go.alt:hover{background:var(--indigo-tint)}
+.tr-hint{margin:0;font-size:10px;color:var(--faint)}
+.phrase-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.phrase{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.phrase:hover{border-color:var(--gold);box-shadow:var(--shadow-sm)}
+.phrase b{font-family:var(--kr);font-size:16.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.phrase i{font-style:normal;font-size:9.5px;color:var(--gold-ink)}
+.phrase span{font-size:10px;color:var(--muted);line-height:1.4}
+.basic-grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.basic{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.basic:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:var(--shadow)}
+.basic .ko{font-family:var(--kr);font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.basic .ro{font-size:9.5px;color:var(--gold-ink);letter-spacing:.02em}
+.basic .en{font-size:10.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.slang-grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+.slang{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm)}
+.slang .ko{font-family:var(--kr);font-size:18px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.25}
+.slang .ro{font-size:9.5px;color:var(--gold-ink);display:block;margin-top:1px}
+.slang p{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2)}
+.slang p.ex{color:var(--muted);font-family:var(--kr);font-size:10.5px;word-break:keep-all}
+.slang .tag{display:inline-block;margin-top:8px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;background:var(--celadon-tint);color:#2F5D53;border-radius:999px;padding:2px 8px;font-weight:700}
+.contact-wrap{display:grid;gap:20px}
+@media(min-width:900px){.contact-wrap{grid-template-columns:1fr 1.02fr;align-items:start}}
+.contact-side h3{margin:0 0 8px;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.contact-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.contact-list li{display:flex;gap:8px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+.contact-list svg{width:13px;height:13px;flex:0 0 auto;color:var(--celadon);margin-top:2px}
+.notice-strip{display:flex;gap:8px;align-items:flex-start;background:var(--indigo-tint);border:1px solid #CBD8E8;border-radius:12px;padding:9px 11px;font-size:10.5px;line-height:1.55;color:#2C4056}
+.form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;background:#fff;padding:9px 11px;font:inherit;font-size:12.5px;color:var(--ink);min-height:92px;resize:vertical}
+.form textarea:focus{outline:0;border-color:var(--celadon);box-shadow:0 0 0 3px var(--celadon-tint)}
+.form .row2{display:grid;gap:10px}
+@media(min-width:520px){.form .row2{grid-template-columns:1fr 1fr}}
+.rt-loc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.rt-loc__btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--indigo);background:var(--indigo-tint);color:var(--indigo);border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:650;cursor:pointer}
+.rt-loc__btn:hover{background:var(--indigo);color:#FBF9F3}
+.rt-loc__btn[disabled]{opacity:.6;cursor:progress}
+.rt-loc__msg{margin:0;font-size:10.5px;color:var(--faint);line-height:1.5;flex:1 1 210px}
+.rt-loc__msg b{color:var(--ink-2)}
+.rt-tollbadge{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 5px;border:1px dashed #D9C4A2;background:var(--gold-tint);border-radius:10px;padding:6px 10px}
+.rt-tollbadge span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+.rt-tollbadge b{font-size:12.5px;color:var(--terra-ink)}
+.hail{margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.hail__h{display:flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap;margin:0 0 2px}
+.hail__h b{font-family:var(--serif);font-size:15.5px;letter-spacing:-.01em}
+.hail__h span{font-size:10px;color:var(--faint)}
+.hail__grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0 0}
+.hail__btn{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line-2);border-left:3px solid var(--line-2);background:#fff;border-radius:12px;padding:9px 12px;color:var(--ink)}
+.hail__btn:hover{border-color:var(--indigo);box-shadow:var(--shadow-sm)}
+.hail__btn.uber{border-left-color:#111}
+.hail__btn.kride{border-left-color:#F5C400}
+.hail__btn.taba{border-left-color:#2F6BD8}
+.hail__btn b{font-size:12.5px}
+.hail__btn small{font-size:9.5px;color:var(--muted);line-height:1.4}
+.hail__note{margin:9px 0 0;font-size:9.5px;line-height:1.55;color:var(--faint)}
+.hail__dest{margin:8px 0 0;font-size:10.5px;color:var(--celadon);font-weight:600}
+.hail__dest:empty{display:none}
+.hail--compact{margin-top:14px;border-top:1px dashed var(--line-2);padding-top:12px}
+.nav{flex-wrap:wrap}
+@media(min-width:920px){.nav a{font-size:11.5px}}
+@media(max-width:919px){.nav{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#feed">라이브 피드로 바로 가기</a>
@@ -801,9 +908,12 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       <span>SeoulNow<small>서울의 지금</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#feed">라이브 피드</a>
-      <a href="#landmarks">공식 관광지</a>
-      <a href="#tools">여행 도구·요금</a>
+      <a href="#feed">실시간 핫플</a>
+      <a href="#landmarks">대표 관광지</a>
+      <a href="#tools">여행 편리도구</a>
+      <a href="#caution">주의사항</a>
+      <a href="#basics">기본 인사말</a>
+      <a href="#contact">문의/요청</a>
       <a href="#creators">크리에이터</a>
     </nav>
     <a class="btn" href="https://www.airalo.com/south-korea-esim" target="_blank" rel="noopener sponsored">
@@ -813,11 +923,12 @@ html[lang="ko"] .display{letter-spacing:-.03em}
   </div>
 </header>
 <nav class="wrap mnav" aria-label="섹션">
-  <a href="#feed">라이브 피드</a>
-  <a href="#landmarks">공식 관광지</a>
-  <a href="#tools">경로·택시</a>
-  <a href="#tools">택스리펀</a>
-  <a href="#tools">한국어 카드</a>
+  <a href="#feed">실시간 핫플</a>
+  <a href="#landmarks">대표 관광지</a>
+  <a href="#tools">여행 편리도구</a>
+  <a href="#caution">주의사항</a>
+  <a href="#basics">기본 인사말</a>
+  <a href="#contact">문의/요청</a>
   <a href="#creators">크리에이터</a>
 </nav>
 
@@ -1727,7 +1838,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       <div class="sec-head">
         <div>
           <p class="sec-head__eyebrow">공식 관광지 · OFFICIAL LANDMARKS</p>
-          <h2 class="sec-title">전통 한국 ·<br>한국의 역사 &amp; 로컬</h2>
+          <h2 class="sec-title">전통의 한국 ·<br>역사 &amp; 로컬</h2>
           <p class="sec-ko" lang="ko">입장료·운영시간·휴무일을 공식 홈페이지에서 확인해 정리했습니다.</p>
           <p class="sec-sub">릴스는 새로운 것을 알려줍니다. 여기는 그 반대편입니다. 줄 서기 전부터 있던 궁궐·박물관·시장·체험을, 지금의 운영시간과 누구나 걸리는 휴무일, 예약이 필요한지까지 정리했습니다.</p>
         </div>
@@ -1738,16 +1849,17 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       </div>
 
             <div class="lm-filters" role="group" aria-label="관광지 필터">
-        <button class="filter" type="button" data-lm-filter="all" aria-pressed="true">전체 <span class="filter__count">12</span></button>
+        <button class="filter" type="button" data-lm-filter="all" aria-pressed="true">전체 <span class="filter__count">18</span></button>
         <button class="filter" type="button" data-lm-filter="palace" aria-pressed="false">궁궐 <span class="filter__count">4</span></button>
         <button class="filter" type="button" data-lm-filter="museum" aria-pressed="false">박물관 <span class="filter__count">1</span></button>
         <button class="filter" type="button" data-lm-filter="market" aria-pressed="false">시장 <span class="filter__count">1</span></button>
         <button class="filter" type="button" data-lm-filter="experience" aria-pressed="false">체험 <span class="filter__count">3</span></button>
-        <button class="filter" type="button" data-lm-filter="local" aria-pressed="false">마을·야외 <span class="filter__count">3</span></button>
+        <button class="filter" type="button" data-lm-filter="festival" aria-pressed="false">지역 축제 <span class="filter__count">3</span></button>
+        <button class="filter" type="button" data-lm-filter="healing" aria-pressed="false">여유(힐링) <span class="filter__count">6</span></button>
         <span class="lm-filters__sep" aria-hidden="true"></span>
-        <button class="filter lm-free" type="button" id="lmFree" aria-pressed="false">무료 입장 <span class="filter__count">6</span></button>
+        <button class="filter lm-free" type="button" id="lmFree" aria-pressed="false">무료 입장 <span class="filter__count">12</span></button>
       </div>
-<p class="lm-meta"><span>전체 12곳 중 <b id="lmCount">12</b>곳 표시 · 공식 페이지 2026년 12월 8일 확인</span><span>가격은 원화 · 따로 적지 않으면 성인 1매 기준</span></p>
+<p class="lm-meta"><span>전체 18곳 중 <b id="lmCount">18</b>곳 표시 · 공식 페이지 2026년 12월 8일 확인</span><span>가격은 원화 · 따로 적지 않으면 성인 1매 기준</span></p>
 
       <div class="lm-grid" id="lmGrid">
         <article class="lm-card reveal" data-lm-cat="palace" data-lm-free="0">
@@ -1881,7 +1993,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="0">
+        <article class="lm-card reveal" data-lm-cat="healing" data-lm-free="0">
           <div class="lm-media">
             <img src="assets/lm-nseoultower.jpg" alt="블루아워, 도시 불빛 위 남산 N서울타워" loading="lazy">
             <span class="lm-cat">전망</span>
@@ -1907,7 +2019,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="1">
+        <article class="lm-card reveal" data-lm-cat="healing" data-lm-free="1">
           <div class="lm-media">
             <img src="assets/lm-bukchon.jpg" alt="기와지붕 너머로 도시 빌딩이 보이는 북촌 한옥 골목" loading="lazy">
             <span class="lm-cat">마을</span>
@@ -1959,7 +2071,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </div>
           </div>
         </article>
-        <article class="lm-card reveal" data-lm-cat="local" data-lm-free="1">
+        <article class="lm-card reveal" data-lm-cat="healing" data-lm-free="1">
           <div class="lm-media">
             <img src="assets/lm-cheonggyecheon.jpg" alt="해질녘 청계천 산책로와 위로 솟은 오피스 빌딩" loading="lazy">
             <span class="lm-cat">야외</span>
@@ -2057,6 +2169,127 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             <div class="lm-foot">
               <a class="lm-src" href="https://hanokmaeul.co.kr/guide" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026년 12월 8일 확인</a>
               <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5592" data-lon="126.9942" data-name="남산골한옥마을">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lm-card reveal" data-lm-cat="festival" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-festival-lantern.jpg" alt="밤에 청계천 위로 빛나는 한지 등 인물 조형물" loading="lazy">
+            <span class="lm-cat">축제</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">서울빛초롱축제</h3>
+            <p class="lm-ko" lang="ko">서울빛초롱축제 2026</p>
+            <p class="lm-sub">청계천을 따라 1.5km, 한지 등(燈)과 미디어아트 조형물이 매일 저녁 불을 밝힙니다 — 무료.</p>
+            <dl class="lm-facts"><div><dt>기간</dt><dd>2026.12.11 ~ 2027.1.31 · 역대 최장 52일</dd></div><div><dt>운영시간</dt><dd>매일 18:00~23:00 · 해가 지면 점등</dd></div><div><dt>입장료</dt><dd><b>무료</b> · 티켓·예약 없음</dd></div><div><dt>지하철</dt><dd>광화문역 <b>5호선</b> 5번 출구 · 청계광장까지 146m</dd></div><div><dt>팁</dt><dd>청계광장 → 삼일교 구간. 주말 19:00~21:00은 인파가 가장 많고 21:30 이후는 한산합니다.</dd></div></dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://www.stolantern.com/" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
+              <button class="lm-route" type="button" data-hub="myeongdong" data-lat="37.5690" data-lon="126.9784" data-name="청계광장 · 서울빛초롱축제">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="festival" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-festival-gwanghwamun.jpg" alt="광화문광장의 크리스마스 마켓 부스와 대형 트리, 뒤로 광화문" loading="lazy">
+            <span class="lm-cat">축제</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">광화문 마켓</h3>
+            <p class="lm-ko" lang="ko">광화문 마켓 2026</p>
+            <p class="lm-sub">광화문광장 남측에 들어서는 크리스마스 마을 — 2026 서울윈터페스티벌의 무료 중심 행사입니다.</p>
+            <dl class="lm-facts"><div><dt>기간</dt><dd>2026.12.11 ~ 2027.1.10 · 5회차</dd></div><div><dt>운영시간</dt><dd>일~목 17:30~22:00 · 금·토 17:30~22:30 · 12.31은 00:30까지</dd></div><div><dt>입장료</dt><dd><b>입장 무료</b> · 먹거리와 일부 체험은 유료</dd></div><div><dt>지하철</dt><dd>광화문역 <b>5호선</b> 2·6번 출구 · 또는 시청역 <b>1·2호선</b> 5번 출구</dd></div><div><dt>팁</dt><dd>같은 광장 북측에서 미디어파사드 ‘서울라이트 광화문’도 무료로 열립니다 — 17:30~21:30(금·토 22:00).</dd></div></dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://www.winterfestival.co.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
+              <button class="lm-route" type="button" data-hub="gyeongbokgung" data-lat="37.5714" data-lon="126.9769" data-name="광화문 마켓">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="festival" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-festival-gangnam.jpg" alt="삼성역 광장 위로 펼쳐지는 파란 겨울 미디어아트 화면과 관람객" loading="lazy">
+            <span class="lm-cat">축제</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">강남아이즈 미디어 윈터페스타</h3>
+            <p class="lm-ko" lang="ko">강남아이즈 미디어 윈터페스타</p>
+            <p class="lm-sub">삼성역 위 대형 미디어 화면으로 하루 14번 빛의 쇼가 열립니다. 아래에는 먹거리 거리까지 — 지금 진행 중.</p>
+            <dl class="lm-facts"><div><dt>기간</dt><dd>2026.12.3 ~ 12.27 · <b>오늘 진행 중</b></dd></div><div><dt>운영시간</dt><dd>12:00~22:00 · 12:26~17:26 매시 26분, 이후 30분 간격 21:26까지</dd></div><div><dt>입장료</dt><dd><b>무료</b> · 푸드트럭은 별도</dd></div><div><dt>지하철</dt><dd>삼성역 <b>2호선</b> 5번 출구 · 도보 1분, 무역센터 광장</dd></div><div><dt>팁</dt><dd>12.24 사일런트 디스코(무선 헤드폰), 매일 14:00부터 브랜드데이 증정(수량 소진 시 종료).</dd></div></dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://gangnameyes.com/event/festival" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
+              <button class="lm-route" type="button" data-hub="coex" data-lat="37.5088" data-lon="127.0631" data-name="강남아이즈 · 삼성역 5번 출구">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="healing" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-seoulforest.jpg" alt="서울숲의 넓은 잔디밭과 산책로, 뒤로 보이는 아파트" loading="lazy">
+            <span class="lm-cat">여유</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">서울숲</h3>
+            <p class="lm-ko" lang="ko">서울숲</p>
+            <p class="lm-sub">성수 끝, 한강 북쪽의 큰 공원 — 사슴우리와 메타세쿼이아 산책로, 서울에서 가장 조용한 잔디밭.</p>
+            <dl class="lm-facts"><div><dt>운영시간</dt><dd>공원 24시간 · 생태숲 05:30~21:30 · 곤충식물원 10:00~16:00(11~2월)</dd></div><div><dt>예약</dt><dd>예약 없음 · 곤충식물원·나비정원은 월요일 휴관</dd></div><div><dt>입장료</dt><dd><b>무료</b> · 자전거 대여와 일부 체육시설은 유료</dd></div><div><dt>지하철</dt><dd>뚝섬역 <b>2호선</b> 3번 출구 · 도보 5분 · 또는 서울숲역(수인분당) 3번 출구</dd></div><div><dt>팁</dt><dd>주민들은 출근 전 08:00에 한 바퀴 돕니다. 주말 오후 잔디밭은 돗자리로 가득합니다.</dd></div></dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://parks.seoul.go.kr/mini/content.do?key=2605260009" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
+              <button class="lm-route" type="button" data-hub="seongsu" data-lat="37.5444" data-lon="127.0374" data-name="서울숲">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="healing" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-yeouido-hangang.jpg" alt="여의도 한강공원 잔디밭에서 피크닉하는 사람들과 강 건너 스카이라인" loading="lazy">
+            <span class="lm-cat">여유</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">여의도한강공원</h3>
+            <p class="lm-ko" lang="ko">여의도한강공원</p>
+            <p class="lm-sub">서울 한강의 기본 — 넓은 잔디밭, 편의점 라면, 자전거 대여, 건너편 63빌딩.</p>
+            <dl class="lm-facts"><div><dt>운영시간</dt><dd>24시간 연중 개방 · 해질 무렵 가장 붐빕니다</dd></div><div><dt>입장료</dt><dd><b>무료</b> · 따릉이 대여와 포장마차는 유료</dd></div><div><dt>예약</dt><dd>예약 없음</dd></div><div><dt>지하철</dt><dd>여의나루역 <b>5호선</b> 2·3번 출구 · 강변까지 도보 4분</dd></div><div><dt>팁</dt><dd>한강으로 배달을 시킬 수 있습니다 — 치킨과 짜장면이 강변 출입구로 옵니다. 이른바 치맥.</dd></div></dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://hangang.seoul.go.kr/archives/46758" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
+              <button class="lm-route" type="button" data-hub="yeouido" data-lat="37.5285" data-lon="126.9330" data-name="여의도한강공원">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                경로
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="lm-card reveal" data-lm-cat="healing" data-lm-free="1">
+          <div class="lm-media">
+            <img src="assets/lm-banpo-hangang.jpg" alt="해질 무렵 반포대교와 강변 산책로, 물 위로 비치는 도시 불빛" loading="lazy">
+            <span class="lm-cat">여유</span>
+            <span class="lm-adm lm-adm--free">무료</span>
+          </div>
+          <div class="lm-body">
+            <h3 class="lm-title">반포한강공원</h3>
+            <p class="lm-ko" lang="ko">반포한강공원</p>
+            <p class="lm-sub">다리 분수로 유명한 공원. 12월에는 달빛무지개분수가 시즌 종료라, 지금은 야경 산책이 목적입니다.</p>
+            <dl class="lm-facts"><div><dt>운영시간</dt><dd>24시간 연중 개방</dd></div><div><dt>입장료</dt><dd><b>무료</b></dd></div><div><dt>예약</dt><dd>예약 없음</dd></div><div><dt>지하철</dt><dd>고속터미널역 <b>3·7·9호선</b> 8-1번 출구 · 도보 15분 · 또는 신반포역 <b>9호선</b> 1번 출구</dd></div><div><dt>팁</dt><dd>달빛무지개분수는 3~10월만 가동 — 2026 시즌은 10월 31일 종료. 대신 잠수교를 걸어 보세요.</dd></div></dl>
+            <div class="lm-foot">
+              <a class="lm-src" href="https://hangang.seoul.go.kr/www/contents/663.do?mid=425" target="_blank" rel="noopener">공식 홈페이지 ↗ · 2026.12.8 확인</a>
+              <button class="lm-route" type="button" data-hub="gangnam" data-lat="37.5105" data-lon="126.9956" data-name="반포한강공원">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 경로
               </button>
@@ -2181,6 +2414,14 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             </label>
             <div class="rt-find">
               <p class="rt-find__title">주소로 직접 찾기 <span>대표 주소에 없는 곳도 됩니다 — 주소·건물명·역 이름으로 검색</span></p>
+
+            <div class="rt-loc">
+              <button class="rt-loc__btn" type="button" id="locBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                내 현재 위치 불러오기
+              </button>
+              <p class="rt-loc__msg" id="locMsg" role="status">브라우저가 허용하면 지금 있는 곳을 출발지로 채웁니다.</p>
+            </div>
               <div class="rt-find__grid">
                 <div>
                   <label for="fromQuery">출발지 검색</label>
@@ -2241,6 +2482,12 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             <p class="fine">거리는 실제 도로 거리입니다 — 대표 주소끼리는 미리 계산한 값, 직접 입력한 주소는 OpenStreetMap OSRM으로 그때그때 계산합니다(실패하면 직선거리 추정). 요금은 서울시가 공개한 2026년 중형 택시 미터기를 따릅니다: 1.6km까지 ₩4,800, 이후 131m당 ₩100, 서행 시 30초당 ₩100. 야간 미터기는 이미 올라가 있습니다: 기본 ₩5,800 / ₩6,700, 131m당 ₩120 / ₩140. 지하철은 10km까지 ₩1,550, 시내버스는 ₩1,500. 견적이 아니라 추정치입니다.</p>
           </form>
           <div class="rt-out" id="routeOut" aria-live="polite"><noscript>두 지점을 고르면 거리, 지하철 경로, 택시비가 나옵니다.</noscript></div>
+        <div class="hail" id="hailBlock">
+          <div class="hail__h"><b>여기서 택시 바로 부르기</b><span>Uber·k.ride·TABA 모두 해외 카드와 해외 번호로 쓸 수 있습니다.</span></div>
+          <div class="hail__grid"><a class="hail__btn uber" data-uber href="https://www.uber.com/kr/en/" target="_blank" rel="noopener"><b>Uber</b><small>목적지가 채워진 채로 Uber가 열립니다. 앱의 예상 요금은 참고값이고 기준은 미터기입니다.</small></a><a class="hail__btn kride"  href="https://kride.kakaomobility.com/" target="_blank" rel="noopener"><b>k.ride</b><small>카카오의 외국인 전용 택시 앱. 영어, 카드 결제, 기사님과 자동 번역 채팅.</small></a><a class="hail__btn taba"  href="https://www.tabataxi.app/" target="_blank" rel="noopener"><b>TABA</b><small>서울시가 지원한 외국인 관광객용 택시 앱. 한국 번호·한국어 없이 사용.</small></a></div>
+          <p class="hail__dest"></p>
+          <p class="hail__note">무료 웹사이트는 로그인 없이 배차할 수 없습니다 — 공식 앱이나 스토어 페이지를 목적지와 함께 열어 줍니다. 주소가 전달되지 않으면 아래 한국어 카드를 보여주세요.</p>
+        </div>
         </div>
       </div>
 
@@ -2344,7 +2591,168 @@ html[lang="ko"] .display{letter-spacing:-.03em}
               한국어 복사
             </button>
           </div>
+
+          <div class="hail hail--compact">
+            <div class="hail__h"><b>여기서 택시 바로 부르기</b></div>
+            <div class="hail__grid"><a class="hail__btn uber" data-uber href="https://www.uber.com/kr/en/" target="_blank" rel="noopener"><b>Uber</b><small>목적지가 채워진 채로 Uber가 열립니다. 앱의 예상 요금은 참고값이고 기준은 미터기입니다.</small></a><a class="hail__btn kride"  href="https://kride.kakaomobility.com/" target="_blank" rel="noopener"><b>k.ride</b><small>카카오의 외국인 전용 택시 앱. 영어, 카드 결제, 기사님과 자동 번역 채팅.</small></a><a class="hail__btn taba"  href="https://www.tabataxi.app/" target="_blank" rel="noopener"><b>TABA</b><small>서울시가 지원한 외국인 관광객용 택시 앱. 한국 번호·한국어 없이 사용.</small></a></div>
+            <p class="hail__dest"></p>
+            <p class="hail__note">무료 웹사이트는 로그인 없이 배차할 수 없습니다 — 공식 앱이나 스토어 페이지를 목적지와 함께 열어 줍니다. 주소가 전달되지 않으면 아래 한국어 카드를 보여주세요.</p>
+          </div>
           <p class="fine">카드 문구는 기기를 떠나지 않습니다. 피드 카드마다 있는 금색 ‘기사님께 보여줄 한국어’ 버튼을 누르면 그 장소의 한국어 주소가 이 도구에 들어옵니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CAUTIONS ================= -->
+  <section class="section section--caution" id="caution">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-head__eyebrow">한국 여행 주의사항 · BEFORE YOU GO</p>
+          <h2 class="sec-title">한국 여행,<br>이건 알고 가면 좋아요.</h2>
+          <p class="sec-ko" lang="ko">공휴일·혼잡 기간, 위급상황 연락처, 바로 쓰는 번역까지.</p>
+          <p class="sec-sub">처음 온 여행자가 나중에야 알게 되는 것들 — 온 나라가 움직이는 날, 소풍 때문에 붐비는 궁궐 오전, 새벽 2시에 걸 번호, 배터리 3%일 때 쓸 한국어까지.</p>
+        </div>
+        <div class="verify-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>공휴일 날짜는 2026년 달력(한국천문연구원) 기준이고, 혼잡 패턴은 한국 사람들이 미리 피해 다니는 기준입니다. 각 장소의 공식 안내가 언제나 우선합니다.</span>
+        </div>
+      </div>
+
+      <div class="caution-tabs" role="tablist" aria-label="Cautions"><button class="filter" type="button" role="tab" aria-selected="true" data-ct="crowd">혼잡·공휴일</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="emergency">위급상황</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="translate">바로 번역</button><button class="filter" type="button" role="tab" aria-selected="false" data-ct="daily">생활·예절</button></div>
+
+      <div class="ct-panel" id="ct-crowd" role="tabpanel">
+        <div class="ct-lead"><h3>온 나라가 움직이면 서울이 달라집니다</h3><p>음력 명절 두 번은 해마다 날짜가 바뀝니다. 그 앞뒤로는 전국이 한꺼번에 움직이니 기차·항공권은 한 달 전에 잡고, 가려던 곳이 문을 닫거나 발 디딜 틈이 없다고 생각하는 게 맞습니다.</p></div>
+        <div class="caution-grid">
+          <div class="ct-card">
+            <table class="hol">
+              <thead><tr><th>시기</th><th>실제로 벌어지는 일</th></tr></thead>
+              <tbody><tr><td><span class="badge passed">지난 일정</span><br><b>2026.2.16~18</b></td><td><b>설날</b> · 3일 연휴. KTX와 항공권은 몇 주 전에 매진되고, 당일에는 작은 식당·상점이 문을 닫습니다. 궁궐은 연휴 운영시간으로 바뀌고 대개 무료 개방합니다.</td></tr><tr><td><span class="badge passed">지난 일정</span><br><b>2026.9.24~26</b></td><td><b>추석</b> · 한 해 가장 큰 이동 주간. 서울에서 나가는 고속도로가 몇 시간씩 막히고, 서울 시내는 오히려 한산합니다. 선물 가게와 한복 대여점은 붐빕니다.</td></tr><tr><td><span class="badge soon">다가오는</span><br><b>2026.12.25</b></td><td><b>성탄절</b> · 공휴일이지만 가족 명절은 아닙니다. 백화점·카페·팝업은 열고, 저녁 식당은 만석입니다.</td></tr><tr><td><span class="badge soon">다가오는</span><br><b>2026.12.31</b></td><td><b>제야</b> · 보신각 타종과 광화문 카운트다운. 저녁부터 종로·광화문 도로가 통제되고 지하철은 연장 운행합니다.</td></tr></tbody>
+            </table>
+            <p class="ct-small">공휴일이라고 다 문을 닫는 건 아닙니다. 백화점과 프랜차이즈는 열고, 문을 닫는 쪽은 작은 개인 카페·식당입니다. 가는 날 아침 그 가게의 인스타그램을 확인하세요.</p>
+          </div>
+          <div class="ct-stack"><div class="ct-card"><h4>소풍·수학여행 시즌</h4><p>4~5월과 9~10월 평일 오전. 경복궁·남산·대형 테마파크가 10:00~15:00에 단체 관람객으로 가득합니다. 개장 직후나 15:00 이후에 가세요.</p></div><div class="ct-card"><h4>벚꽃과 단풍</h4><p>벚꽃은 3월 말~4월 초, 주말의 여의도와 석촌호수는 인파가 몰립니다. 단풍은 10월 말~11월 초, 후원(비원)은 며칠 전에 매진됩니다.</p></div><div class="ct-card"><h4>서울의 주말</h4><p>명동·성수·홍대는 12:00~18:00. 팝업 대기는 30~60분이고, 10:00~11:30이 한산한 시간대입니다.</p></div><div class="ct-card"><h4>비·눈·큰 행사</h4><p>광화문·명동·여의도는 행사와 폭설에 통제됩니다. 그런 날은 어떤 택시보다 지하철이 빠릅니다.</p></div></div>
+        </div>
+      </div>
+
+      <div class="ct-panel" id="ct-emergency" role="tabpanel" hidden>
+        <div class="ct-lead"><h3>위급할 때, 연락처와 가까운 곳</h3><p>필요해지기 전에 저장해 두세요. 112·119·1330은 영어 통역이 됩니다.</p></div>
+        <div class="emg-grid"><a class="emg" href="tel:112"><b>112</b><span>경찰 · 요청하면 영어 통역. 택시 바가지와 분실 신고도 여기로.</span></a><a class="emg" href="tel:119"><b>119</b><span>소방·구급 · 영어 가능. 구급차는 무료지만 병원 치료비는 별도입니다.</span></a><a class="emg" href="tel:1330"><b>1330</b><span>관광통역안내 · 24시간, 영어·일본어·중국어·러시아어. 통역·교통·불만 접수.</span></a><a class="emg" href="tel:1345"><b>1345</b><span>외국인종합안내센터 · 비자·체류·외국인등록증 분실.</span></a><a class="emg" href="https://www.lost112.go.kr/"><b>LOST112</b><span>물건을 잃어버렸다면? 버스·지하철·택시 분실물 신고와 조회.</span></a><a class="emg" href="tel:120"><b>120</b><span>다산콜센터 · 서울시 서비스 외국어 안내, 09:00~18:00.</span></a></div>
+        <div class="caution-grid" style="margin-top:16px">
+          <div class="ct-card">
+            <h4>내 주변에서 바로 찾기</h4>
+            <p>브라우저가 허용하면 지금 위치 기준으로, 아니면 서울 도심 기준으로 지도를 엽니다.</p>
+            <div class="emg-grid emg-grid--links"><a class="emg emg--link" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EC%B0%B0%EC%84%9C" target="_blank" rel="noopener"><b>경찰서·파출소 · 구글 지도</b></a><a class="emg emg--link" href="https://map.naver.com/p/search/%EA%B2%BD%EC%B0%B0%EC%84%9C" target="_blank" rel="noopener"><b>경찰서·파출소 · 네이버 지도</b></a><a class="emg emg--link" href="https://www.google.com/maps/search/?api=1&query=%EB%B3%91%EC%9B%90" target="_blank" rel="noopener"><b>병원·응급실 · 구글 지도</b></a><a class="emg emg--link" href="https://map.naver.com/p/search/%EC%95%BD%EA%B5%AD" target="_blank" rel="noopener"><b>약국 · 네이버 지도</b></a></div>
+          </div>
+          <div class="ct-card"><ul class="ct-ul"><li><b>여권 분실:</b> 먼저 경찰 신고(신고 번호가 필요합니다) → 다음으로 자국 대사관. 여권 사진은 휴대폰에 저장해 두세요.</li><li><b>지하철에서 분실:</b> 역무실에 열차 방향과 시각을 알리세요. 대부분 하루 안에 노선 분실물 센터로 모입니다.</li><li><b>약국</b>은 ‘약’ 간판입니다. 심야 약국은 이태원·명동·대형병원 주변에 모여 있습니다.</li><li><b>택시가 미터기를 안 켜거나 정액을 요구하면</b> 내려서 다음 차를 타세요. 영수증을 챙겨 112·120에 신고하면 됩니다.</li></ul></div>
+        </div>
+      </div>
+
+      <div class="ct-panel" id="ct-translate" role="tabpanel" hidden>
+        <div class="ct-lead"><h3>문장을 적고, 공식 번역기로 넘기세요</h3><p>정적 페이지에서는 실시간 음성 통역을 돌릴 수 없습니다(유료 API와 서버 필요). 아래 버튼은 파파고·구글 번역에 문장을 넣은 채로 열어 줍니다 — 무료로 실제 되는 방법입니다.</p></div>
+        <div class="ct-card tr-card">
+          <textarea class="tr-text" id="trText" placeholder="하고 싶은 말을 적어 보세요 — 한국어 또는 영어…" aria-label="문장을 적고, 공식 번역기로 넘기세요"></textarea>
+          <div class="tr-actions">
+            <a class="tr-go" id="trPapago" href="https://papago.naver.com/" target="_blank" rel="noopener">파파고로 열기 ↗</a>
+            <a class="tr-go alt" id="trGoogle" href="https://translate.google.com/" target="_blank" rel="noopener">구글 번역으로 열기 ↗</a>
+          </div>
+          <p class="tr-hint" id="trHint">문장을 적으면 버튼이 그 문장을 함께 들고 갑니다.</p>
+        </div>
+        <div class="ct-lead ct-lead--sm"><h3>말 대신 보여주기</h3><p>카드를 누르고 화면을 돌려 보여주세요. 큰 한국어, 발음 필요 없습니다.</p></div>
+        <div class="phrase-grid"><button class="phrase" type="button" data-phrase="도와주세요" data-ro="do-wa-ju-se-yo" data-en="Help me, please"><b>도와주세요</b><i>do-wa-ju-se-yo</i><span>Help me, please</span></button><button class="phrase" type="button" data-phrase="길을 잃었어요" data-ro="gil-eul il-eot-eo-yo" data-en="I am lost"><b>길을 잃었어요</b><i>gil-eul il-eot-eo-yo</i><span>I am lost</span></button><button class="phrase" type="button" data-phrase="여권을 잃어버렸어요" data-ro="yeo-gwon-eul il-eo-beo-ryeot-eo-yo" data-en="I lost my passport"><b>여권을 잃어버렸어요</b><i>yeo-gwon-eul il-eo-beo-ryeot-eo-yo</i><span>I lost my passport</span></button><button class="phrase" type="button" data-phrase="병원에 가야 해요" data-ro="byeong-won-e ga-ya hae-yo" data-en="I need a hospital"><b>병원에 가야 해요</b><i>byeong-won-e ga-ya hae-yo</i><span>I need a hospital</span></button><button class="phrase" type="button" data-phrase="경찰서에 가야 해요" data-ro="gyeong-chal-seo-e ga-ya hae-yo" data-en="I need a police station"><b>경찰서에 가야 해요</b><i>gyeong-chal-seo-e ga-ya hae-yo</i><span>I need a police station</span></button><button class="phrase" type="button" data-phrase="화장실 어디예요?" data-ro="hwa-jang-sil eo-di-ye-yo?" data-en="Where is the toilet?"><b>화장실 어디예요?</b><i>hwa-jang-sil eo-di-ye-yo?</i><span>Where is the toilet?</span></button></div>
+      </div>
+
+      <div class="ct-panel" id="ct-daily" role="tabpanel" hidden>
+        <div class="caution-grid caution-grid--three"><div class="ct-card"><h4>돈·카드</h4><p>팁은 어디서도 기대하지 않습니다. 택시·시장·편의점 모두 카드가 되고, 작은 노점을 위해 1~2만 원 현금을 두세요. 택스리펀은 공항이나 계산대에서 즉시.</p></div><div class="ct-card"><h4>전압·물</h4><p>220V, C/F 둥근 두 구 플러그 — 어댑터를 챙기세요. 수돗물은 마셔도 되고, 생수는 어디서나 쌉니다.</p></div><div class="ct-card"><h4>신발·실내</h4><p>집·게스트하우스·일부 식당에서는 신발을 벗습니다. 실내 흡연은 전자담배까지 금지입니다.</p></div><div class="ct-card"><h4>지하철</h4><p>통화는 짧고 조용히, 대부분 노선에서 음식물 섭취 금지, 내리는 사람 먼저. 양 끝 우선석은 비워 두는 게 규칙입니다.</p></div><div class="ct-card"><h4>쓰레기·화장실</h4><p>길거리 쓰레기통은 드뭅니다 — 컵은 편의점이나 역까지 들고 가세요. 무료 화장실은 쇼핑몰·역·카페에 있습니다.</p></div><div class="ct-card"><h4>사진·사람</h4><p>사람을 찍을 때는 먼저 물어보고, 북촌·한옥마을에서는 집 창문 쪽으로 찍지 마세요. 궁궐 삼각대·상업 촬영은 허가가 필요합니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KOREAN BASICS ================= -->
+  <section class="section section--basics" id="basics">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-head__eyebrow">기본 인사말 & 신조어 · KOREAN BASICS</p>
+          <h2 class="sec-title">한마디면<br>훨씬 편해집니다.</h2>
+          <p class="sec-ko" lang="ko">주문·계산·길 묻기·도움 요청까지 14마디면 충분합니다.</p>
+          <p class="sec-sub">여행에서 쓰는 말은 정해져 있습니다. 카드를 누르면 큰 한국어로 화면에 뜨니, 그대로 보여주면 됩니다.</p>
+        </div>
+        <div class="verify-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span>눌러서 전체 화면으로 보기</span>
+        </div>
+      </div>
+      <div class="ct-lead ct-lead--sm"><h3>이 14마디면 대부분 해결됩니다</h3><p>발음은 영어권 기준으로 적었습니다. 상대가 읽는 것은 화면의 한국어입니다.</p></div>
+      <div class="basic-grid"><button class="basic" type="button" data-phrase="안녕하세요" data-ro="an-nyeong-ha-se-yo" data-en="Hello — 아침부터 밤까지"><span class="ko">안녕하세요</span><span class="ro">an-nyeong-ha-se-yo</span><span class="en">Hello — 아침부터 밤까지</span></button><button class="basic" type="button" data-phrase="감사합니다" data-ro="gam-sa-ham-ni-da" data-en="Thank you · 고마울 때"><span class="ko">감사합니다</span><span class="ro">gam-sa-ham-ni-da</span><span class="en">Thank you · 고마울 때</span></button><button class="basic" type="button" data-phrase="죄송합니다" data-ro="joe-song-ham-ni-da" data-en="I am sorry · 미안할 때"><span class="ko">죄송합니다</span><span class="ro">joe-song-ham-ni-da</span><span class="en">I am sorry · 미안할 때</span></button><button class="basic" type="button" data-phrase="잠시만요" data-ro="jam-si-man-yo" data-en="One moment, please · 기다려 달라고 할 때"><span class="ko">잠시만요</span><span class="ro">jam-si-man-yo</span><span class="en">One moment, please · 기다려 달라고 할 때</span></button><button class="basic" type="button" data-phrase="이거 얼마예요?" data-ro="i-geo eol-ma-ye-yo?" data-en="How much is this? · 가격 물을 때"><span class="ko">이거 얼마예요?</span><span class="ro">i-geo eol-ma-ye-yo?</span><span class="en">How much is this? · 가격 물을 때</span></button><button class="basic" type="button" data-phrase="포장해 주세요" data-ro="po-jang-hae ju-se-yo" data-en="Please pack it to go · 포장 요청"><span class="ko">포장해 주세요</span><span class="ro">po-jang-hae ju-se-yo</span><span class="en">Please pack it to go · 포장 요청</span></button><button class="basic" type="button" data-phrase="화장실 어디예요?" data-ro="hwa-jang-sil eo-di-ye-yo?" data-en="Where is the toilet?"><span class="ko">화장실 어디예요?</span><span class="ro">hwa-jang-sil eo-di-ye-yo?</span><span class="en">Where is the toilet?</span></button><button class="basic" type="button" data-phrase="계산해 주세요" data-ro="gye-san-hae ju-se-yo" data-en="The bill, please · 계산 요청"><span class="ko">계산해 주세요</span><span class="ro">gye-san-hae ju-se-yo</span><span class="en">The bill, please · 계산 요청</span></button><button class="basic" type="button" data-phrase="카드 돼요?" data-ro="ka-deu dwae-yo?" data-en="Can I pay by card?"><span class="ko">카드 돼요?</span><span class="ro">ka-deu dwae-yo?</span><span class="en">Can I pay by card?</span></button><button class="basic" type="button" data-phrase="여기요" data-ro="yeo-gi-yo" data-en="Excuse me — calling staff · 직원 부를 때"><span class="ko">여기요</span><span class="ro">yeo-gi-yo</span><span class="en">Excuse me — calling staff · 직원 부를 때</span></button><button class="basic" type="button" data-phrase="영어 하세요?" data-ro="yeong-eo ha-se-yo?" data-en="Do you speak English?"><span class="ko">영어 하세요?</span><span class="ro">yeong-eo ha-se-yo?</span><span class="en">Do you speak English?</span></button><button class="basic" type="button" data-phrase="맵지 않게 해 주세요" data-ro="maep-ji an-ke hae ju-se-yo" data-en="Not spicy, please"><span class="ko">맵지 않게 해 주세요</span><span class="ro">maep-ji an-ke hae ju-se-yo</span><span class="en">Not spicy, please</span></button></div>
+      <div class="ct-lead ct-lead--sm" style="margin-top:34px"><h3>요즘 실제로 보게 되는 신조어</h3><p>릴스 자막, 메뉴, 카카오톡에서 만나는 말들. 읽는 재미로 — 나이 많은 사장님께 존맛탱은 쓰지 마세요.</p></div>
+      <div class="slang-grid"><div class="slang"><span class="ko">대박</span><span class="ro">dae-bak</span><p><b>“완전 대단” · 좋든 나쁘든 놀라움</b></p><p class="ex">좋은 일에도 나쁜 일에도 씁니다. 대박, 이거 진짜 싸다!</p><span class="tag">어디서나</span></div><div class="slang"><span class="ko">존맛탱 · JMT</span><span class="ro">jon-mat-taeng</span><p><b>“엄청 맛있다”</b></p><p class="ex">센 표현을 부드럽게 줄인 말. 이 치킨 존맛탱.</p><span class="tag">온라인·먹방</span></div><div class="slang"><span class="ko">럭키비키</span><span class="ro">lucky-vi-ki</span><p><b>“운이 좋다” · 무엇이든 긍정으로</b></p><p class="ex">장원영의 “럭키비키”에서. 비 와서 우산 샀는데 럭키비키지.</p><span class="tag">Z세대·SNS</span></div><div class="slang"><span class="ko">킹받네</span><span class="ro">king-bat-ne</span><p><b>“열받네” 강조형</b></p><p class="ex">킹 + 열받네. 택시가 안 잡히네, 킹받네.</p><span class="tag">온라인·친한 사이</span></div><div class="slang"><span class="ko">인생샷</span><span class="ro">in-saeng-shot</span><p><b>“인생 최고의 사진”</b></p><p class="ex">여기서 인생샷 건졌다 — 여기서 최고의 사진을 건졌다.</p><span class="tag">여행·인스타</span></div><div class="slang"><span class="ko">가성비</span><span class="ro">ga-seong-bi</span><p><b>“가격 대비 성능”</b></p><p class="ex">이 식당 가성비 미쳤다 — 값에 비해 훌륭하다.</p><span class="tag">쇼핑·리뷰</span></div><div class="slang"><span class="ko">갓생</span><span class="ro">gat-saeng</span><p><b>“갓(god) + 인생” · 성실한 삶</b></p><p class="ex">오늘 아침 6시에 일어났어, 갓생 살기.</p><span class="tag">Z세대·SNS</span></div><div class="slang"><span class="ko">눈치</span><span class="ro">nun-chi</span><p><b>“분위기 파악”</b></p><p class="ex">눈치 있게 자리 좀 빼줘 — 알아서 자리를 피해 달라.</p><span class="tag">일상</span></div></div>
+      <p class="ct-small ct-small--wide">일부는 욕에서 나온 말입니다. 친구끼리 온라인에서는 괜찮지만 가게·직장에서는 쓰지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section--contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-head__eyebrow">문의/요청 · ASK US</p>
+          <h2 class="sec-title">빠진 정보를<br>알려주세요.</h2>
+          <p class="sec-ko" lang="ko">원하는 지역, 빠진 정보, 여행 중 불편한 점을 남겨 주세요.</p>
+          <p class="sec-sub">방문객이 실제로 필요한 것에서 이 페이지를 만듭니다. 가려는 지역, 추가했으면 하는 장소, 바뀐 규칙, 고장 난 버튼 — 다음 업데이트에 반영합니다.</p>
+        </div>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-side">
+          <h3>이런 내용이 도움이 됩니다</h3>
+          <ul class="contact-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>추가했으면 하는 장소 — 이름, 지역, 그 정보를 본 링크까지.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>다음에 다뤄 주길 원하는 지역 — 부산·제주·대구·수원 요청이 많습니다.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>잘못된 정보 — 운영시간, 이미 끝난 팝업, 바뀐 가격.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>페이지가 안 되는 부분 — 눌러도 반응 없는 버튼, 엉뚱한 곳으로 열리는 지도.</span></li></ul>
+          <div class="notice-strip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:15px;height:15px;flex:0 0 auto;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <span>데모 접수입니다. 정적 페이지는 내용을 저장할 수 없어, 아래 버튼이 메일 앱에 내용을 채워 엽니다. 실운영 시에는 무료 Google Forms를 연결하면 서버비 0원으로 자동 수집됩니다.</span>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>요청 보내기</h3>
+          <p class="hint">가입 없음 · 모든 메시지를 읽습니다 · 영어·한국어로 답장</p>
+          <form class="form" id="contactForm" novalidate>
+            <div class="row2">
+              <div>
+                <label for="cArea">어느 지역에 대한 내용인가요?</label>
+                <select id="cArea"><option>성수</option><option>홍대</option><option>명동</option><option>여의도</option><option>강남·코엑스</option><option>궁궐·고궁</option><option>서울 밖 (부산·제주 등)</option><option>아직 모름</option></select>
+              </div>
+              <div>
+                <label for="cType">어떤 종류의 메시지인가요?</label>
+                <select id="cType"><option>장소 추가</option><option>정보가 틀렸어요</option><option>페이지가 안 돼요</option><option>여행 중 문제가 생겼어요</option><option>크리에이터·제휴</option><option>기타</option></select>
+              </div>
+            </div>
+            <div>
+              <label for="cMsg">내용 *</label>
+              <textarea id="cMsg" required placeholder="예: “광장시장 먹자골목 마감 시간이 틀렸어요 — 23:00까지 하는데 어제 거기 있었어요.”"></textarea>
+            </div>
+            <div class="row2">
+              <div>
+                <label for="cName">이름 또는 핸들 (선택)</label>
+                <input id="cName" type="text" autocomplete="nickname">
+              </div>
+              <div>
+                <label for="cContact">이메일 또는 인스타그램 (선택)</label>
+                <input id="cContact" type="text" autocomplete="email">
+              </div>
+            </div>
+            <button class="btn btn--lime" type="submit">요청 보내기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="form-note">이 사이트는 메시지를 저장하지 않습니다.</p>
+          </form>
+          <div class="success" id="contactSuccess" role="status">
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#FAF8F4" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h4>보낼 준비가 됐습니다.</h4>
+            <p>이 페이지는 정적 페이지라 아직 전송되지 않았습니다. 아래 버튼을 누르면 메일 앱에 내용이 채워진 채로 열립니다 — 폼 서비스를 붙이기 전까지는 이게 정직한 방법입니다.</p>
+            <a class="btn" id="cMail" href="mailto:wishlab.official@gmail.com">메일 앱으로 열기</a>
+            <button type="button" id="cAgain">다시 쓰기</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2438,6 +2846,9 @@ html[lang="ko"] .display{letter-spacing:-.03em}
           <li><a href="#feed">라이브 릴스 피드</a></li>
           <li><a href="#tools">택스리펀 계산기</a></li>
           <li><a href="#tools">기사님께 보여줄 한국어 카드</a></li>
+          <li><a href="#caution">여행 주의사항</a></li>
+          <li><a href="#basics">기본 인사말·신조어</a></li>
+          <li><a href="#contact">문의/요청</a></li>
           <li><a href="#creators">릴스 제보</a></li>
         </ul>
       </div>
@@ -2493,6 +2904,16 @@ html[lang="ko"] .display{letter-spacing:-.03em}
   <p class="s" id="showSub">이 주소로 가 주세요</p>
   <p class="show-fare" id="showFare" hidden></p>
   <p class="s" style="font-size:10px;opacity:.6">화면을 누르면 닫힙니다</p>
+</div>
+
+
+<!-- phrase fullscreen card -->
+<div class="show-card" id="phraseShow" role="dialog" aria-modal="true" aria-label="한국어 문장, 전체 화면">
+  <button class="close" type="button" id="phClose">닫기 ✕</button>
+  <p class="k" id="phTop">이 화면을 보여주세요</p>
+  <p class="m" id="phMain">도와주세요</p>
+  <p class="s" id="phSub">do-wa-ju-se-yo · Help me, please</p>
+  <p class="s" style="font-size:10px;opacity:.6">아무 곳이나 눌러 닫기</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3574,6 +3995,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     var bandLabel = RT_BAND === 'day' ? T.bandDay : (RT_BAND === 'n20' ? T.bandN20 : T.bandN40);
     var tLabel = RT_BAND === 'day' ? T.byCarNow : T.byCarLight;
 
+    var est = (!same && !transit) ? subwayEstimate(km) : null;
     var steps = '';
     if (transit) {
       steps += '<li class="rt-step"><span class="rt-dot" style="--line-c:#B8925A"></span><div><b>' + T.walkTo + ' ' + A.st + '</b><span>' + A.walk + T.min + (A.cable ? T.cableTail : '') + '</span></div></li>';
@@ -3604,18 +4026,21 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     html += '<span class="rt-chip"><b>' + roadLow + '–' + roadHigh + T.min + '</b> ' + tLabel + '</span>';
     if (transit) html += '<span class="rt-chip">' + T.subwayWord + ' <b>≈ ' + tMin + T.min + '</b>' + (transfers ? ' · ' + T.transfersFmt(transfers) : ' · ' + T.directWord) + '</span>';
     if (transit && fare) html += '<span class="rt-chip">T-money <b>' + nfWon(fare) + '</b></span>';
-    if (toll) html += '<span class="rt-chip rt-chip--toll">' + T.tollWord + ' <b>' + nfWon(toll) + '</b></span>';
+    if (est) html += '<span class="rt-chip">' + T.subwayWord + ' <b>≈ ' + est.min + T.min + '</b></span>' + '<span class="rt-chip">T-money <b>' + nfWon(est.fare) + '</b></span>';
     html += '</div>';
 
     html += '<div class="rt-cols">';
     html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-4h11L19 11M4 11h16v6H4zM7 17v2M17 17v2"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg>' + T.taxiTitle + '</h4>' +
       '<p class="rt-taxi-num">' + nfWon(taxi.low) + '–' + nfWon(taxi.high) + '<span> ' + T.meterWord + '</span></p>' +
       '<p class="rt-sub">' + dlxLine + '</p>' +
-      (toll ? '<p class="rt-sub">' + T.tollNote(nfWon(toll)) + '</p>' : '') +
+      (toll ? '<p class="rt-tollbadge"><span>' + T.tollBadge + '</span><b>' + nfWon(toll) + '</b></p>' + '<p class="rt-sub">' + T.tollNote(nfWon(toll)) + '</p>' : '') +
       '</div>';
     html += '<div class="rt-card"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l-2 2M16 20l2 2M8 8h.01M12 8h.01"/></svg>' + T.subwayTitle + '</h4>';
     if (same) {
       html += '<p class="rt-main">' + T.sameStop + '</p>';
+    } else if (!transit && est) {
+      html += '<p class="rt-main">' + T.subwayEst(est.min, nfWon(est.fare)) + '</p>';
+      html += '<p class="rt-sub">' + T.subwayEstNote + '</p>';
     } else if (!transit) {
       html += '<p class="rt-main">' + T.noStation + '</p>';
     } else {
@@ -3643,6 +4068,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     html += '</ul>';
 
     $('#routeOut').innerHTML = html;
+    updateHail(B);
 
     if (!same) {
       var low = Math.round((taxi.low * 0.95) / 100) * 100 + toll;
@@ -3750,6 +4176,186 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       hi.setAttribute('data-auto', '1');
       renderCard();
     });
+
+  /* ==================== v6 additions ==================== */
+  T.tollBadge = '통행료 &middot; 차량 전용';
+  T.subwayEst = function (min, fare) { return '도보 거리에 역이 없어 거리로 추정했습니다 — 지하철 약 ' + min + '분 · 티머니 ' + fare + '.'; };
+  T.subwayEstNote = '거리 기반 추정값입니다. 실제 경로·요금은 위의 네이버·카카오 버튼에서 확인하세요.';
+
+  var L = {
+    named: '내 현재 위치',
+    toast: '출발지를 현재 위치로 설정했습니다',
+    busy: '현재 위치를 찾는 중…',
+    got: '위치를 찾았습니다(±{acc}m). 주소를 확인하는 중…',
+    ok: '출발지를 <b>{name}</b>(으)로 설정했습니다. 아래 거리·요금이 갱신됩니다.',
+    denied: '위치 권한이 거부되었습니다. 브라우저에서 이 사이트의 위치를 허용하거나, 출발지 주소를 직접 입력해 주세요.',
+    fail: '위치를 가져오지 못했습니다. 실내·지하에서는 자주 실패합니다. 주소를 직접 입력해 주세요.',
+    insecure: '브라우저는 https에서만 위치를 공유합니다. 라이브 사이트는 https입니다.',
+    nogeo: '이 브라우저는 위치 기능을 지원하지 않습니다.',
+    phTop: '이 화면을 보여주세요',
+    trEmpty: '문장을 적으면 버튼이 그 문장을 함께 들고 갑니다.',
+    trEnko: '영어 → 한국어',
+    trKoen: '한국어 → 영어',
+    hailDest: '목적지',
+    revLang: 'ko',
+    mail: 'wishlab.official@gmail.com'
+  };
+
+  function subwayEstimate(km) {
+    var fare = 1550 + Math.max(0, Math.ceil((km - 10) / 5)) * 100;
+    var min = Math.round(km / 0.42 + 9);
+    return { min: min, fare: Math.round(fare / 50) * 50 };
+  }
+
+  function updateHail(B) {
+    if (!B || isNaN(B.lat) || isNaN(B.lon)) return;
+    var label = B.label || '';
+    $$('a[data-uber]').forEach(function (a) {
+      a.href = 'https://m.uber.com/ul/?action=setPickup&pickup=my_location'
+        + '&dropoff[latitude]=' + encodeURIComponent(B.lat)
+        + '&dropoff[longitude]=' + encodeURIComponent(B.lon)
+        + '&dropoff[nickname]=' + encodeURIComponent(label);
+    });
+    $$('.hail__dest').forEach(function (el) {
+      el.textContent = label ? (L.hailDest + ': ' + label) : '';
+    });
+  }
+
+  /* -------- current location -> start point -------- */
+  function reverseGeocode(lat, lon) {
+    var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language='
+      + L.revLang + '&lat=' + lat + '&lon=' + lon;
+    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('rev ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var a = (j && j.address) || {};
+      var road = a.road || a.pedestrian || a.footway || a.neighbourhood || a.suburb || '';
+      var num = a.house_number ? (' ' + a.house_number) : '';
+      var area = a.borough || a.city_district || a.city || a.town || '';
+      var name = (road + num).trim();
+      if (name && area && area !== name) return name + ', ' + area;
+      if (name) return name;
+      return (j && j.display_name ? j.display_name.split(',').slice(0, 3).join(',').trim() : '');
+    }).catch(function () { return ''; });
+  }
+
+  var locBtn = $('#locBtn'), locMsg = $('#locMsg');
+  function setLocMsg(html) { if (locMsg) locMsg.innerHTML = html; }
+  if (locBtn) {
+    locBtn.addEventListener('click', function () {
+      if (!navigator.geolocation) { setLocMsg(L.nogeo); return; }
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        setLocMsg(L.insecure); return;
+      }
+      locBtn.disabled = true;
+      setLocMsg(L.busy);
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lon = pos.coords.longitude;
+        var acc = Math.round(pos.coords.accuracy || 0);
+        setLocMsg(L.got.replace('{acc}', String(acc)));
+        reverseGeocode(lat, lon).then(function (name) {
+          var label = name || L.named;
+          rtPick.from = pointEndpoint({ lat: lat, lon: lon, label: label });
+          var inp = $('#fromQuery');
+          if (inp) inp.value = label;
+          setCustomOption('from', label);
+          showPicked('from', label);
+          setLocMsg(L.ok.replace('{name}', escapeHtml(label)));
+          locBtn.disabled = false;
+          renderRoute();
+          showToast(L.toast);
+        });
+      }, function (err) {
+        locBtn.disabled = false;
+        setLocMsg(err && err.code === 1 ? L.denied : L.fail);
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    });
+  }
+
+  /* -------- caution tabs -------- */
+  var ctBtns = $$('.caution-tabs [data-ct]');
+  ctBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-ct');
+      ctBtns.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      $$('.ct-panel').forEach(function (p) { p.hidden = p.id !== ('ct-' + k); });
+      if (k === 'translate' && $('#trText')) trUpdate();
+    });
+  });
+
+  /* -------- translate hand-off -------- */
+  var trInput = $('#trText');
+  function trUpdate() {
+    if (!trInput) return;
+    var s = trInput.value.trim();
+    var ko = /[가-힣]/.test(s);
+    var sk = ko ? 'ko' : 'en', tk = ko ? 'en' : 'ko';
+    var p = $('#trPapago'), g = $('#trGoogle'), h = $('#trHint');
+    if (p) p.href = 'https://papago.naver.com/?sk=' + sk + '&tk=' + tk + (s ? '&st=' + encodeURIComponent(s) : '');
+    if (g) g.href = 'https://translate.google.com/?sl=' + sk + '&tl=' + tk + '&op=translate' + (s ? '&text=' + encodeURIComponent(s) : '');
+    if (h) h.textContent = s ? (ko ? L.trKoen : L.trEnko) : L.trEmpty;
+  }
+  if (trInput) { trInput.addEventListener('input', trUpdate); trUpdate(); }
+
+  /* -------- phrase full-screen card -------- */
+  function openPhrase(ko, ro, en) {
+    var o = $('#phraseShow');
+    if (!o || !ko) return;
+    $('#phTop').textContent = L.phTop;
+    var m = $('#phMain');
+    m.textContent = ko;
+    m.classList.toggle('is-long', ko.length > 11);
+    $('#phSub').textContent = (ro ? ro + ' · ' : '') + (en || '');
+    o.classList.add('on');
+  }
+  $$('[data-phrase]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      openPhrase(b.getAttribute('data-phrase'), b.getAttribute('data-ro'), b.getAttribute('data-en'));
+    });
+  });
+  var phShow = $('#phraseShow');
+  if (phShow) {
+    phShow.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#phClose')) return;
+      phShow.classList.remove('on');
+    });
+    var phClose = $('#phClose');
+    if (phClose) phClose.addEventListener('click', function (e) { e.stopPropagation(); phShow.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') phShow.classList.remove('on'); });
+  }
+
+  /* -------- contact form (static demo -> mail app) -------- */
+  var cForm = $('#contactForm');
+  if (cForm) {
+    cForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('#cMsg'), area = $('#cArea'), type = $('#cType'), nm = $('#cName'), ct = $('#cContact');
+      if (!msg || !msg.value.trim()) { if (msg) msg.focus(); return; }
+      var typeText = type ? type.options[type.selectedIndex].text : '';
+      var areaText = area ? area.value : '';
+      var subject = '[SeoulNow] ' + typeText + (areaText ? ' · ' + areaText : '');
+      var body = msg.value.trim()
+        + '\n\n---\nArea: ' + areaText
+        + '\nType: ' + typeText
+        + '\nName: ' + (nm && nm.value ? nm.value : '-')
+        + '\nContact: ' + (ct && ct.value ? ct.value : '-')
+        + '\nPage: ' + location.href;
+      var link = $('#cMail');
+      if (link) link.href = 'mailto:' + L.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      cForm.hidden = true;
+      var ok = $('#contactSuccess');
+      if (ok) ok.classList.add('on');
+    });
+    var again = $('#cAgain');
+    if (again) again.addEventListener('click', function () {
+      cForm.reset();
+      cForm.hidden = false;
+      var ok = $('#contactSuccess');
+      if (ok) ok.classList.remove('on');
+    });
+  }
+
     renderNow();
     setInterval(renderNow, 60000);
     renderRoute();
