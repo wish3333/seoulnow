@@ -288,7 +288,8 @@ button{font:inherit;color:inherit}
 .art--ongredients{background:linear-gradient(155deg,#3B1220 0%,#8E2C43 52%,#F4B7C4 100%)}
 .art--nyunyu{background:linear-gradient(155deg,#0F2E2A 0%,#21685A 50%,#C7E0CD 100%)}
 dialog.reel-modal{position:relative;max-height:94vh;overflow:auto}
-.rm__media--ig{max-height:min(72vh,760px);background:#0B1016}
+dialog.reel-modal.is-ig .rm__close{top:62px;right:10px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.rm__media--ig{max-height:min(60vh,620px);background:#0B1016}
 .rm__frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0B1016}
 .rm__body .rm__quote{margin:0 0 12px;padding:9px 11px;border-left:2px solid var(--gold-2);background:var(--hanji-2);
   border-radius:0 8px 8px 0;font-family:var(--kr);font-size:11.5px;line-height:1.65;color:var(--ink-2)}
@@ -3290,7 +3291,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
   var AREA_LABEL = { all: 'all', myeongdong: 'Myeongdong', yeouido: 'Yeouido', hongdae: 'Hongdae', seongsu: 'Seongsu' };
   var SORT_LABEL = { new: 'latest', hot: 'popular' };
   var sortBtns = $$('[data-sort]');
-  var areaBtns = $$('[data-area]');
+  var areaBtns = $$('.filterbar [data-area]');
   var cards = $$('.feed .card').filter(function (c) { return c.getAttribute('data-ended') !== '1'; });
   var feedGrid = $('#feedGrid');
   var countEl = $('#feedCount');
@@ -3786,6 +3787,7 @@ body.is-tab main > section.is-active-tab{display:block;padding-top:clamp(24px,3.
       $('#rmTitle').textContent = btn.getAttribute('data-title') || '';
       $('#rmMeta').textContent = btn.getAttribute('data-handle') || '';
 
+      modal.classList.toggle('is-ig', !!ig);
       if (ig) {
         media.classList.add('rm__media--ig');
         var frame = document.createElement('iframe');
