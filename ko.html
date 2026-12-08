@@ -2751,7 +2751,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     return {
       top: '택시 기사님께',
       main: state.dest,
-      sub: state.phrase + ' · 기사님께 보여주세요' + (ft ? ' · ' + ft : ''),
+      sub: state.phrase + ' · 기사님께 보여주세요',
       fare: ft,
       ko: state.phrase + '\n' + state.dest + (ft ? '\n' + ft : '')
     };
@@ -3395,15 +3395,38 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     if (el) el.textContent = msg;
   }
 
+  function customValue(side) { return '__custom_' + side + '__'; }
+
+  function setCustomOption(side, name) {
+    var sel = side === 'from' ? fromSel : toSel;
+    if (!sel) return;
+    var v = customValue(side), opt = null;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) opt = sel.options[i];
+    if (!opt) { opt = document.createElement('option'); opt.value = v; sel.appendChild(opt); }
+    opt.textContent = name;
+    sel.value = v;
+  }
+
+  function dropCustomOption(side) {
+    var sel = side === 'from' ? fromSel : toSel;
+    if (!sel) return;
+    var v = customValue(side), opt = null;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) opt = sel.options[i];
+    var was = sel.value === v;
+    if (opt) opt.parentNode.removeChild(opt);
+    if (was) sel.selectedIndex = 0;
+  }
+
   function showPicked(side, name) {
     var el = $('#' + side + 'Picked');
     if (!el) return;
     el.hidden = false;
-    el.innerHTML = '<b>' + T.geoPicked + '</b>' + escapeHtml(name) +
+    el.innerHTML = '<b>' + T.geoPicked + '</b> ' + escapeHtml(name) +
       ' <button type="button" class="x" data-clear="' + side + '">' + T.geoClear + '</button>';
   }
 
   function clearPicked(side) {
+    dropCustomOption(side);
     var el = $('#' + side + 'Picked');
     if (el) { el.hidden = true; el.innerHTML = ''; }
     var inp = $('#' + side + 'Query');
@@ -3453,6 +3476,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
             var r = rows[Number(b.getAttribute('data-i'))];
             rtPick[side] = pointEndpoint({ lat: r.lat, lon: r.lon, label: r.name });
             input.value = r.name;
+            setCustomOption(side, r.name);
             showPicked(side, r.name);
             clearList();
             setStatus(T.geoHint);
@@ -3659,16 +3683,22 @@ html[lang="ko"] .display{letter-spacing:-.03em}
       });
     });
     fromSel.addEventListener('change', function () { rtPick.from = null; clearPicked('from'); renderRoute(); });
+    fromSel.addEventListener('change', function () { dropCustomOption('from'); });
     toSel.addEventListener('change', function () { rtPick.to = null; clearPicked('to'); renderRoute(); });
+    toSel.addEventListener('change', function () { dropCustomOption('to'); });
     $('#swapBtn').addEventListener('click', function () {
       var a = fromSel.value;
-      fromSel.value = toSel.value;
-      toSel.value = a;
+      var aCustom = String(a).indexOf('__custom_') === 0;
+      var bCustom = String(toSel.value).indexOf('__custom_') === 0;
+      dropCustomOption('from');
+      dropCustomOption('to');
+      fromSel.value = (bCustom ? fromSel.options[0].value : toSel.value);
+      toSel.value = (aCustom ? toSel.options[0].value : a);
       var pf = rtPick.from;
       rtPick.from = rtPick.to;
       rtPick.to = pf;
-      if (rtPick.from) showPicked('from', rtPick.from.label); else clearPicked('from');
-      if (rtPick.to) showPicked('to', rtPick.to.label); else clearPicked('to');
+      if (rtPick.from) { setCustomOption('from', rtPick.from.label); showPicked('from', rtPick.from.label); } else clearPicked('from');
+      if (rtPick.to) { setCustomOption('to', rtPick.to.label); showPicked('to', rtPick.to.label); } else clearPicked('to');
       renderRoute();
     });
     $$('.lm-route').forEach(function (btn) {
@@ -3682,6 +3712,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
           rtPick.to = pointEndpoint({ lat: lat, lon: lon, label: name });
           var inp = $('#toQuery');
           if (inp) inp.value = name;
+          setCustomOption('to', name);
           showPicked('to', name);
         } else if (RT_HUBS[hub]) {
           rtPick.to = null;
