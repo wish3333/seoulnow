@@ -3271,7 +3271,7 @@ html[lang="ko"] .display{letter-spacing:-.03em}
     nowEvening: '퇴근 정체 시간대입니다 — 같은 구간이 다시 막힙니다.',
     nowWeekend: '주말 한낮입니다 — 성수·홍대·명동은 택시 승차 대기가 깁니다.',
     nowNight: '심야입니다 — 미터기에 야간 할증이 붙습니다(23–02시 +40%).',
-    nowClear: '지금은 평균적으로 한산한 시간대입니다.'
+    nowClear: '평균적으로 한산한 시간대입니다.'
   };
 
   var rtPick = { from: null, to: null };
@@ -3347,21 +3347,49 @@ html[lang="ko"] .display{letter-spacing:-.03em}
   }
 
   function geocode(q) {
-    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko,en&countrycodes=kr&q=' + encodeURIComponent(q);
-    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
-      if (!r.ok) throw new Error('geocode ' + r.status);
-      return r.json();
-    }).then(function (rows) {
-      return (rows || []).map(function (r) {
-        var full = r.display_name || '';
-        var parts = full.split(',');
-        var name = (r.name || parts[0] || '').trim();
-        var addr = parts.slice(1).join(',').trim();
-        return { name: name, addr: addr, lat: parseFloat(r.lat), lon: parseFloat(r.lon) };
-      }).filter(function (r) { return !isNaN(r.lat) && !isNaN(r.lon); });
+    function simplify(s) {
+      return s.replace(/\([^)]*\)/g, ' ').replace(/\d+\s*번\s*출구/g, ' ').replace(/출구/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function nominatim(qq) {
+      var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko,en&countrycodes=kr&q=' + encodeURIComponent(qq);
+      return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('geocode ' + r.status);
+        return r.json();
+      }).then(function (rows) {
+        return (rows || []).map(function (r) {
+          var full = r.display_name || '';
+          var parts = full.split(',');
+          var name = (r.name || parts[0] || '').trim();
+          var addr = parts.slice(1).join(',').trim();
+          return { name: name, addr: addr, lat: parseFloat(r.lat), lon: parseFloat(r.lon) };
+        }).filter(function (r) { return !isNaN(r.lat) && !isNaN(r.lon); });
+      });
+    }
+    function photon(qq) {
+      var url = 'https://photon.komoot.io/api/?limit=5&q=' + encodeURIComponent(qq);
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('photon ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        return ((j && j.features) || []).map(function (f) {
+          var p = f.properties || {};
+          var c = f.geometry && f.geometry.coordinates;
+          if (!c) return null;
+          var name = p.name || p.street || '';
+          var addr = [p.street, p.district, p.city, p.state, p.country].filter(Boolean).join(', ');
+          return { name: name || addr || qq, addr: addr, lat: c[1], lon: c[0] };
+        }).filter(function (r) { return r && !isNaN(r.lat) && !isNaN(r.lon); });
+      });
+    }
+    var simple = simplify(q);
+    return nominatim(q).then(function (rows) {
+      if (rows.length) return rows;
+      if (simple && simple !== q) {
+        return nominatim(simple).then(function (r2) { return r2.length ? r2 : photon(simple); });
+      }
+      return photon(q);
     });
   }
-
   function setStatus(msg) {
     var el = $('#geoStatus');
     if (el) el.textContent = msg;
