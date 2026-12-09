@@ -53,4 +53,6 @@
 }
 
 /* modal: the share button gets its own row under Watch / Back */
+.rm__actions{flex-wrap:wrap}
 .rm__actions #rmShare{flex:1 1 100%;justify-content:center}
+.rm__actions .btn,.rm__actions .btn-soft{min-width:0}
