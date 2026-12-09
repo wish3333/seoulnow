@@ -1,0 +1,56 @@
+/* Korea Now — share & deep-link UI (works with assets/site.css and guide.css) */
+
+.kn-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+.kn-share--tight{margin:10px 0 0}
+.kn-share__btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--indigo);background:var(--indigo);color:#FBF9F3;border-radius:10px;
+  padding:9px 13px;font:inherit;font-size:12px;font-weight:650;line-height:1.15;cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+.kn-share__btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(30,58,95,.6)}
+.kn-share__btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kn-share__btn svg{width:13px;height:13px;flex:0 0 auto}
+.kn-share__btn--ghost{background:#fff;color:var(--indigo)}
+.kn-share__btn--ghost:hover{background:var(--hanji-2)}
+.kn-share__note{flex:1 1 100%;font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+
+/* the little share icon inside every feed card's address row */
+.addr__btn--share{padding:5px 7px}
+.addr__btn--share svg{width:11px;height:11px}
+.card.is-shared{box-shadow:0 0 0 3px var(--gold), var(--shadow-sm);border-radius:18px}
+
+/* small popover with "Share…" and "Copy link" for one card */
+.kn-sheet{position:fixed;z-index:2147483000;min-width:190px;padding:6px;
+  background:#fff;border:1px solid var(--line-2);border-radius:14px;
+  box-shadow:0 24px 50px -22px rgba(12,24,40,.45)}
+.kn-sheet__t{margin:4px 8px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kn-sheet button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;
+  font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);padding:9px 8px;border-radius:9px;cursor:pointer;text-align:left}
+.kn-sheet button:hover{background:var(--hanji-2)}
+.kn-sheet button svg{width:14px;height:14px;color:var(--indigo)}
+.kn-sheet.is-sheet{left:12px !important;right:12px;top:auto !important;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-width:0;padding:8px;border-radius:16px}
+.kn-sheet.is-sheet button{padding:12px 10px;font-size:13.5px}
+.kn-sheet.is-sheet .kn-sheet__t{margin:6px 10px 8px}
+.kn-sheet .kn-sheet__close{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0;display:flex;
+  align-items:center;justify-content:center;border:0;background:transparent;color:var(--muted);font-size:16px;
+  line-height:1;cursor:pointer;border-radius:999px}
+.kn-sheet .kn-sheet__close:hover{background:var(--hanji-2)}
+.kn-sheet__t{padding-right:24px}
+
+/* toast — own element so page scripts' #toast is untouched */
+.kn-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);
+  z-index:2147483001;max-width:min(92vw,420px);padding:10px 15px;border-radius:999px;
+  background:#1E3A5F;color:#FBF9F3;font-size:12px;font-weight:600;line-height:1.35;text-align:center;
+  box-shadow:0 18px 40px -18px rgba(12,24,40,.65);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease}
+.kn-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* shared link lands with the target just below the sticky header */
+#fx,#tools .tool:has(#taxAmount),#routeOut{scroll-margin-top:calc(var(--sticky-h,64px) + 14px)}
+#feed{scroll-margin-top:calc(var(--sticky-h,64px) + 14px)}
+
+@media(prefers-reduced-motion:reduce){
+  .kn-share__btn:hover{transform:none}
+  .kn-toast{transition:none}
+}
+
+/* modal: the share button gets its own row under Watch / Back */
+.rm__actions #rmShare{flex:1 1 100%;justify-content:center}
