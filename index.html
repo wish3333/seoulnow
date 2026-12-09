@@ -1343,6 +1343,143 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
 }
 </script>
 <link rel="stylesheet" href="assets/share.css">
+<style>
+/* =====================================================================
+   v13.1 — three-column reel wall, sticky tab bar with arrows + scrollspy,
+   numbered section boundaries, modal detail block
+   ===================================================================== */
+
+/* ---------- 1. sticky section tabs ---------- */
+.mnav{display:flex;align-items:center;gap:6px;overflow:visible;mask-image:none;
+  width:100%;max-width:none;margin:0;padding:8px 5vw 9px;
+  background:linear-gradient(180deg,#F4F7FB 0%,#E8EEF6 100%);
+  border-bottom:1px solid #D6E0EB;box-shadow:0 10px 18px -16px rgba(30,58,95,.55);
+  transition:box-shadow .2s ease}
+.mnav.is-stuck{box-shadow:0 14px 26px -18px rgba(30,58,95,.72)}
+.mnav__strip{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+.mnav__strip::-webkit-scrollbar{display:none}
+.mnav a.is-on,.mnav a.is-on:hover{background:var(--indigo);border-color:var(--indigo);color:#FBF9F3;
+  font-weight:700;box-shadow:0 8px 16px -10px rgba(30,58,95,.85)}
+.kn-arrow{flex:0 0 auto;width:25px;height:25px;border-radius:50%;border:1px solid #C6D2E1;background:#fff;
+  color:var(--indigo);display:grid;place-items:center;cursor:pointer;padding:0;line-height:1;
+  box-shadow:0 2px 6px rgba(30,58,95,.14);transition:opacity .18s ease,transform .18s ease}
+.kn-arrow svg{width:11px;height:11px}
+.kn-arrow:hover:not(:disabled){border-color:var(--indigo);transform:scale(1.06)}
+.kn-arrow:disabled{opacity:.24;box-shadow:none;cursor:default}
+.tabbar{background:linear-gradient(180deg,#F4F7FB 0%,#E8EEF6 100%);border-bottom:1px solid #D6E0EB;
+  box-shadow:0 10px 18px -16px rgba(30,58,95,.5)}
+.tabbar__links{scroll-behavior:smooth}
+.tabbar__links a.is-on,.tabbar__links a[aria-current="page"]{background:var(--indigo);border-color:var(--indigo);color:#FBF9F3;font-weight:700}
+.head .nav a.is-on{color:var(--indigo);font-weight:700}
+.head .nav a.is-on::after{right:0;background:var(--indigo)}
+
+/* ---------- 2. reel wall: 3 columns everywhere ---------- */
+.feed{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px}
+#feed .card{border-radius:16px;cursor:pointer;overflow:hidden}
+#feed .card:hover{transform:translateY(-3px)}
+#feed .card:active{transform:translateY(-1px) scale(.995)}
+#feed .card__media{aspect-ratio:3/4}
+#feed .card__body{padding:11px 11px 12px}
+#feed .card__kicker{font-size:8px;letter-spacing:.09em;gap:5px;margin:0 0 5px;flex-wrap:nowrap;overflow:hidden}
+#feed .card__kicker .area{font-size:7.5px;gap:3px;flex:0 0 auto}
+#feed .card__kicker .area b{font-size:10px}
+#feed .card__kicker > span:not(.dot):not(.area):not(.dchip){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#feed .card__kicker .dchip{display:none}
+#feed .card__title{font-size:13.5px;line-height:1.3;margin:0 0 3px;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#feed .card__ko{display:none}
+#feed .card__area{font-size:9.5px;line-height:1.4;color:var(--faint);margin:0;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#feed .brief-line,#feed .sum,#feed .entry,#feed .facts,#feed .addr,#feed .actions,
+#feed .perf,#feed .aff,#feed .card__foot{display:none}
+#feed .reel-cap,#feed .preview-tag{display:none}
+#feed .reel-top{top:7px;left:7px;right:7px;gap:4px}
+#feed .platform{font-size:8px;padding:3px 6px 3px 4px;max-width:70%}
+#feed .platform svg{width:11px;height:11px}
+#feed .duration{font-size:7.5px;padding:2px 5px;letter-spacing:.03em}
+#feed .play{width:38px;height:38px;box-shadow:0 10px 22px rgba(20,30,40,.32)}
+#feed .play svg{width:13px;height:13px}
+#feed .card__media::after{box-shadow:inset 0 -40px 44px -34px rgba(20,30,40,.42)}
+#feed .card__img{transition:transform .5s ease}
+#feed .card:hover .card__img{transform:scale(1.035)}
+#feed .card__share{position:absolute;z-index:5;right:8px;bottom:8px;width:27px;height:27px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.66);background:rgba(250,248,244,.9);color:var(--indigo);
+  display:grid;place-items:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 6px 14px -8px rgba(12,24,40,.65);transition:background .16s ease,transform .16s ease}
+#feed .card__share svg{width:12px;height:12px}
+#feed .card__share:hover{background:#fff;transform:scale(1.06)}
+@media(min-width:600px) and (max-width:919px){
+  .feed{gap:14px}
+  #feed .card__body{padding:11px 12px 12px}
+  #feed .card__title{font-size:13.5px;line-height:1.3}
+  #feed .card__area{font-size:10px}
+  #feed .card__kicker{font-size:8px;gap:5px;margin:0 0 5px}
+  #feed .card__kicker .area{display:inline-flex;font-size:7.5px}
+  #feed .card__kicker .area b{font-size:10px}
+  #feed .play{width:36px;height:36px}
+  #feed .play svg{width:13px;height:13px}
+  #feed .duration{display:block}
+}
+@media(min-width:920px){
+  .feed{gap:22px}
+  #feed .card__body{padding:14px 15px 15px}
+  #feed .card__title{font-size:16px;line-height:1.32}
+  #feed .card__area{font-size:11px}
+  #feed .card__kicker{font-size:9px;gap:6px;margin:0 0 6px}
+  #feed .card__kicker .area{font-size:8.5px}
+  #feed .card__kicker .area b{font-size:11.5px}
+}
+@media(max-width:919px){
+  .feed{gap:9px}
+  #feed .card{border-radius:12px}
+  #feed .card__body{padding:8px 8px 9px}
+  #feed .card__kicker{font-size:7px;margin:0 0 3px;gap:4px}
+  #feed .card__kicker .area{display:none}
+  #feed .card__title{font-size:11.5px;line-height:1.3;-webkit-line-clamp:2}
+  #feed .card__area{font-size:8px;line-height:1.35}
+  #feed .platform{font-size:7px;max-width:78%;padding:2px 5px 2px 3px}
+  #feed .platform svg{width:9px;height:9px}
+  #feed .duration{display:none}
+  #feed .play{width:30px;height:30px}
+  #feed .play svg{width:11px;height:11px}
+  #feed .card__share{width:23px;height:23px;right:5px;bottom:5px}
+  #feed .card__share svg{width:10px;height:10px}
+}
+
+/* ---------- 3. view-all button + clean home feed ---------- */
+#feedMoreWrap{margin:26px 0 0;text-align:center}
+#feedMore{font-size:12px;letter-spacing:.02em;padding:11px 18px;border-color:var(--indigo);color:var(--indigo);
+  font-weight:650;background:#fff;box-shadow:0 12px 22px -18px rgba(30,58,95,.9)}
+#feedMore:hover{background:var(--indigo);color:#FBF9F3;border-color:var(--indigo)}
+#feedMoreCount{display:none}
+body:not(.is-tab) #feed .filterbar,body:not(.is-tab) #feed .sort-note{display:none}
+body:not(.is-tab) #feed .feed-meta span:last-child{display:none}
+body:not(.is-tab) #feed .feed-meta{justify-content:flex-start}
+
+/* ---------- 4. numbered section boundaries ---------- */
+.sec-sep{width:min(1180px,90vw);margin:0 auto;display:flex;align-items:center;gap:16px;padding:24px 0 0}
+.sec-sep::before,.sec-sep::after{content:"";flex:1 1 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#D6DFE9 16%,#D6DFE9 84%,transparent)}
+.sec-sep span{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--gold-ink);font-weight:600;padding-left:.3em;opacity:.8}
+.section{padding-top:clamp(30px,4vw,48px)}
+.section--landmarks,.section--map,.section--tools,.section--caution,.section--basics,.section--contact{border-top:0}
+body.is-tab .sec-sep{display:none}
+
+/* ---------- 5. modal detail block ---------- */
+.rm__place{display:grid;gap:9px;margin:16px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.rm__place:empty{display:none}
+.rm__place-h{margin:3px 0 -3px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-ink);font-weight:700}
+.rm__place .addr{margin:0}
+.rm__place .actions{margin:0;grid-template-columns:1fr 1fr}
+.rm__place .entry{margin:0}
+.rm__place .facts{margin:0}
+.rm__place .aff{margin:0;padding-top:0;font-weight:650;color:var(--indigo)}
+.rm__place .act--taxi{cursor:pointer}
+</style>
 </head>
 <body>
 <a class="skip" href="#feed">Skip to the live feed</a>
@@ -1387,6 +1524,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
 <div class="tabbar" id="tabBar" hidden>
   <div class="wrap tabbar__inner">
     <button class="tabbar__back" type="button" data-home aria-pressed="true">← All of Seoul</button>
+    <button class="kn-arrow" type="button" data-navscroll="-1" aria-label="Scroll tabs left" title="Scroll tabs left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <nav class="tabbar__links" aria-label="Sections">
       <a href="#feed">Trending</a>
       <a href="#landmarks">Top landmarks</a>
@@ -1397,17 +1535,22 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
       <a href="#contact">Ask us</a>
       <a href="#creators">Creators</a>
     </nav>
+    <button class="kn-arrow" type="button" data-navscroll="1" aria-label="Scroll tabs right" title="Scroll tabs right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 <nav class="wrap mnav" aria-label="Sections">
+  <button class="kn-arrow" type="button" data-navscroll="-1" aria-label="Scroll tabs left" title="Scroll tabs left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="mnav__strip">
   <a href="#feed">Trending</a>
-  <a href="#landmarks">Top landmarks</a>
-   <a href="#map">Map</a>
-  <a href="#tools">Travel tools</a>
-  <a href="#caution">Cautions</a>
-  <a href="#basics">Korean basics</a>
-  <a href="#contact">Ask us</a>
-  <a href="#creators">Creators</a>
+    <a href="#landmarks">Top landmarks</a>
+     <a href="#map">Map</a>
+    <a href="#tools">Travel tools</a>
+    <a href="#caution">Cautions</a>
+    <a href="#basics">Korean basics</a>
+    <a href="#contact">Ask us</a>
+    <a href="#creators">Creators</a>
+  </div>
+  <button class="kn-arrow" type="button" data-navscroll="1" aria-label="Scroll tabs right" title="Scroll tabs right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </nav>
 
 <main id="top">
@@ -1568,6 +1711,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
   </section>
 
   <!-- ================= FEED ================= -->
+  <div class="sec-sep" aria-hidden="true"><span>01</span></div>
   <section class="section" id="feed">
     <div class="wrap">
       <div class="sec-head">
@@ -4568,7 +4712,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
         </article>
 
       </div>
-      <div class="feed-more" id="feedMoreWrap"><button class="feed-more__btn" type="button" id="feedMore">Show more <span id="feedMoreCount"></span></button></div>
+      <div class="feed-more" id="feedMoreWrap"><button class="feed-more__btn" type="button" id="feedMore">View all 50 spots <span aria-hidden="true">→</span><span id="feedMoreCount"></span></button></div>
       <div class="feed-empty" id="feedEmpty" hidden>No spots in this filter yet — try another category.</div>
     </div>
   </section>
@@ -4576,6 +4720,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
   <!-- ================= TOOLS ================= -->
 
   <!-- ================= OFFICIAL LANDMARKS ================= -->
+  <div class="sec-sep" aria-hidden="true"><span>02</span></div>
   <section class="section section--landmarks" id="landmarks">
     <div class="wrap">
       <div class="sec-head">
@@ -5045,6 +5190,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
     </div>
   </section>
 
+  <div class="sec-sep" aria-hidden="true"><span>03</span></div>
   <section class="section section--map" id="map">
     <div class="wrap">
       <div class="sec-head">
@@ -5099,6 +5245,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
 {"id":"p51","kind":"reel","cat":"food","area":"jongno","title":"Gwangjang Market — the food alley in one lap","ko":"광장시장 먹자골목","addr":"88 Changgyeonggung-ro, Jongno-gu, Seoul","lat":37.5700967,"lng":126.9998283,"play":{"t":"yt","id":"fyRXDFBixsk"}}]</script>
   <script type="application/json" id="mapLabels-en">{"copy": "Copy address", "copied": "Copied", "naver": "Naver Map", "google": "Google Maps", "play": "Play reel", "route": "Route & fares", "pin": "Show on the map"}</script>
 
+  <div class="sec-sep" aria-hidden="true"><span>04</span></div>
   <section class="section section--tools" id="tools">
     <div class="wrap">
       <div class="sec-head">
@@ -5590,6 +5737,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
 
 
   <!-- ================= CAUTIONS ================= -->
+  <div class="sec-sep" aria-hidden="true"><span>05</span></div>
   <section class="section section--caution" id="caution">
     <div class="wrap">
       <div class="sec-head">
@@ -5647,6 +5795,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
   </section>
 
   <!-- ================= KOREAN BASICS ================= -->
+  <div class="sec-sep" aria-hidden="true"><span>06</span></div>
   <section class="section section--basics" id="basics">
     <div class="wrap">
       <div class="sec-head">
@@ -5667,6 +5816,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
   </section>
 
   <!-- ================= CONTACT ================= -->
+  <div class="sec-sep" aria-hidden="true"><span>07</span></div>
   <section class="section section--contact" id="contact">
     <div class="wrap">
       <div class="sec-head">
@@ -5734,6 +5884,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
   </section>
 
   <!-- ================= CREATORS ================= -->
+  <div class="sec-sep" aria-hidden="true"><span>08</span></div>
   <section class="section" id="creators">
     <div class="wrap creators">
       <div class="creator-copy">
@@ -5881,6 +6032,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
       <ol class="sum rm__sum" id="rmSum"></ol>
     </div>
     <p id="rmText">This is where the creator's original video embeds — played from their own YouTube or Instagram account, with their handle on it. We never download or re-upload it.</p>
+    <div class="rm__place" id="rmPlace"></div>
     <div class="rm__actions">
       <a class="btn" id="rmOpen" href="https://www.instagram.com/" target="_blank" rel="noopener">Watch on Instagram</a>
       <button class="btn-soft" type="button" id="rmBack">Back to the feed</button>
@@ -6004,7 +6156,7 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
       return String(b.getAttribute('data-new') || '').localeCompare(String(a.getAttribute('data-new') || ''));
     });
     var filtered = feedArea !== 'all' || feedCat !== 'all';
-    var limit = filtered ? ordered.length : Math.max(PAGE, shownMax);
+    var limit = (filtered || document.body.classList.contains('is-tab')) ? ordered.length : PAGE;
     var visible = ordered.slice(0, limit);
     cards.forEach(function (c) { c.hidden = true; });
     visible.forEach(function (c) { c.hidden = false; });
@@ -6037,10 +6189,11 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
     b.addEventListener('click', function () { feedCat = b.getAttribute('data-cat'); applyFeed(); });
   });
   if (moreBtn) moreBtn.addEventListener('click', function () {
-    shownMax = (shownMax === 0 ? 0 : shownMax) + PAGE;
-    applyFeed();
+    if (typeof window.__seoulnowSetView === 'function') window.__seoulnowSetView('feed', true);
+    else location.hash = 'feed';
   });
   if (cards.length) applyFeed();
+  window.__knFeed = { apply: applyFeed };
 
   var LANG_T = document.documentElement.lang === 'ko' ? 'ko' : 'en';
   /* ---------- v9: live closing-soon ticker (ended pop-ups never appear) ---------- */
@@ -8348,5 +8501,280 @@ dialog.reel-modal.is-ig .rm__close{top:auto;right:auto;box-shadow:0 2px 8px rgba
 
 </script>
 <script src="assets/share.js" defer></script>
+
+<script>
+/* ===== v13.1 — tab arrows + scrollspy, card press opens the reel modal, place block, view-all ===== */
+(function () {
+  'use strict';
+  var KO = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase() === 'ko';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var T = KO ? {
+    share: '공유', copied: '링크를 복사했어요', prev: '탭 왼쪽으로', next: '탭 오른쪽으로',
+    addr: '주소', entry: '입장·예약', book: '예약 · 티켓'
+  } : {
+    share: 'Share', copied: 'Link copied', prev: 'Scroll tabs left', next: 'Scroll tabs right',
+    addr: 'Where it is', entry: 'Getting in', book: 'Book ahead'
+  };
+
+  /* ---------- A. tab strips: ‹ › arrows ---------- */
+  function stripFor(btn) {
+    var box = btn.parentElement;
+    return box ? box.querySelector('.mnav__strip, .tabbar__links') : null;
+  }
+  function syncArrows() {
+    $$('[data-navscroll]').forEach(function (b) {
+      var s = stripFor(b); if (!s) return;
+      var max = s.scrollWidth - s.clientWidth;
+      var dir = Number(b.getAttribute('data-navscroll'));
+      b.disabled = max <= 2 ? true : (dir < 0 ? s.scrollLeft <= 2 : s.scrollLeft >= max - 2);
+    });
+  }
+  $$('[data-navscroll]').forEach(function (b) {
+    var s = stripFor(b); if (!s) return;
+    if (!b.getAttribute('aria-label')) {
+      b.setAttribute('aria-label', Number(b.getAttribute('data-navscroll')) < 0 ? T.prev : T.next);
+    }
+    b.addEventListener('click', function () {
+      var step = Math.max(140, Math.round(s.clientWidth * 0.7));
+      try { s.scrollBy({ left: step * Number(b.getAttribute('data-navscroll')), behavior: 'smooth' }); }
+      catch (e) { s.scrollLeft += step * Number(b.getAttribute('data-navscroll')); }
+      setTimeout(syncArrows, 430);
+    });
+    s.addEventListener('scroll', syncArrows, { passive: true });
+  });
+  syncArrows();
+  window.addEventListener('resize', syncArrows, { passive: true });
+  window.addEventListener('load', syncArrows);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncArrows, syncArrows);
+
+  /* ---------- B. scrollspy ---------- */
+  var SECTIONS = ['feed', 'landmarks', 'map', 'tools', 'caution', 'basics', 'contact', 'creators'];
+  var activeId = null;
+  function navLinks() { return $$('.head .nav a, .mnav__strip a, .tabbar__links a'); }
+  function markActive(id) {
+    var changed = id !== activeId;
+    activeId = id;
+    navLinks().forEach(function (a) {
+      var on = !!id && a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (!changed || !id) return;
+    var strip = $('.mnav__strip');
+    if (!strip) return;
+    var a = strip.querySelector('a[href="#' + id + '"]');
+    if (!a) return;
+    var r = a.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+    if (r.left < sr.left + 10 || r.right > sr.right - 10) {
+      var left = strip.scrollLeft + (r.left - sr.left) - (sr.width - r.width) / 2;
+      try { strip.scrollTo({ left: left, behavior: 'smooth' }); } catch (e) { strip.scrollLeft = left; }
+    }
+  }
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var head = $('.head'), mnav = $('.mnav');
+    var headH = head ? head.offsetHeight : 0;
+    var navH = (mnav && getComputedStyle(mnav).display !== 'none') ? mnav.offsetHeight : 0;
+    var line = headH + navH + 28;
+    var id = null;
+    if (document.body.classList.contains('is-tab')) {
+      var h = (location.hash || '').replace(/^#/, '');
+      id = SECTIONS.indexOf(h) > -1 ? h : null;
+    } else {
+      SECTIONS.forEach(function (k) {
+        var el = document.getElementById(k); if (!el) return;
+        if (el.getBoundingClientRect().top - line <= 0) id = k;
+      });
+      if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 6) id = 'creators';
+    }
+    markActive(id);
+    if (mnav) mnav.classList.toggle('is-stuck', window.pageYOffset > 8);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('hashchange', onScroll);
+  window.addEventListener('popstate', onScroll);
+  ['pushState', 'replaceState'].forEach(function (k) {
+    var orig = history[k];
+    if (typeof orig !== 'function') return;
+    history[k] = function () { var r = orig.apply(history, arguments); setTimeout(onScroll, 0); return r; };
+  });
+  spy();
+
+  /* ---------- C. cards: small share button, press anywhere opens the reel ---------- */
+  var feed = $('#feedGrid');
+  function spotId(card) {
+    var el = card ? card.querySelector('[data-open-map]') : null;
+    return el ? el.getAttribute('data-open-map') : '';
+  }
+  function spotUrl(id) {
+    var u = new URL(location.href);
+    u.hash = ''; u.search = '';
+    if (id) u.searchParams.set('spot', id);
+    return u.toString();
+  }
+  function toast(msg) {
+    var t = $('.kn-toast');
+    if (!t) {
+      t = document.createElement('div'); t.className = 'kn-toast';
+      t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta); res();
+      } catch (e) { rej(e); }
+    });
+  }
+  function shareCard(card) {
+    var id = spotId(card);
+    var titleEl = card.querySelector('.card__title');
+    var addrEl = card.querySelector('.addr__txt');
+    var title = ((titleEl ? titleEl.textContent : '') || document.title).trim();
+    var url = spotUrl(id);
+    var text = title + (addrEl ? ' · ' + addrEl.textContent.trim() : '') + ' — Korea Now';
+    if (navigator.share) {
+      navigator.share({ title: title + ' — Korea Now', text: text, url: url }).catch(function () {});
+      return;
+    }
+    copyText(text + ' ' + url).then(function () { toast(T.copied); }, function () { toast(T.copied); });
+  }
+  if (feed) {
+    $$('.card', feed).forEach(function (card) {
+      var media = card.querySelector('.card__media');
+      if (!media || media.querySelector('.card__share')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'card__share';
+      b.setAttribute('aria-label', T.share);
+      b.title = T.share;
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg>';
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation(); shareCard(card);
+      });
+      media.appendChild(b);
+    });
+    feed.addEventListener('click', function (e) {
+      if (!e.target.closest || e.target.closest('a,button')) return;
+      var card = e.target.closest('.card');
+      if (!card) return;
+      var play = card.querySelector('[data-modal]');
+      if (play) play.click();
+    });
+  }
+
+  /* ---------- D. the modal: place / address / driver / booking / share ---------- */
+  var modal = $('#reelModal');
+  var lastCard = null;
+  function closeModal() {
+    if (!modal) return;
+    if (modal.open && typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+  function fillPlace(card) {
+    var host = $('#rmPlace');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!card) return;
+    var addr = card.querySelector('.addr');
+    var actions = card.querySelector('.actions');
+    var entry = card.querySelector('.entry');
+    var facts = card.querySelector('.facts');
+    var aff = card.querySelector('.aff');
+    function head(t) {
+      var p = document.createElement('p');
+      p.className = 'rm__place-h'; p.textContent = t; host.appendChild(p);
+    }
+    if (addr) {
+      head(T.addr);
+      var a = addr.cloneNode(true);
+      var sh = a.querySelector('.addr__btn--share'); if (sh) sh.remove();
+      var apin = a.querySelector('[data-open-map]');
+      if (apin) { apin.setAttribute('data-rm-map', apin.getAttribute('data-open-map')); apin.removeAttribute('data-open-map'); }
+      host.appendChild(a);
+    }
+    if (actions) {
+      var act = actions.cloneNode(true);
+      var taxi = act.querySelector('.act--taxi');
+      if (taxi) { taxi.setAttribute('data-rm-taxi', '1'); taxi.removeAttribute('data-taxi'); }
+      var pin = act.querySelector('[data-open-map]');
+      if (pin) { pin.setAttribute('data-rm-map', pin.getAttribute('data-open-map')); pin.removeAttribute('data-open-map'); }
+      host.appendChild(act);
+    }
+    if (entry) { head(T.entry); host.appendChild(entry.cloneNode(true)); }
+    if (facts) host.appendChild(facts.cloneNode(true));
+    if (aff) { head(T.book); host.appendChild(aff.cloneNode(true)); }
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var opener = e.target.closest('[data-modal]');
+    if (!opener) return;
+    lastCard = opener.closest('.card');
+    fillPlace(lastCard);
+  }, false);
+  var place = $('#rmPlace');
+  if (place) {
+    place.addEventListener('click', function (e) {
+      var taxi = e.target.closest('[data-rm-taxi]');
+      if (taxi) {
+        e.preventDefault();
+        var card = lastCard;
+        closeModal();
+        setTimeout(function () {
+          if (!card) return;
+          var b = card.querySelector('.act--taxi');
+          if (b) b.click();
+          setTimeout(function () { var sb = $('#showBtn'); if (sb) sb.click(); }, 320);
+        }, 90);
+        return;
+      }
+      var pin = e.target.closest('[data-rm-map]');
+      if (pin) {
+        e.preventDefault();
+        var id = pin.getAttribute('data-rm-map');
+        closeModal();
+        setTimeout(function () {
+          var b = document.querySelector('[data-open-map="' + id + '"]');
+          if (b) b.click();
+        }, 90);
+      }
+    });
+  }
+
+  /* ---------- E. the feed follows the view: 12 on the whole page, all 50 in the tab ---------- */
+  var lastTab = document.body.classList.contains('is-tab');
+  function syncFeed() {
+    var now = document.body.classList.contains('is-tab');
+    if (now === lastTab) return;
+    lastTab = now;
+    if (window.__knFeed && window.__knFeed.apply) window.__knFeed.apply();
+    setTimeout(syncArrows, 60);
+  }
+  new MutationObserver(syncFeed).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  /* a shared ?spot= link opens on the Trending tab so the card is there to open */
+  try {
+    var q = new URLSearchParams(location.search);
+    var sp = q.get('spot');
+    if (sp && window.__seoulnowSetView && !document.body.classList.contains('is-tab')) {
+      window.__seoulnowSetView('feed', false);
+      try { history.replaceState({ v: 'feed' }, '', location.pathname + '?spot=' + encodeURIComponent(sp) + '#feed'); } catch (e2) {}
+    }
+  } catch (e3) {}
+
+  spy();
+})();
+</script>
 </body>
 </html>
