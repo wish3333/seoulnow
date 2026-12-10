@@ -1568,7 +1568,7 @@ body:not(.is-tab) #feedMoreCount{display:none}
 .kn-quick__item--planner{border-color:rgba(184,146,90,.45);background:linear-gradient(180deg,#FDF7EA,#fff)}
 .kn-quick__item--planner svg{color:var(--gold-ink)}
 @media (max-width:900px){.kn-quick__row{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:520px){.kn-quick__row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.kn-quick__row{grid-template-columns:repeat(3,1fr);gap:6px}.kn-quick__item{padding:8px 8px;border-radius:11px}.kn-quick__item svg{width:15px;height:15px}.kn-quick__item b{font-size:10.8px;line-height:1.25}.kn-quick__item span{font-size:8.6px;line-height:1.35}}
 
 /* compact "how we work" band — 3 equal boxes, text inside */
 .how{padding:clamp(16px,2.4vw,24px) 0}
@@ -1607,6 +1607,9 @@ body:not(.is-tab) #feedMoreCount{display:none}
 .v14-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
 .v14-legend li{display:inline-flex;align-items:center;gap:5px;font-size:11.6px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px}
 .v14-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.v14-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.v14-steps li{display:flex;gap:9px;align-items:flex-start;font-size:12.6px;line-height:1.5;color:var(--ink-2)}
+.v14-steps b{flex:0 0 auto;width:20px;height:20px;border-radius:999px;background:var(--gold-tint);color:var(--gold-ink);font-size:11px;display:grid;place-items:center;font-family:var(--serif);margin-top:1px}
 
 /* region + category chips */
 .v14-chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
@@ -5099,6 +5102,11 @@ body:not(.is-tab) #feedMoreCount{display:none}
           <p>8개 지역 135곳입니다. 지도와 탭은 같은 기능이니 빠른 쪽을 쓰시면 됩니다.</p>
           <ul class="v14-legend"><li><i style="background:#F4C65A"></i>서울</li><li><i style="background:#A7C88F"></i>경기도</li><li><i style="background:#93C3DE"></i>인천</li><li><i style="background:#93B4E2"></i>충청도</li><li><i style="background:#C3D89C"></i>전라도</li><li><i style="background:#EDA399"></i>경상도</li><li><i style="background:#CFE0A6"></i>강원도</li><li><i style="background:#86C9BF"></i>제주도</li></ul>
           <p class="v14-hint">탭 옆 숫자는 그 지역의 장소 수입니다.</p>
+          <ol class="v14-steps">
+            <li><b>1</b><span>지도 색이나 지역 탭을 눌러 그 지역을 엽니다.</span></li>
+            <li><b>2</b><span>아래 7개 항목(박물관·산사·시장·축제·문화재·여유·체험)으로 다시 좁힙니다.</span></li>
+            <li><b>3</b><span>카드에서 주소 복사·네이버/구글 지도·공식 페이지를 쓰고, 예상계획에 담을 수 있습니다.</span></li>
+          </ol>
         </div>
       </div>
 
@@ -11308,7 +11316,7 @@ body:not(.is-tab) #feedMoreCount{display:none}
 })();
 </script>
 
-<script type="application/json" id="v14Text">{"lm":{"eyebrow":"전국 대표 관광지 · 8개 지역","title":"지역으로 보고,<br>항목으로 고르기.","ko":"서울·경기도·인천·충청도·전라도·경상도·강원도·제주도.","sub":"지도에서 지역을 누르거나 지역 탭을 고르세요. 지역 안에서는 박물관·산사(절)·시장·지역축제·문화재·여유(힐링)·체험 7개 항목으로 다시 나눠 볼 수 있습니다. 카드마다 실주소와 운영·시기 팁, 공식 페이지 링크가 붙어 있습니다.","note":"이름·주소·좌표는 2026년 12월 11일 카카오맵과 구글 지도에서 확인했습니다. 운영시간과 축제 시기는 운영 주체 공지가 최종입니다.","side_t":"색을 고르고, 항목을 고르세요.","side_p":"8개 지역 135곳입니다. 지도와 탭은 같은 기능이니 빠른 쪽을 쓰시면 됩니다.","hint":"탭 옆 숫자는 그 지역의 장소 수입니다.","all":"전국","allshort":"전국","region":"지역","kind":"항목","allkind":"전체","showing":"{n}곳 표시 / {total}곳","more":"더 보기","empty":"이 조합에는 장소가 없습니다 — 다른 지역이나 항목을 골라 보세요.","hours":"운영","season":"시기","copy":"복사","copied":"복사됨","naver":"네이버","google":"구글","official":"공식 페이지","add":"예상계획에 담기","added":"담았습니다","credit":"주소는 카카오·구글 지도의 도로명 또는 지번 주소입니다. 해변·오름 5곳은 동/리 단위 주소만 있고 핀 좌표는 정확합니다. 확인되지 않은 장소는 넣지 않았습니다."},"tr":{"eyebrow":"교통편 · 전국 20개 도시","title":"기차는 역에서,<br>버스는 터미널에서.","ko":"기차편과 버스편을 절대 섞지 않고 따로 보여드립니다.","sub":"역이나 터미널이 있는 전국 20개 도시를 골라 보세요(부산·속초·전주·목포…). 기차는 역에서 역으로, 버스는 터미널에서 터미널로 따로 나옵니다. 직통이 없거나 역이 없는 곳은 그렇게 표시하고, 갈아타는 방법이나 다른 교통수단을 알려드립니다. 버튼은 모두 운영사 공식 예매 페이지로 열립니다.","note":"소요시간은 2026-12-15 출발 기준 구글 지도 대중교통 경로와 운영사 시간표에서 확인한 값입니다. 계절·요일에 따라 달라지고, 실시간 좌석은 예매 사이트가 최종입니다.","lab_from":"출발","lab_to":"도착","search":"도시·지역 이름","nohit":"해당하는 도시가 없습니다.","swap":"출발↔도착 바꾸기","rail":"기차","bus":"버스","air":"항공","ferry":"여객선","rail_h":"기차편 · 역 → 역","bus_h":"버스편 · 터미널 → 터미널","none":"직통 이동수단 없음","none_hint":"직통 없음 — 이렇게 가세요","unknown":"이 구간 직통 정보 미확인","unknown_hint":"이 구간의 직통 편성을 아직 확인하지 못했습니다. 아래 예매처에서 오늘 시간표를 확인하세요. 거리는 직선거리입니다.","transfer":"환승 {n}회","direct":"직통","depart":"출발","arrive":"도착","distance":"직선 {km}km","book_rail":"코레일 — 영문 예매","book_bus":"TxBus — 고속버스","book_inter":"버스타고 — 시외버스","book_air":"항공권 예매","book_ferry":"여객선 시간표","checked":"2026년 12월 11일 확인. 기차역과 버스터미널은 서로 다른 곳이니 표에 적힌 이름을 확인하세요.","pins":"핀은 도시 위치입니다. 같은 도시라도 기차역과 버스터미널은 다른 곳일 수 있습니다.","rail_note":"기차역 없음"},"pl":{"eyebrow":"예상계획 · Day planner","title":"담고, 예상하면<br>하루가 보입니다.","ko":"장소 1곳부터 여러 곳까지 순서대로 담아 보세요.","sub":"가고 싶은 곳을 순서대로 담고 [예상하기]를 누르면 구간마다 거리, 대중교통·택시 소요시간, 2026년 요금 기준 예상 금액이 나옵니다. 아래에는 그날의 전체 루틴(총 시간·총 거리·총 이동 금액·시간대별 동선)이 이어집니다.","note":"거리는 좌표로 계산하고, 시간·요금은 2026년 서울 기준(지하철 1,550원, 버스 1,500원, 택시 기본 4,800원)입니다. 도시 간 장거리는 기차·고속버스 평균을 씁니다. 시간표가 아니라 추정치입니다.","search":"장소 검색 — 핫플 50곳 + 대표관광지 135곳","nohit":"그 이름의 장소가 없습니다.","empty":"아직 담은 곳이 없습니다. 위에서 검색하거나, 관광지 카드의 [예상계획에 담기]를 눌러 보세요.","start":"출발 시각","day":"요일","estimate":"예상하기","clear":"모두 지우기","needtwo":"장소를 하나 이상 담아 주세요.","stop":"{n}번째","type_hot":"핫플","type_lm":"관광지","up":"위로","down":"아래로","del_btn":"삭제","summary":"하루 루틴 요약","summary_ko":"The day at a glance","k_time":"총 소요","k_dist":"총 거리","k_cost":"이동 금액","k_stops":"장소","leg":"{n}구간","walk":"도보","transit":"대중교통","taxi":"택시","rail":"기차(추정)","closing":"{day}요일 휴무입니다 — 다른 날로 잡으세요.","tip_label":"팁","disclaim":"직선거리에 도로 보정 35%를 더하고 2026년 요금을 적용한 추정치입니다. 교통 상황, 대기 시간, 장소에서 머무는 시간은 포함되지 않습니다.","seq":"시간대별 동선","arrive":"도착","days":["월요일","화요일","수요일","목요일","금요일","토요일","일요일"]},"ba":{"lead":"상황별 6개 항목, 실제로 쓰는 말만","lead_p":"인사·식당·쇼핑·호텔·대중교통·관광지 6가지 상황별로, 실제로 자주 쓰는 말만 골랐습니다. 발음과 뜻이 함께 있고, 한국어를 누르면 큰 글씨로 보여 줍니다.","lead_p2":"화면의 한국어를 그대로 보여 주세요. 복사해서 메시지로 보내도 됩니다.","copy":"복사","copied":"복사됨"}}</script>
+<script type="application/json" id="v14Text">{"lm":{"eyebrow":"전국 대표 관광지 · 8개 지역","title":"지역으로 보고,<br>항목으로 고르기.","ko":"서울·경기도·인천·충청도·전라도·경상도·강원도·제주도.","sub":"지도에서 지역을 누르거나 지역 탭을 고르세요. 지역 안에서는 박물관·산사(절)·시장·지역축제·문화재·여유(힐링)·체험 7개 항목으로 다시 나눠 볼 수 있습니다. 카드마다 실주소와 운영·시기 팁, 공식 페이지 링크가 붙어 있습니다.","note":"이름·주소·좌표는 2026년 12월 11일 카카오맵과 구글 지도에서 확인했습니다. 운영시간과 축제 시기는 운영 주체 공지가 최종입니다.","side_t":"색을 고르고, 항목을 고르세요.","side_p":"8개 지역 135곳입니다. 지도와 탭은 같은 기능이니 빠른 쪽을 쓰시면 됩니다.","hint":"탭 옆 숫자는 그 지역의 장소 수입니다.","step1":"지도 색이나 지역 탭을 눌러 그 지역을 엽니다.","step2":"아래 7개 항목(박물관·산사·시장·축제·문화재·여유·체험)으로 다시 좁힙니다.","step3":"카드에서 주소 복사·네이버/구글 지도·공식 페이지를 쓰고, 예상계획에 담을 수 있습니다.","all":"전국","allshort":"전국","region":"지역","kind":"항목","allkind":"전체","showing":"{n}곳 표시 / {total}곳","more":"더 보기","empty":"이 조합에는 장소가 없습니다 — 다른 지역이나 항목을 골라 보세요.","hours":"운영","season":"시기","copy":"복사","copied":"복사됨","naver":"네이버","google":"구글","official":"공식 페이지","add":"예상계획에 담기","added":"담았습니다","credit":"주소는 카카오·구글 지도의 도로명 또는 지번 주소입니다. 해변·오름 5곳은 동/리 단위 주소만 있고 핀 좌표는 정확합니다. 확인되지 않은 장소는 넣지 않았습니다."},"tr":{"eyebrow":"교통편 · 전국 20개 도시","title":"기차는 역에서,<br>버스는 터미널에서.","ko":"기차편과 버스편을 절대 섞지 않고 따로 보여드립니다.","sub":"역이나 터미널이 있는 전국 20개 도시를 골라 보세요(부산·속초·전주·목포…). 기차는 역에서 역으로, 버스는 터미널에서 터미널로 따로 나옵니다. 직통이 없거나 역이 없는 곳은 그렇게 표시하고, 갈아타는 방법이나 다른 교통수단을 알려드립니다. 버튼은 모두 운영사 공식 예매 페이지로 열립니다.","note":"소요시간은 2026-12-15 출발 기준 구글 지도 대중교통 경로와 운영사 시간표에서 확인한 값입니다. 계절·요일에 따라 달라지고, 실시간 좌석은 예매 사이트가 최종입니다.","lab_from":"출발","lab_to":"도착","search":"도시·지역 이름","nohit":"해당하는 도시가 없습니다.","swap":"출발↔도착 바꾸기","rail":"기차","bus":"버스","air":"항공","ferry":"여객선","rail_h":"기차편 · 역 → 역","bus_h":"버스편 · 터미널 → 터미널","none":"직통 이동수단 없음","none_hint":"직통 없음 — 이렇게 가세요","unknown":"이 구간 직통 정보 미확인","unknown_hint":"이 구간의 직통 편성을 아직 확인하지 못했습니다. 아래 예매처에서 오늘 시간표를 확인하세요. 거리는 직선거리입니다.","transfer":"환승 {n}회","direct":"직통","depart":"출발","arrive":"도착","distance":"직선 {km}km","book_rail":"코레일 — 영문 예매","book_bus":"TxBus — 고속버스","book_inter":"버스타고 — 시외버스","book_air":"항공권 예매","book_ferry":"여객선 시간표","checked":"2026년 12월 11일 확인. 기차역과 버스터미널은 서로 다른 곳이니 표에 적힌 이름을 확인하세요.","pins":"핀은 도시 위치입니다. 같은 도시라도 기차역과 버스터미널은 다른 곳일 수 있습니다.","rail_note":"기차역 없음"},"pl":{"eyebrow":"예상계획 · Day planner","title":"담고, 예상하면<br>하루가 보입니다.","ko":"장소 1곳부터 여러 곳까지 순서대로 담아 보세요.","sub":"가고 싶은 곳을 순서대로 담고 [예상하기]를 누르면 구간마다 거리, 대중교통·택시 소요시간, 2026년 요금 기준 예상 금액이 나옵니다. 아래에는 그날의 전체 루틴(총 시간·총 거리·총 이동 금액·시간대별 동선)이 이어집니다.","note":"거리는 좌표로 계산하고, 시간·요금은 2026년 서울 기준(지하철 1,550원, 버스 1,500원, 택시 기본 4,800원)입니다. 도시 간 장거리는 기차·고속버스 평균을 씁니다. 시간표가 아니라 추정치입니다.","search":"장소 검색 — 핫플 50곳 + 대표관광지 135곳","nohit":"그 이름의 장소가 없습니다.","empty":"아직 담은 곳이 없습니다. 위에서 검색하거나, 관광지 카드의 [예상계획에 담기]를 눌러 보세요.","start":"출발 시각","day":"요일","estimate":"예상하기","clear":"모두 지우기","needtwo":"장소를 하나 이상 담아 주세요.","stop":"{n}번째","type_hot":"핫플","type_lm":"관광지","up":"위로","down":"아래로","del_btn":"삭제","summary":"하루 루틴 요약","summary_ko":"The day at a glance","k_time":"총 소요","k_dist":"총 거리","k_cost":"이동 금액","k_stops":"장소","leg":"{n}구간","walk":"도보","transit":"대중교통","taxi":"택시","rail":"기차(추정)","closing":"{day}요일 휴무입니다 — 다른 날로 잡으세요.","tip_label":"팁","disclaim":"직선거리에 도로 보정 35%를 더하고 2026년 요금을 적용한 추정치입니다. 교통 상황, 대기 시간, 장소에서 머무는 시간은 포함되지 않습니다.","seq":"시간대별 동선","arrive":"도착","days":["월요일","화요일","수요일","목요일","금요일","토요일","일요일"]},"ba":{"lead":"상황별 6개 항목, 실제로 쓰는 말만","lead_p":"인사·식당·쇼핑·호텔·대중교통·관광지 6가지 상황별로, 실제로 자주 쓰는 말만 골랐습니다. 발음과 뜻이 함께 있고, 한국어를 누르면 큰 글씨로 보여 줍니다.","lead_p2":"화면의 한국어를 그대로 보여 주세요. 복사해서 메시지로 보내도 됩니다.","copy":"복사","copied":"복사됨"}}</script>
 <script>
 
 /* ===== v14.0 — region landmarks, transit (train/bus split), day planner, phrase tabs ===== */
@@ -11741,7 +11749,18 @@ body:not(.is-tab) #feedMoreCount{display:none}
       list.hidden = true;
       tRender();
     });
-    input.addEventListener('blur', function () { setTimeout(function () { list.hidden = true; }, 160); });
+    input.addEventListener('blur', function () {
+      setTimeout(function () {
+        list.hidden = true;
+        var typed = (input.value || '').trim().toLowerCase();
+        var hit = null;
+        for (var i = 0; i < cities.length; i++) {
+          if ((cities[i].n + ' ' + cities[i].n2).toLowerCase() === typed) { hit = cities[i]; break; }
+        }
+        if (hit) { tState[side] = hit.k; input.value = cityLabel(hit); tRender(); }
+        else input.value = cityLabel(cityByKey[tState[side]]);
+      }, 160);
+    });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { list.hidden = true; return; }
       if (e.key === 'Enter') {
@@ -11855,7 +11874,6 @@ body:not(.is-tab) #feedMoreCount{display:none}
       return '<div class="v14-tcard v14-tcard--none"><div class="v14-tcard__h">' + head + '</div>'
         + '<p class="v14-tnone">' + esc(T.tr.none) + '</p>'
         + (m.note ? '<p class="v14-tmeta">' + esc(m.note) + '</p>' : '')
-        + (m.book ? '<div class="v14-tlinks"><a href="' + esc(m.book) + '" target="_blank" rel="noopener">' + esc(mode === 'rail' ? T.tr.book_rail : (mode === 'bus' ? T.tr.book_bus : (mode === 'air' ? T.tr.book_air : T.tr.book_ferry))) + ' \u2197</a></div>' : '')
         + '</div>';
     }
     var when = m.dur ? minTxt(m.dur) : (m.durnote || '');
