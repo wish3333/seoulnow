@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<script async src="https://tp-em.com/NjE0Mjcx.js?t=614271"></script>
+<!-- Travelpayouts tp-em.com runtime removed 2026-12-11 (it could redirect the page to a partner on its own and inject a floating banner). Explicit partner links below are unchanged. -->
 <script data-goatcounter="https://seoulnow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <meta charset="utf-8">
@@ -1462,6 +1462,98 @@ body.is-tab .sec-sep{display:none}
 .rm__place .facts{margin:0}
 .rm__place .aff{margin:0;padding-top:0;font-weight:650;color:var(--indigo)}
 .rm__place .act--taxi{cursor:pointer}
+
+/* ================= v13.2 ================= */
+/* (7) section titles centred, no 01/02 badges, no divider rules */
+.sec-sep{display:none!important}
+.sec-head{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.sec-head>div{max-width:780px;margin:0 auto}
+.sec-head .sec-head__eyebrow{justify-content:center}
+.sec-head .sec-ko,.sec-head .sec-sub,.sec-head .sec-title{text-align:center}
+.sec-head .sec-sub{margin-left:auto;margin-right:auto}
+.sec-head .verify-note{border-left:0;padding-left:0;max-width:66ch;text-align:left;margin:0 auto}
+/* (2) reels play button: just a small white triangle, no ring */
+.play{width:30px;height:30px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;display:grid;place-items:center}
+.play:hover{transform:translate(-50%,-50%) scale(1.12);background:transparent;color:#fff}
+.play svg{width:22px;height:22px;margin-left:2px;filter:drop-shadow(0 1px 3px rgba(10,20,30,.6))}
+#feed .play{width:27px;height:27px;box-shadow:none;background:transparent}
+#feed .play svg{width:19px;height:19px;margin-left:1px}
+.mini__play{width:26px;height:26px;border-radius:0;background:transparent;box-shadow:none}
+.mini__play::after{border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px;filter:drop-shadow(0 1px 3px rgba(10,20,30,.55))}
+/* (5) landmarks: 12 on the home page, all 18 + filters inside the tab */
+body:not(.is-tab) #landmarks .lm-filters,body:not(.is-tab) #landmarks .lm-meta{display:none}
+.lm-more{margin:26px 0 0;text-align:center}
+.lm-more button{font-size:12px;letter-spacing:.02em;padding:11px 18px;border-radius:999px;border:1px solid var(--indigo);
+  background:#fff;color:var(--indigo);font-weight:700;cursor:pointer}
+.lm-more button:hover{background:var(--indigo);color:#FBF9F3}
+body.is-tab .lm-more{display:none}
+/* (6) quick feature nav */
+.kn-quick{padding:clamp(14px,2.4vw,26px) 0 0}
+.kn-quick__label{margin:0 0 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);font-weight:650;text-align:center}
+.kn-quick__row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:900px){.kn-quick__row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kn-quick__row{grid-template-columns:repeat(2,1fr)}}
+.kn-quick__item{display:flex;flex-direction:column;gap:3px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;
+  background:#fff;text-decoration:none;color:var(--ink);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.kn-quick__item:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:var(--shadow-sm)}
+.kn-quick__item svg{width:18px;height:18px;color:var(--celadon)}
+.kn-quick__item b{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.kn-quick__item span{font-size:10.5px;color:var(--muted);line-height:1.4}
+body.is-tab .kn-quick,body.is-tab .kn-krband{display:none!important}
+/* (1) compact Korea map band */
+.kn-krband{padding:clamp(6px,1.4vw,16px) 0 clamp(18px,3vw,30px)}
+#krMapMini{scroll-margin-top:calc(var(--sticky-h,92px) + 12px)}
+.kn-krband__box{border:1px solid var(--line-2);border-radius:20px;overflow:hidden;background:#EDE9E0;display:grid;grid-template-columns:1fr}
+@media(min-width:760px){.kn-krband__box{grid-template-columns:minmax(300px,42%) 1fr;align-items:stretch}
+  .kn-krband__cap{border-top:0;border-left:1px solid var(--line);flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:18px 22px}
+  .kn-krband__cap p{max-width:none}
+}
+.kn-krmap{width:100%;height:clamp(190px,25vw,272px);background:#EDE9E0}
+.kn-krmap .leaflet-control-attribution{font-size:8px!important}
+.kn-krband__cap{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;
+  padding:11px 15px;background:#fff;border-top:1px solid var(--line)}
+.kn-krband__cap p{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted);max-width:62ch}
+.kn-krband__cap p b{color:var(--ink-2)}
+.kn-krband__cap a{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--indigo);border:1px solid var(--indigo);
+  padding:8px 13px;border-radius:999px;text-decoration:none}
+.kn-krband__cap a:hover{background:var(--indigo);color:#FBF9F3}
+body:not(.is-tab) #feedMoreCount{display:none}
+/* (1) intercity tab */
+.section--intercity{background:linear-gradient(180deg,#FFFFFF 0%,#F6FAF9 46%,#FFFFFF 100%)}
+.ic-grid{display:grid;gap:16px}
+@media(min-width:900px){.ic-grid{grid-template-columns:minmax(0,1.3fr) minmax(320px,.9fr);align-items:start}}
+@media(max-width:899px){.ic-panel{order:-1}}
+#intercity{scroll-margin-top:calc(var(--sticky-h,92px) + 12px)}
+.ic-map{border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:#EDE9E0}
+.ic-map__canvas{width:100%;height:clamp(280px,44vh,420px)}
+.ic-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px}
+.ic-form{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.ic-field label{display:block;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin:0 0 5px;font-weight:650}
+.ic-field select{width:100%;padding:9px 8px;border:1px solid var(--line-2);border-radius:10px;background:#fff;
+  font:inherit;font-size:12.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.ic-swap{border:1px solid var(--line-2);background:#F7FAF9;border-radius:10px;width:34px;height:36px;font-size:15px;
+  cursor:pointer;color:var(--indigo);line-height:1}
+.ic-swap:hover{border-color:var(--gold)}
+.ic-res{margin:14px 0 0;display:grid;gap:9px}
+.ic-card{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#FCFBF7}
+.ic-card__h{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.ic-mode{font-size:9px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:999px;background:#EDF3F1;color:#31655A}
+.ic-mode--air{background:#F1EEF8;color:#4A3E77}
+.ic-mode--bus{background:#FBF3E4;color:#7A5A22}
+.ic-time{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ic-route{margin:5px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
+.ic-route b{color:var(--ink-2);font-weight:650}
+.ic-links{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.ic-go{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--indigo);
+  text-decoration:none;border:1px solid var(--indigo);padding:6px 10px;border-radius:999px;background:#fff}
+.ic-go:hover{background:var(--indigo);color:#FBF9F3}
+.ic-note{margin:11px 0 0;font-size:10px;line-height:1.6;color:var(--faint)}
+.ic-empty{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0}
+.ic-hubs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ic-hubs li{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.ic-hubs li:first-child{border-top:0;padding-top:0}
+.ic-hubs b{color:var(--ink-2);font-weight:650}
+
 </style>
 </head>
 <body>
@@ -1495,6 +1587,7 @@ body.is-tab .sec-sep{display:none}
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#feed">실시간 핫플</a>
       <a href="#landmarks">대표 관광지</a>
+      <a href="#intercity">지방 교통</a>
        <a href="#map">지도</a>
       <a href="#tools">여행 편리도구</a>
       <a href="#caution">주의사항</a>
@@ -1511,6 +1604,7 @@ body.is-tab .sec-sep{display:none}
     <nav class="tabbar__links" aria-label="섹션">
       <a href="#feed">실시간 핫플</a>
       <a href="#landmarks">대표 관광지</a>
+      <a href="#intercity">지방 교통</a>
        <a href="#map">지도</a>
       <a href="#tools">여행 편리도구</a>
       <a href="#caution">주의사항</a>
@@ -1526,6 +1620,7 @@ body.is-tab .sec-sep{display:none}
   <div class="mnav__strip">
   <a href="#feed">실시간 핫플</a>
     <a href="#landmarks">대표 관광지</a>
+      <a href="#intercity">지방 교통</a>
      <a href="#map">지도</a>
     <a href="#tools">여행 편리도구</a>
     <a href="#caution">주의사항</a>
@@ -1620,6 +1715,19 @@ body.is-tab .sec-sep{display:none}
     </div>
   </div>
 
+  
+  <div class="kn-krband">
+    <div class="wrap">
+      <div class="kn-krband__box">
+        <div id="krMapMini" class="kn-krmap" role="img" aria-label="핀 없는 한국 전체 지도"></div>
+        <div class="kn-krband__cap">
+          <p><b>한국 한눈에.</b> 핀 없는 한국 전체 지도입니다. 누를 것도, 저절로 넘어갈 것도 없습니다. 역·터미널과 예매는 지방 교통 탭에서 보세요.</p>
+          <a href="#intercity">버스·기차 노선 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="ticker" id="tickerBar" aria-label="서울에서 곧 열고 닫는 것" hidden>
     <div class="ticker__track" id="tickerTrack"></div>
   </div>
@@ -1694,7 +1802,35 @@ body.is-tab .sec-sep{display:none}
   </section>
 
   <!-- ================= FEED ================= -->
-  <div class="sec-sep" aria-hidden="true"><span>01</span></div>
+  
+  <nav class="kn-quick" aria-label="이 페이지에서 할 수 있는 것">
+    <div class="wrap">
+      <p class="kn-quick__label">이 페이지에서 할 수 있는 것</p>
+      <div class="kn-quick__row">
+        <a class="kn-quick__item" href="#feed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>
+          <b>실시간 핫플</b><span>지금 한국의 모습</span>
+        </a>
+        <a class="kn-quick__item" href="#landmarks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-5h6v5"/></svg>
+          <b>대표 관광지</b><span>입장료·운영시간·휴무일</span>
+        </a>
+        <a class="kn-quick__item" href="#intercity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 19l-2 3M15 19l2 3M9 16h.01M15 16h.01"/></svg>
+          <b>지방 버스·기차</b><span>부산·강릉·전주·제주 노선</span>
+        </a>
+        <a class="kn-quick__item" href="#tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19 10 9l4 6 2-3 4 7z"/><circle cx="17" cy="6" r="2"/></svg>
+          <b>여행 편리도구</b><span>경로·택시비·환율·택스리펀</span>
+        </a>
+        <a class="kn-quick__item" href="#map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <b>지도</b><span>모든 장소를 한 장에</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section" id="feed">
     <div class="wrap">
       <div class="sec-head">
@@ -4695,7 +4831,7 @@ body.is-tab .sec-sep{display:none}
         </article>
 
       </div>
-      <div class="feed-more" id="feedMoreWrap"><button class="feed-more__btn" type="button" id="feedMore">전체 50개 릴스 모아보기 <span aria-hidden="true">→</span><span id="feedMoreCount"></span></button></div>
+      <div class="feed-more" id="feedMoreWrap"><button class="feed-more__btn" type="button" id="feedMore">전체 릴스 보기 <span aria-hidden="true">→</span><span id="feedMoreCount"></span></button></div>
       <div class="feed-empty" id="feedEmpty" hidden>이 필터에 해당하는 곳이 아직 없습니다 — 다른 분류를 골라 보세요.</div>
     </div>
   </section>
@@ -4703,7 +4839,6 @@ body.is-tab .sec-sep{display:none}
   <!-- ================= TOOLS ================= -->
 
   <!-- ================= OFFICIAL LANDMARKS ================= -->
-  <div class="sec-sep" aria-hidden="true"><span>02</span></div>
   <section class="section section--landmarks" id="landmarks">
     <div class="wrap">
       <div class="sec-head">
@@ -5168,12 +5303,71 @@ body.is-tab .sec-sep{display:none}
           </div>
         </article>
       </div>
+            <div class="lm-more" id="lmMoreWrap"><button class="lm-more__btn" type="button" id="lmMore">전체 관광지 보기 <span aria-hidden="true">→</span></button></div>
       <div class="feed-empty" id="lmEmpty" hidden>이 필터에 맞는 관광지가 없습니다 — 다른 분류를 골라 보세요.</div>
       <p class="lm-credit">카드 이미지는 AI로 만든 편집용 사진이라 실제 장소 사진이 아닙니다. 운영시간과 가격은 각 운영 기관 페이지에서 가져왔고, 공식 링크에서 실제 장소를 볼 수 있습니다.</p>
     </div>
   </section>
 
-  <div class="sec-sep" aria-hidden="true"><span>03</span></div>
+    <!-- ================= 지방 교통 · 버스/기차 ================= -->
+  <section class="section section--intercity" id="intercity">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-head__eyebrow">지방 교통 · 버스/기차</p>
+          <h2 class="sec-title">지방 교통,<br>버스 &amp; 기차.</h2>
+          <p class="sec-ko" lang="ko">서울 → 부산 · 강릉 · 전주 · 순천 · 제주</p>
+          <p class="sec-sub">출발지와 도착지를 고르면 실제로 다니는 교통수단, 타는 역·터미널, 운영사 시간표에서 확인한 소요시간, 그리고 외국인 카드로 예약되는 공식 예매 링크를 보여 줍니다.</p>
+        </div>
+        <div class="verify-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>소요시간은 운영사 시간표를 2026년 12월 11일에 확인한 값입니다. 계절·열차·요일에 따라 달라지고, 실시간 좌석과 오늘 출발편은 예매 버튼이 여는 공식 사이트에서만 확인됩니다.</span>
+        </div>
+      </div>
+
+      <div class="ic-grid">
+        <div class="ic-map">
+          <div id="icMap" class="ic-map__canvas" role="application" aria-label="한국 주요 역·공항 지도"></div>
+        </div>
+        <div class="ic-panel">
+          <div class="ic-form">
+            <div class="ic-field">
+              <label for="icFrom">출발</label>
+              <select id="icFrom">
+                <option value="seoul">서울 · 서울역/용산역</option>
+                <option value="busan">부산 · 부산역</option>
+                <option value="gangneung">강릉 · 강릉역</option>
+                <option value="jeonju">전주 · 전주역</option>
+                <option value="suncheon">순천 · 순천역</option>
+                <option value="jeju">제주 · 제주공항</option>
+              </select>
+            </div>
+            <button class="ic-swap" type="button" id="icSwap" aria-label="출발·도착 바꾸기">⇄</button>
+            <div class="ic-field">
+              <label for="icTo">도착</label>
+              <select id="icTo">
+                <option value="seoul">서울 · 서울역/용산역</option>
+                <option value="busan">부산 · 부산역</option>
+                <option value="gangneung">강릉 · 강릉역</option>
+                <option value="jeonju">전주 · 전주역</option>
+                <option value="suncheon">순천 · 순천역</option>
+                <option value="jeju">제주 · 제주공항</option>
+              </select>
+            </div>
+          </div>
+          <div class="ic-res" id="icRes" aria-live="polite"></div>
+          <ul class="ic-hubs">
+            <li><b>기차</b><span>코레일 글로벌(영문) · 서울역 · 용산역</span></li>
+            <li><b>고속버스</b><span>TxBus(티머니) · 서울경부고속버스터미널(센트럴시티)</span></li>
+            <li><b>시외버스</b><span>버스타고 · 같은 터미널, 지방 노선</span></li>
+            <li><b>제주 항공편</b><span>김포(GMP) → 제주(CJU), 약 1시간 10분</span></li>
+          </ul>
+          <p class="ic-note">공식 운영사만 연결합니다 — 코레일, TxBus(티머니), 버스타고, 항공사. 여기서 자동으로 예약되거나 화면이 저절로 넘어가지 않으며, 모든 버튼은 운영사 사이트를 새 탭으로 엽니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--map" id="map">
     <div class="wrap">
       <div class="sec-head">
@@ -5228,7 +5422,6 @@ body.is-tab .sec-sep{display:none}
 {"id":"p51","kind":"reel","cat":"food","area":"jongno","title":"광장시장","ko":"Gwangjang Market — the food alley in one lap","addr":"서울 종로구 창경궁로 88","lat":37.5700967,"lng":126.9998283,"play":{"t":"yt","id":"fyRXDFBixsk"}}]</script>
   <script type="application/json" id="mapLabels-ko">{"copy": "주소 복사", "copied": "복사됨", "naver": "네이버 지도", "google": "구글 지도", "play": "영상 보기", "route": "경로·요금", "pin": "지도에서 보기"}</script>
 
-  <div class="sec-sep" aria-hidden="true"><span>04</span></div>
   <section class="section section--tools" id="tools">
     <div class="wrap">
       <div class="sec-head">
@@ -5720,7 +5913,6 @@ body.is-tab .sec-sep{display:none}
 
 
   <!-- ================= CAUTIONS ================= -->
-  <div class="sec-sep" aria-hidden="true"><span>05</span></div>
   <section class="section section--caution" id="caution">
     <div class="wrap">
       <div class="sec-head">
@@ -5778,7 +5970,6 @@ body.is-tab .sec-sep{display:none}
   </section>
 
   <!-- ================= KOREAN BASICS ================= -->
-  <div class="sec-sep" aria-hidden="true"><span>06</span></div>
   <section class="section section--basics" id="basics">
     <div class="wrap">
       <div class="sec-head">
@@ -5799,7 +5990,6 @@ body.is-tab .sec-sep{display:none}
   </section>
 
   <!-- ================= CONTACT ================= -->
-  <div class="sec-sep" aria-hidden="true"><span>07</span></div>
   <section class="section section--contact" id="contact">
     <div class="wrap">
       <div class="sec-head">
@@ -5867,7 +6057,6 @@ body.is-tab .sec-sep{display:none}
   </section>
 
   <!-- ================= CREATORS ================= -->
-  <div class="sec-sep" aria-hidden="true"><span>08</span></div>
   <section class="section" id="creators">
     <div class="wrap creators">
       <div class="creator-copy">
@@ -5988,7 +6177,7 @@ body.is-tab .sec-sep{display:none}
       <p class="foot__legal-nav"><a href="#affiliate">제휴 고지</a> · <a href="#privacy">개인정보 처리방침</a> · <a href="#disclaimer">면책</a> · <a href="#contact">정정·삭제 요청</a></p>
       <p id="affiliate"><b>제휴 고지.</b> 이 사이트의 일부 외부 링크는 저희 제휴 ID가 붙은 제휴 링크입니다 — <b>Airalo</b>(eSIM)·<b>Klook</b>(투어·티켓)·<b>Welcome Pickups</b>(공항 픽업)·<b>Yesim</b>(eSIM)·<b>Tiqets</b>(관광지 입장권)·<b>KKday</b>(투어·공항 이동)·<b>Creatrip</b>(K뷰티·한복 체험)·<b>Radical Storage</b>(짐 보관). 이 링크로 예약하거나 구매하시면 이용자에게 추가 비용 없이 저희가 수수료를 받을 수 있습니다. <b>Agoda·올리브영 글로벌</b> 링크는 제휴가 아닌 일반 링크로, 현재 수수료가 발생하지 않습니다. 노출 자리를 사는 광고는 없고, 수수료가 카드에 적힌 내용을 바꾸지 않습니다. 카드마다 출처와 확인한 날짜를 적어 두었습니다.</p>
       <p id="disclaimer"><b>면책.</b> 요금·환율·영업시간·입장 규칙·행사 일정·팝업 기간은 각 카드에 적힌 출처와 공식 공지에서 확인한 참고 정보이고, 예고 없이 바뀝니다. 방문·예약·결제 전에 공식 채널에서 다시 확인하세요. 택시비 계산기는 2026년 서울시 공식 요율(주간, 심야 +20%·+40%, 공항 통행료)을 적용하지만 실제 요금은 교통 상황·경로·할증에 따라 달라집니다. 릴스와 쇼츠는 크리에이터가 공개한 원본을 출처와 함께 재생하며, 영상을 다시 올리지 않습니다. 이 사이트의 내용은 법률·의료·금융·출입국 자문이 아닙니다.</p>
-      <p id="privacy"><b>개인정보 처리방침.</b> 코리아나우는 회원가입·로그인·뉴스레터가 없고, 읽는 데 이름·이메일·위치를 요구하지 않습니다. 저희가 직접 쓰는 도구는 쿠키 없는 방문 카운터 GoatCounter 하나뿐입니다 — 쿠키를 심지 않고 브라우저나 로컬 저장소에 아무것도 남기지 않으며, 방문자를 식별하지 않고 다른 사이트로 따라가지도 않습니다. 기록되는 것은 페이지뷰 수와 유입 경로, 대략적인 국가, 브라우저·화면 크기 정도의 집계값뿐이고, 저희가 보는 것은 숫자이지 사람이 아닙니다. 페이지는 GitHub Pages가 제공하는 정적 파일이라 일반 웹서버 접속 기록이 남지만, 저희가 그걸로 방문자 프로필을 만들 수는 없습니다. 다만 제휴와 관련해 두 가지는 페이지에 닿습니다 — Airalo 프로그램 확인용으로 저희 파트너 네트워크(Travelpayouts, tp-em.com)의 스크립트가 모든 페이지에서 불러와지고 저희 ID를 달고 있으며, Airalo·Klook·Welcome Pickups·Yesim·Tiqets·KKday·Creatrip·Radical Storage 링크를 누르면 저희 제휴 ID가 붙은 채 해당 파트너로 이동해 그 파트너가 예약 귀속용 쿠키를 심을 수 있습니다. 저희가 보는 것은 파트너 대시보드의 클릭·수수료 기록이고, 누구인지는 보이지 않습니다. 저희에게 정보를 줄 수 있는 곳은 문의/요청 폼(Google Form) 하나뿐이고, 거기에 적은 내용은 Google Forms를 거쳐 저희 메일함으로 오며 답변·정정·삭제 요청 처리에만 씁니다. 여기서 여는 인스타그램·유튜브·파트너 페이지는 각자의 개인정보 정책을 따르는 별개 서비스이고, 임베드 플레이어는 해당 도메인에서 불러옵니다.</p>
+      <p id="privacy"><b>개인정보 처리방침.</b> 코리아나우는 회원가입·로그인·뉴스레터가 없고, 읽는 데 이름·이메일·위치를 요구하지 않습니다. 저희가 직접 쓰는 도구는 쿠키 없는 방문 카운터 GoatCounter 하나뿐입니다 — 쿠키를 심지 않고 브라우저나 로컬 저장소에 아무것도 남기지 않으며, 방문자를 식별하지 않고 다른 사이트로 따라가지도 않습니다. 기록되는 것은 페이지뷰 수와 유입 경로, 대략적인 국가, 브라우저·화면 크기 정도의 집계값뿐이고, 저희가 보는 것은 숫자이지 사람이 아닙니다. 페이지는 GitHub Pages가 제공하는 정적 파일이라 일반 웹서버 접속 기록이 남지만, 저희가 그걸로 방문자 프로필을 만들 수는 없습니다. 제휴와 관련해 페이지에 닿는 것은 한 가지입니다. 광고·제휴 스크립트가 스스로 불러와지지 않고, 화면이 저절로 쇼핑 사이트로 넘어가지 않으며, 하단에 배너가 뜨지도 않습니다. 다만 Airalo·Klook·Welcome Pickups·Yesim·Tiqets·KKday·Creatrip·Radical Storage 링크를 누르면 저희 제휴 ID가 붙은 채 해당 파트너로 이동해 그 파트너가 예약 귀속용 쿠키를 심을 수 있습니다. 저희가 보는 것은 파트너 대시보드의 클릭·수수료 기록이고, 누구인지는 보이지 않습니다. 저희에게 정보를 줄 수 있는 곳은 문의/요청 폼(Google Form) 하나뿐이고, 거기에 적은 내용은 Google Forms를 거쳐 저희 메일함으로 오며 답변·정정·삭제 요청 처리에만 씁니다. 여기서 여는 인스타그램·유튜브·파트너 페이지는 각자의 개인정보 정책을 따르는 별개 서비스이고, 임베드 플레이어는 해당 도메인에서 불러옵니다.</p>
       <p>네이버, 구글, 넷플릭스, 샤넬, 올리브영, 무신사, HYBE 및 여기 적힌 어떤 브랜드·시설과도 <b>제휴 관계가 없습니다.</b> 브랜드 이름은 장소를 설명하기 위해서만 씁니다. 릴스·사진·요금·장소 정보의 정정이나 삭제를 원하시면 문의/요청 폼으로 알려 주세요. 확인 후 바로 고치거나 내리겠습니다.</p>
     </div>
   </div>
@@ -6915,21 +7104,41 @@ body.is-tab .sec-sep{display:none}
   var lmEmptyEl = $('#lmEmpty');
   var lmMode = 'all';
   var lmFreeOnly = false;
+  var lmMoreWrap = document.getElementById('lmMoreWrap');
+  var lmMoreBtn = document.getElementById('lmMore');
+  function syncLmMore() { if (lmMoreWrap) lmMoreWrap.hidden = document.body.classList.contains('is-tab'); }
+  if (lmMoreBtn) lmMoreBtn.addEventListener('click', function () {
+    if (typeof window.__seoulnowSetView === 'function') window.__seoulnowSetView('landmarks', true);
+    else location.hash = 'landmarks';
+  });
+  var LM_HOME = 12;
+  function lmHomeLimit() {
+    if (document.body.classList.contains('is-tab')) return lmCards.length;
+    return window.matchMedia('(max-width:699px)').matches ? 6 : LM_HOME;
+  }
   function renderLandmarks() {
-    var shown = 0;
+    var shown = 0, limit = lmHomeLimit();
     lmCards.forEach(function (card) {
       var okCat = lmMode === 'all' || card.getAttribute('data-lm-cat') === lmMode;
       var okFree = !lmFreeOnly || card.getAttribute('data-lm-free') === '1';
-      var show = okCat && okFree;
+      var show = okCat && okFree && shown < limit;
       card.hidden = !show;
       if (show) shown++;
     });
+    var all = lmCards.filter(function (c) {
+      var okCat = lmMode === 'all' || c.getAttribute('data-lm-cat') === lmMode;
+      var okFree = !lmFreeOnly || c.getAttribute('data-lm-free') === '1';
+      return okCat && okFree;
+    }).length;
+    if (lmMoreWrap) lmMoreWrap.hidden = document.body.classList.contains('is-tab') || shown >= all;
     lmBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lm-filter') === lmMode));
     });
     lmFreeBtn.setAttribute('aria-pressed', String(lmFreeOnly));
     lmCountEl.textContent = String(shown);
     lmEmptyEl.hidden = shown !== 0;
+    if (typeof syncLmMore === 'function') syncLmMore();
+    window.__knLmRender = renderLandmarks;
   }
   if (lmBtns.length) {
     lmBtns.forEach(function (b) {
@@ -7787,7 +7996,7 @@ body.is-tab .sec-sep{display:none}
   }
 
   /* -------- single-tab view: the nav shows one section at a time -------- */
-  var TABS = ['feed','landmarks','map','tools','caution','basics','contact','creators'];
+  var TABS = ['feed','landmarks','intercity','map','tools','caution','basics','contact','creators'];
   var tabBar = $('#tabBar');
   function currentTab() { var h = (location.hash || '').replace(/^#/, ''); return TABS.indexOf(h) > -1 ? h : null; }
   function applyView() {
@@ -7967,6 +8176,7 @@ body.is-tab .sec-sep{display:none}
     <div class="qnav-sheet__g">
       <a href="#feed">실시간 핫플</a>
       <a href="#landmarks">대표 관광지</a>
+      <a href="#intercity">지방 교통</a>
       <a href="#map">지도</a>
       <a href="#tools">여행 편리도구</a>
       <a href="#caution">주의사항</a>
@@ -8140,6 +8350,7 @@ body.is-tab .sec-sep{display:none}
   function loadLeaflet() {
     var host = document.getElementById('seoulMap');
     if (!host) return;
+    if (window.__knLeaflet) { window.__knLeaflet(initMap); return; }
     var css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
@@ -8532,7 +8743,7 @@ body.is-tab .sec-sep{display:none}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncArrows, syncArrows);
 
   /* ---------- B. scrollspy ---------- */
-  var SECTIONS = ['feed', 'landmarks', 'map', 'tools', 'caution', 'basics', 'contact', 'creators'];
+  var SECTIONS = ['feed', 'landmarks', 'intercity', 'map', 'tools', 'caution', 'basics', 'contact', 'creators'];
   var activeId = null;
   function navLinks() { return $$('.head .nav a, .mnav__strip a, .tabbar__links a'); }
   function markActive(id) {
@@ -8742,6 +8953,7 @@ body.is-tab .sec-sep{display:none}
     if (now === lastTab) return;
     lastTab = now;
     if (window.__knFeed && window.__knFeed.apply) window.__knFeed.apply();
+    if (window.__knLmRender) window.__knLmRender();
     setTimeout(syncArrows, 60);
   }
   new MutationObserver(syncFeed).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -8759,5 +8971,259 @@ body.is-tab .sec-sep{display:none}
   spy();
 })();
 </script>
+
+<script>
+/* ===== v13.2: compact Korea map + intercity tab (bus & train) ===== */
+(function () {
+  'use strict';
+  var KO = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase() === 'ko';
+  var T = KO ? {
+    timeUnknown: '시간표는 예매처에서',
+    train: '기차', bus: '버스', air: '항공',
+    railBook: '코레일 글로벌 — 영문 예매',
+    busBook: 'TxBus — 고속버스 예매',
+    busLocalBook: '버스타고 — 시외버스 예매',
+    noData: '이 구간은 저희가 확인한 소요시간이 아직 없습니다. 아래 공식 예매처에서 오늘 시간표를 바로 조회하세요.',
+    toBooking: '실시간 시간표·좌석은 예매처에서 확인',
+    checked: '소요시간 출처 — 각 운영사 시간표, 2026-12-11 확인'
+  } : {
+    timeUnknown: 'Timetable on the booking site',
+    train: 'Train', bus: 'Bus', air: 'Flight',
+    railBook: 'Korail Global — book in English',
+    busBook: 'TxBus — express bus',
+    busLocalBook: 'Bustago — intercity bus',
+    noData: 'We have not checked a travel time for this pair yet. Open the official booking site below for today\u2019s timetable.',
+    toBooking: 'Live timetable and seats are on the booking site',
+    checked: 'Travel times from the operators\u2019 timetables, checked 11 Dec 2026'
+  };
+
+  /* ---------- one Leaflet loader, shared with the map tab ---------- */
+  var cbs = [], state = 0;
+  function flush() { state = 2; var f = cbs.splice(0); f.forEach(function (fn) { try { fn(); } catch (e) {} }); }
+  function ensureL(cb) {
+    if (window.L) { try { cb(); } catch (e) {} return; }
+    cbs.push(cb);
+    if (state === 1) return;
+    state = 1;
+    if (!document.querySelector('link[data-knleaflet]')) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      css.setAttribute('data-knleaflet', '1');
+      document.head.appendChild(css);
+    }
+    if (document.querySelector('script[src*="leaflet"]')) {
+      var tries = 0;
+      var t = setInterval(function () {
+        tries++;
+        if (window.L) { clearInterval(t); flush(); }
+        else if (tries > 100) { clearInterval(t); }
+      }, 120);
+      return;
+    }
+    var js = document.createElement('script');
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.onload = flush; js.onerror = flush;
+    document.head.appendChild(js);
+  }
+  window.__knLeaflet = ensureL;
+
+  function tiles(m) {
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(m);
+  }
+
+  /* ---------- (1) compact map of the whole country, no pins ---------- */
+  var miniHost = document.getElementById('krMapMini');
+  if (miniHost) {
+    ensureL(function () {
+      if (miniHost.__done || !window.L) return;
+      miniHost.__done = true;
+      var m = window.L.map(miniHost, {
+        zoomControl: false, attributionControl: true, scrollWheelZoom: false,
+        dragging: false, doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false
+      });
+      tiles(m);
+      m.fitBounds([[33.2, 125.8], [38.6, 129.6]], { padding: [2, 2] });
+      window.__knMiniMap = m;
+    });
+  }
+
+  /* ---------- (1) intercity: hubs, pins, routes ---------- */
+  var HUBS = {
+    seoul:     { lat: 37.5547, lng: 126.9707, color: '#1E3A5F', en: 'Seoul Station', ko: '서울역', sub: { en: 'KTX from Seoul Station · Honam-line KTX from Yongsan', ko: '경부선 KTX 서울역 · 호남선 KTX 용산역' } },
+    busan:     { lat: 35.1151, lng: 129.0413, color: '#7FB3A7', en: 'Busan Station', ko: '부산역', sub: { en: 'KTX · SRT · express bus', ko: 'KTX · SRT · 고속버스' } },
+    gangneung: { lat: 37.7654, lng: 128.8995, color: '#7FB3A7', en: 'Gangneung Station', ko: '강릉역', sub: { en: 'KTX-Eum · express bus', ko: 'KTX-이음 · 고속버스' } },
+    jeonju:    { lat: 35.8497, lng: 127.1622, color: '#7FB3A7', en: 'Jeonju Station', ko: '전주역', sub: { en: 'KTX from Yongsan · intercity bus', ko: '용산발 KTX · 시외버스' } },
+    suncheon:  { lat: 34.9447, lng: 127.5033, color: '#7FB3A7', en: 'Suncheon Station', ko: '순천역', sub: { en: 'KTX from Yongsan · intercity bus', ko: '용산발 KTX · 시외버스' } },
+    jeju:      { lat: 33.5104, lng: 126.4914, color: '#C9A46B', en: 'Jeju International Airport', ko: '제주국제공항', sub: { en: 'Flights from Gimpo (GMP)', ko: '김포공항에서 항공편' } }
+  };
+
+  var BOOK = {
+    rail: { href: 'https://www.korail.com/global', en: 'Korail Global \u2014 book in English', ko: '코레일 글로벌 — 영문·외국인 예매' },
+    bus: { href: 'https://txbuse.t-money.co.kr/', en: 'TxBus \u2014 express bus', ko: 'TxBus — 고속버스 예매' },
+    busLocal: { href: 'https://www.bustago.or.kr/', en: 'Bustago \u2014 intercity bus', ko: '버스타고 — 시외버스 예매' },
+    jejuair: { href: 'https://www.jejuair.net/', en: 'Jeju Air', ko: '제주항공' },
+    koreanair: { href: 'https://www.koreanair.com/', en: 'Korean Air', ko: '대한항공' }
+  };
+
+  function opt(key, mode, time, from, to, links, note) {
+    return { key: key, mode: mode, time: time, from: from, to: to, links: links, note: note };
+  }
+  var EN_S = 'Seoul Station', EN_Y = 'Yongsan Station', EN_B = 'Busan Station', EN_G = 'Gangneung Station',
+      EN_J = 'Jeonju Station', EN_SU = 'Suncheon Station';
+  var KO_S = '서울역', KO_Y = '용산역', KO_B = '부산역', KO_G = '강릉역', KO_J = '전주역', KO_SU = '순천역';
+
+  function rail(a, b, time, note) {
+    return opt('rail', 'train', time, a, b, [BOOK.rail], note);
+  }
+  function expressBus(from, to) {
+    return opt('bus', 'bus', '', from, to, [BOOK.bus], '');
+  }
+  function localBus(from, to) {
+    return opt('busl', 'bus', '', from, to, [BOOK.busLocal], '');
+  }
+
+  /* times: operators' timetables, checked 11 Dec 2026 (fastest – slowest typical) */
+  var RT = {
+    'busan|seoul': [
+      rail(EN_S, EN_B, '2 h 15 \u2013 3 h'),
+      expressBus('Seoul Express Bus Terminal (Central City)', 'Busan Central Bus Terminal')
+    ],
+    'gangneung|seoul': [
+      rail(EN_S, EN_G, '1 h 51 \u2013 2 h 11', 'KTX-Eum'),
+      expressBus('Seoul Express Bus Terminal', 'Gangneung Intercity Bus Terminal')
+    ],
+    'jeonju|seoul': [
+      rail(EN_Y, EN_J, '1 h 26 \u2013 1 h 48'),
+      localBus('Seoul Central City (Express Bus Terminal)', 'Jeonju Intercity Bus Terminal')
+    ],
+    'seoul|suncheon': [
+      rail(EN_Y, EN_SU, '2 h 26 \u2013 2 h 48'),
+      localBus('Seoul Central City', 'Suncheon Intercity Bus Terminal')
+    ],
+    'jeju|seoul': [
+      opt('air', 'air', '1 h 10', 'Gimpo International Airport (GMP)', 'Jeju International Airport (CJU)', [BOOK.jejuair, BOOK.koreanair], '')
+    ]
+  };
+  var RT_KO = {
+    'busan|seoul': [
+      rail(KO_S, KO_B, '2시간 15분 \u2013 3시간'),
+      expressBus('서울경부고속버스터미널(센트럴시티)', '부산종합버스터미널')
+    ],
+    'gangneung|seoul': [
+      rail(KO_S, KO_G, '1시간 51분 \u2013 2시간 11분', 'KTX-이음'),
+      expressBus('서울경부고속버스터미널', '강릉시외버스터미널')
+    ],
+    'jeonju|seoul': [
+      rail(KO_Y, KO_J, '1시간 26분 \u2013 1시간 48분'),
+      localBus('서울 센트럴시티(경부터미널)', '전주시외버스터미널')
+    ],
+    'seoul|suncheon': [
+      rail(KO_Y, KO_SU, '2시간 26분 \u2013 2시간 48분'),
+      localBus('서울 센트럴시티', '순천시외버스터미널')
+    ],
+    'jeju|seoul': [
+      opt('air', 'air', '1시간 10분', '김포국제공항(GMP)', '제주국제공항(CJU)', [BOOK.jejuair, BOOK.koreanair], '')
+    ]
+  };
+
+  var icHost = document.getElementById('icMap');
+  if (icHost) {
+    ensureL(function () {
+      if (icHost.__done || !window.L) return;
+      icHost.__done = true;
+      var m = window.L.map(icHost, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      tiles(m);
+      var pts = [];
+      Object.keys(HUBS).forEach(function (k) {
+        var h = HUBS[k];
+        pts.push([h.lat, h.lng]);
+        window.L.circleMarker([h.lat, h.lng], {
+          radius: 8, weight: 2, color: '#1E3A5F', fillColor: h.color, fillOpacity: 0.95
+        }).addTo(m).bindPopup('<b>' + (KO ? h.ko : h.en) + '</b><br>' + (KO ? h.sub.ko : h.sub.en));
+      });
+      m.fitBounds(pts, { padding: [30, 30] });
+      window.__knIcMap = m;
+    });
+  }
+
+  var fromSel = document.getElementById('icFrom');
+  var toSel = document.getElementById('icTo');
+  var resEl = document.getElementById('icRes');
+  var swapBtn = document.getElementById('icSwap');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function cardHtml(o) {
+    var modeCls = o.mode === 'air' ? ' ic-mode--air' : (o.mode === 'bus' ? ' ic-mode--bus' : '');
+    var modeLabel = o.mode === 'air' ? T.air : (o.mode === 'bus' ? T.bus : T.train);
+    var time = o.time ? o.time : T.timeUnknown;
+    var links = (o.links || []).map(function (b) {
+      return '<a class="ic-go" href="' + b.href + '" target="_blank" rel="noopener">' + esc(KO ? b.ko : b.en) + ' \u2197</a>';
+    }).join('');
+    return '<div class="ic-card">'
+      + '<div class="ic-card__h"><span class="ic-mode' + modeCls + '">' + modeLabel + '</span><span class="ic-time">' + esc(time) + '</span></div>'
+      + '<p class="ic-route"><b>' + esc(o.from) + '</b> \u2192 <b>' + esc(o.to) + '</b></p>'
+      + (links ? '<div class="ic-links">' + links + '</div>' : '')
+      + '</div>';
+  }
+
+  function render() {
+    if (!fromSel || !toSel || !resEl) return;
+    var a = fromSel.value, b = toSel.value;
+    resEl.innerHTML = '';
+    if (!a || !b || a === b) {
+      resEl.innerHTML = '<p class="ic-empty">' + (KO ? '출발지와 도착지를 서로 다르게 골라 주세요.' : 'Pick two different places.') + '</p>';
+      return;
+    }
+    var key = [a, b].sort().join('|');
+    var list = (KO ? RT_KO : RT)[key];
+    if (!list) {
+      var links = '<div class="ic-links"><a class="ic-go" href="' + BOOK.rail.href + '" target="_blank" rel="noopener">' + esc(KO ? BOOK.rail.ko : BOOK.rail.en) + ' \u2197</a>'
+        + '<a class="ic-go" href="' + BOOK.bus.href + '" target="_blank" rel="noopener">' + esc(KO ? BOOK.bus.ko : BOOK.bus.en) + ' \u2197</a>'
+        + '<a class="ic-go" href="' + BOOK.busLocal.href + '" target="_blank" rel="noopener">' + esc(KO ? BOOK.busLocal.ko : BOOK.busLocal.en) + ' \u2197</a></div>';
+      resEl.innerHTML = '<p class="ic-empty">' + T.noData + '</p>' + links;
+      return;
+    }
+    var reverse = a !== 'seoul' && b === 'seoul';
+    var html = list.map(function (o) {
+      if (!reverse) return cardHtml(o);
+      return cardHtml({ key: o.key, mode: o.mode, time: o.time, from: o.to, to: o.from, links: o.links });
+    }).join('');
+    resEl.innerHTML = html + '<p class="ic-note">' + T.checked + '. ' + T.toBooking + '.</p>';
+  }
+
+  if (fromSel && toSel && resEl) {
+    var pairs = [['seoul', 'busan'], ['seoul', 'gangneung'], ['seoul', 'jeonju'], ['seoul', 'suncheon'], ['seoul', 'jeju']];
+    fromSel.value = 'seoul';
+    toSel.value = 'busan';
+    fromSel.addEventListener('change', render);
+    toSel.addEventListener('change', render);
+    if (swapBtn) {
+      swapBtn.addEventListener('click', function () {
+        var a = fromSel.value; fromSel.value = toSel.value; toSel.value = a; render();
+      });
+    }
+    render();
+  }
+
+  /* keep both maps the right size when the intercity tab is opened */
+  function fixMaps() {
+    setTimeout(function () {
+      if (window.__knIcMap) window.__knIcMap.invalidateSize();
+      if (window.__knMiniMap) window.__knMiniMap.invalidateSize();
+    }, 200);
+  }
+  window.addEventListener('hashchange', fixMaps);
+  window.addEventListener('resize', function () { setTimeout(fixMaps, 120); });
+  try {
+    new MutationObserver(function () { if (document.body.classList.contains('is-tab')) fixMaps(); })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
