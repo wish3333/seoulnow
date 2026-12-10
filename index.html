@@ -7981,7 +7981,7 @@ body:not(.is-tab) #feedMoreCount{display:none}
           <span>Tap the Korean for full screen</span>
         </div>
       </div>
-      <div class="ct-lead ct-lead--sm"><h3>Six situations, the lines you actually say</h3><p>Six situations — greeting, restaurant, shopping, hotel desk, public transport, sightseeing. Each line comes with how it sounds and what it means, and one tap shows it big enough to hand over.</p></div>
+      <div class="ct-lead ct-lead--sm"><h3>Six situations, the lines you actually say</h3><p>The Korean is what the other person reads. Tap it to show the card full screen, or copy it into a message.</p></div>
       <div class="v14-phrasetabs" role="group" aria-label="Six situations, the lines you actually say"><button type="button" data-phrasecat="greeting" aria-pressed="true">Greeting</button><button type="button" data-phrasecat="restaurant" aria-pressed="false">Restaurant</button><button type="button" data-phrasecat="shopping" aria-pressed="false">Shopping</button><button type="button" data-phrasecat="hotel" aria-pressed="false">Hotel</button><button type="button" data-phrasecat="transit" aria-pressed="false">Transit</button><button type="button" data-phrasecat="sight" aria-pressed="false">Sightseeing</button></div>
       <div class="v14-phrases" id="v14Phrases"><div class="v14-phrase" data-phrasecat="greeting">
   <button type="button" class="v14-phrase__ko" data-phrase="안녕하세요" data-ro="an-nyeong-ha-se-yo" data-en="Hello — works morning to night" lang="ko">안녕하세요</button>
@@ -11471,7 +11471,7 @@ body:not(.is-tab) #feedMoreCount{display:none}
   /* ================= 2. day planner ================= */
   var HOT = (jparse('mapData-' + LANG, []) || []).filter(function (p) { return p.kind === 'reel'; }).map(function (p) {
     return {
-      id: 'h' + p.id, name: p.title, alt: p.ko || '', sub: (LANG === 'ko' ? (p.ko || p.addr) : p.addr) || '',
+      id: 'h' + p.id, name: p.title, alt: p.ko || '', sub: p.addr || '',
       lat: p.lat, lng: p.lng, kind: 'hot', closed: []
     };
   });
@@ -11715,7 +11715,6 @@ body:not(.is-tab) #feedMoreCount{display:none}
       + '<div class="v14-kpis">' + kpis + '</div>'
       + '<ol class="v14-legs">' + legHtml + '</ol>'
       + '<p class="v14-tipbox">' + esc(flowNote) + '</p>'
-      + '<p class="v14-disclaim">' + esc(T.pl.disclaim) + '</p>'
       + '</div>';
   }
   var goBtn = $('#v14Go');
