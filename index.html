@@ -1932,7 +1932,7 @@ body.is-tab #landmarks .lmx-teaser{display:none!important}
 #landmarks .v14-lmmore .v14-lmall:hover{background:var(--indigo);color:#FBF9F3}
 
 /* ---------- the landmark dialog ---------- */
-dialog.lm-modal{border:0;padding:0;border-radius:20px;background:var(--hanji);color:var(--ink);
+dialog.lm-modal{position:fixed;inset:0;border:0;padding:0;border-radius:20px;background:var(--hanji);color:var(--ink);
   width:min(960px,94vw);max-height:calc(100dvh - 32px);overflow:hidden;margin:auto;
   box-shadow:0 60px 120px -40px rgba(12,24,40,.8)}
 dialog.lm-modal::backdrop{background:rgba(24,40,60,.55);backdrop-filter:blur(4px)}
@@ -1948,18 +1948,18 @@ dialog.lm-modal[open]{display:block}
 .lmx__x:focus{outline:none}
 .lmx__x:focus-visible{outline:2px solid var(--celadon-tint);outline-offset:2px}
 .lmx__btn:focus-visible,a.lmx__off:focus-visible{outline:2px solid var(--celadon-tint);outline-offset:2px}
-.lmx__scroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.lmx__scroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .lmx__cols{display:grid;gap:16px;padding:14px}
 @media(min-width:800px){.lmx__cols{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:22px;padding:18px;
   align-items:start;max-height:none}}
 .lmx__fig{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--hanji-3)}
 .lmx__fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 @media(min-width:800px){.lmx__fig{position:sticky;top:0}}
-.lmx__fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;
-  background:linear-gradient(180deg,transparent,rgba(10,18,28,.62));text-align:right}
-.lmx__fig figcaption a,.lmx__fig figcaption span{font-size:9.5px;color:rgba(255,255,255,.94);
-  text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.lmx__fig figcaption a:hover{text-decoration:underline}
+.lmx__fig figcaption{position:absolute;right:7px;bottom:7px;left:auto;padding:0;background:none;text-align:right;max-width:88%}
+.lmx__fig figcaption a,.lmx__fig figcaption span{display:inline-block;padding:3px 8px;border-radius:999px;
+  background:rgba(12,20,30,.62);color:#fff;font-size:9px;line-height:1.5;text-decoration:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.lmx__fig figcaption a:hover{background:rgba(12,20,30,.82);text-decoration:underline}
 .lmx__badges{display:flex;align-items:center;gap:7px;margin:0 0 7px;flex-wrap:wrap}
 .lmx__cat{border-radius:999px;padding:3px 10px;font-size:9.5px;font-weight:700;letter-spacing:.07em;
   text-transform:uppercase;color:#22303C;background:#EEF2F7;border:1px solid #DDE5EE;
