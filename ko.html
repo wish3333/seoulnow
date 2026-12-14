@@ -16,6 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wish3333.github.io/seoulnow/ko.html">
 <meta property="og:site_name" content="Korea Now">
+<meta name="korea-now-version" content="v14.8">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://wish3333.github.io/seoulnow/assets/hero-seongsu-popup.jpg">
 <meta property="og:image:alt" content="서울 성수동의 팝업 스토어 입구">
@@ -1981,6 +1982,127 @@ dialog.lm-modal[open]{display:block}
   .lmx__desc{font-size:12.8px}
   .lmx__fig img{aspect-ratio:4/3}
 }
+</style>
+<style>
+/* ===== Korea Now v14.8 · 2026-12-14 ===== */
+/* =====================================================================
+   v14.8 · 교통편 배지·지하철역·실시간 길찾기 / 여행도구 탭 / 내 주변 / 유용한 앱
+   ===================================================================== */
+
+/* ---------- 교통편 결과 배지 ---------- */
+.v14-tbadge{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:13px 16px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm)}
+.v14-tbadge__em{font-size:22px;line-height:1}
+.v14-tbadge__b{display:flex;flex-direction:column;gap:2px}
+.v14-tbadge__b b{font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+.v14-tbadge__b small{font-size:11.6px;color:var(--muted);letter-spacing:.01em}
+.v14-tbadge--local{border-left:4px solid var(--celadon);background:linear-gradient(180deg,#F3F9F6 0%,#FFFFFF 100%)}
+.v14-tbadge--local .v14-tbadge__b b{color:#2C6558}
+.v14-tbadge--inter{border-left:4px solid var(--indigo);background:linear-gradient(180deg,#F1F4F9 0%,#FFFFFF 100%)}
+.v14-tbadge--inter .v14-tbadge__b b{color:var(--indigo)}
+
+/* ---------- 가까운 지하철역 / 지역 내 이동 카드 ---------- */
+.v14-tcard--subway,.v14-tcard--local,.v14-tcard--live{border-left:3px solid var(--celadon-tint)}
+.v14-mode--sub{background:var(--celadon-tint);color:#2C6558;border:1px solid #CFE3DA}
+.v14-sub-from .v14-troute,.v14-sub-to .v14-troute{margin:4px 0}
+.v14-sub-to .v14-troute{padding-top:6px;border-top:1px dashed var(--line)}
+.v14-tcard--subway .v14-troute > span:first-child{display:inline-block;min-width:64px;color:var(--faint);font-size:11.6px;font-weight:600}
+.v14-tkm{font-family:var(--sans);font-size:11.6px;color:var(--faint);font-weight:500}
+.v14-tcard--local .v14-troute b{font-size:14.5px}
+
+/* ---------- 실시간 길찾기 버튼 ---------- */
+.v14-tlinks--big{gap:8px;flex-wrap:wrap}
+.v14-tlink{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 15px;border-radius:12px;
+  font-size:12.8px;font-weight:650;text-decoration:none;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
+  transition:transform .14s,box-shadow .14s,background .14s}
+.v14-tlink:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.v14-tlink--naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.v14-tlink--kakao{background:#FEE500;border-color:#F0D900;color:#3C1E1E}
+.v14-tlink--google{background:#1E3A5F;border-color:#1E3A5F;color:#FBF9F3}
+
+/* ---------- 여행 도구 탭 ---------- */
+.kn-ttabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.kn-ttabs .filter{background:#fff}
+.kn-tpanel[hidden]{display:none !important}
+.kn-tpanel{animation:knFade .22s ease}
+@keyframes knFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- 내 주변 ---------- */
+.nb{display:flex;flex-direction:column;gap:16px}
+.nb-title{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+.nb-lead{margin:0;color:var(--muted);font-size:13.4px;line-height:1.72;max-width:78ch}
+.nb-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nb-loc{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--indigo);
+  background:var(--indigo);color:#FBF9F3;font-size:13px;font-weight:650;cursor:pointer;font-family:inherit}
+.nb-loc[disabled]{opacity:.6;cursor:progress}
+.nb-search{display:flex;gap:8px;flex:1 1 320px;min-width:240px}
+.nb-search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:#fff;
+  font-family:inherit;font-size:13.2px;color:var(--ink)}
+.nb-search input:focus{outline:none;border-color:var(--celadon);box-shadow:0 0 0 3px rgba(61,122,110,.12)}
+.nb-go{padding:12px 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--gold-tint);
+  color:var(--gold-ink);font-family:inherit;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap}
+.nb-radius{display:flex;gap:10px;align-items:center;font-size:12.4px;color:var(--muted)}
+.nb-radius label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.nb-chips{display:flex;flex-wrap:wrap;gap:7px}
+.nb-chips .filter{padding:8px 13px;font-size:12.2px}
+.nb-chips .filter[aria-pressed="true"]{background:var(--celadon);border-color:var(--celadon);color:#FBF9F3}
+.nb-status{margin:0;font-size:12.6px;color:var(--muted);line-height:1.6}
+.nb-status--err{color:var(--terra-ink)}
+.nb-status--load{color:var(--gold-ink)}
+.nb-status--ok{color:#2C6558}
+.nb-alt{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.nb-alt__b{border:1px dashed var(--line-2);background:#fff;border-radius:999px;padding:5px 11px;font-size:11.6px;
+  color:var(--muted);cursor:pointer;font-family:inherit;max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-list{display:grid;gap:10px}
+@media(min-width:760px){.nb-list{grid-template-columns:1fr 1fr}}
+.nb-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.nb-card__h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.nb-card__h h4{margin:0;font-size:14.6px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.nb-cat{flex:none;font-size:10.8px;font-weight:650;color:var(--gold-ink);background:var(--gold-tint);
+  border-radius:999px;padding:3px 9px;letter-spacing:.02em}
+.nb-meta{margin:5px 0 0;font-size:12.2px;color:var(--faint)}
+.nb-hours{margin:6px 0 0;font-size:12.2px;color:var(--ink-2)}
+.nb-hours span{color:var(--faint);font-size:11.4px;margin-right:4px}
+.nb-tel{margin:4px 0 0;font-size:12.2px}
+.nb-tel a{color:var(--indigo-2);text-decoration:none}
+.nb-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.nb-link{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;font-size:11.8px;font-weight:650;
+  text-decoration:none;border:1px solid var(--line-2);background:#fff;color:var(--ink-2)}
+.nb-link--naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.nb-link--kakao{background:#FEE500;border-color:#F0D900;color:#3C1E1E}
+.nb-empty,.nb-note{margin:0;font-size:12.4px;line-height:1.75;color:var(--muted)}
+.nb-note{border-left:3px solid var(--gold-2);background:var(--gold-tint);border-radius:0 12px 12px 0;padding:12px 15px;color:var(--gold-ink)}
+.nb-note b{color:#6F5533}
+
+/* ---------- 유용한 앱 ---------- */
+.apps-head{margin:0 0 16px}
+.app-grid{display:grid;gap:12px}
+@media(min-width:760px){.app-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1180px){.app-grid{grid-template-columns:1fr 1fr 1fr}}
+.app-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 17px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:8px}
+.app-card__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.app-card__top h4{margin:0;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.app-card__top span{font-family:var(--sans);font-size:11px;color:var(--faint)}
+.app-tag{align-self:flex-start;font-size:10.8px;font-weight:650;color:var(--indigo);background:var(--indigo-tint);
+  border-radius:999px;padding:3px 9px;letter-spacing:.02em}
+.app-desc{margin:0;font-size:12.6px;line-height:1.7;color:var(--muted)}
+.app-st{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+.app-st a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:11.6px;font-weight:650;
+  text-decoration:none;border:1px solid var(--line-2);background:#fff;color:var(--ink-2)}
+.app-st a:hover{border-color:var(--celadon);color:#2C6558}
+.app-st b{font-weight:800}
+.apps-note{margin:14px 0 0;font-size:12px;line-height:1.7;color:var(--faint)}
+
+/* 지하철역 빠른 선택 (교통편 출발·도착 검색) */
+.v148-st span{font-weight:600}
+.v148-st small{color:var(--faint);font-size:11px}
+
+/* 내 주변 · 지도 앱 바로가기 */
+.nb-quick{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:11.8px;color:var(--faint)}
+.nb-quick:empty{display:none}
+.nb-quick > span{font-weight:600}
+
 </style>
 </head>
 <body>
@@ -21404,7 +21526,8 @@ dialog.lm-modal[open]{display:block}
       <!-- ROUTE & TAXI -->
       
 
-      <div class="tools">
+      <div class="kn-ttabs" role="tablist" aria-label="여행 도구"><button class="filter" type="button" role="tab" aria-selected="true" data-tt="tools" aria-controls="tt-tools">🧾 택스리펀 · 환율 · 번역</button><button class="filter" type="button" role="tab" aria-selected="false" data-tt="nearby" aria-controls="tt-nearby">📍 내 주변</button><button class="filter" type="button" role="tab" aria-selected="false" data-tt="apps" aria-controls="tt-apps">📱 유용한 앱</button></div>
+      <div class="tools kn-tpanel" id="tt-tools" data-ttpanel="tools" role="tabpanel">
         <!-- TAX -->
         <div class="tool">
           <p class="tool__eyebrow"><b>01</b> 택스리펀</p>
@@ -21517,7 +21640,7 @@ dialog.lm-modal[open]{display:block}
     </div>
 
       <!-- ============ Korea Now · 2026-12 추가: 환율 · 교통카드 · 짐보관 ============ -->
-      <div class="kn-grid">
+      <div class="kn-grid kn-tpanel" data-ttpanel="tools">
       <div class="tool">
           <p class="tool__eyebrow"><b>03</b> 번역 · 바로 보여주세요</p>
           <h3 class="tool__title">말하지 말고, 보여주세요.</h3>
@@ -21699,6 +21822,12 @@ dialog.lm-modal[open]{display:block}
         </div>
 
       </div>
+  
+    <div class="wrap">
+<div class="kn-tpanel" id="tt-nearby" role="tabpanel" data-ttpanel="nearby" hidden><div class="nb"><h3 class="nb-title">📍 내 주변에서 바로 찾기</h3><p class="nb-lead">지금 있는 곳, 또는 검색한 주소를 기준으로 800m~2km 안의 식당·카페·편의점·병원·약국·쇼핑을 실제 지도 데이터(OpenStreetMap)로 찾아 드립니다. 가입도 키도 필요 없고, 위치는 이 화면 안에서만 거리 계산에 쓰며 저장하지 않습니다.</p><div class="nb-controls"><button class="nb-loc" id="nbLoc" type="button">📍 내 위치 찾기</button><div class="nb-search"><input id="nbAddr" type="text" autocomplete="off" placeholder="주소·장소 검색 (예: 홍대입구역, 부산 서면)" aria-label="주소·장소 검색 (예: 홍대입구역, 부산 서면)"><button class="nb-go" id="nbGo" type="button">주변 검색</button></div><div class="nb-radius" role="group" aria-label="검색 반경"><label><input type="radio" name="nbRadius" value="500">500m</label><label><input type="radio" name="nbRadius" value="1000" checked>1km</label><label><input type="radio" name="nbRadius" value="2000">2km</label></div></div><div class="nb-chips" role="group" aria-label="검색 반경"><button class="filter" type="button" data-nbcat="all" aria-pressed="true">전체</button><button class="filter" type="button" data-nbcat="restaurant" aria-pressed="false">식당</button><button class="filter" type="button" data-nbcat="cafe" aria-pressed="false">카페</button><button class="filter" type="button" data-nbcat="convenience" aria-pressed="false">편의점</button><button class="filter" type="button" data-nbcat="hospital" aria-pressed="false">병원</button><button class="filter" type="button" data-nbcat="pharmacy" aria-pressed="false">약국</button><button class="filter" type="button" data-nbcat="shopping" aria-pressed="false">쇼핑</button></div><div class="nb-quick" id="nbQuick"></div><p class="nb-alt" id="nbAlt"></p><p class="nb-status" id="nbStatus" role="status"></p><div class="nb-list" id="nbList"></div><p class="nb-note"><b>영업시간·브레이크타임·오늘 휴무·메뉴·가격은 지도 앱이 정답입니다.</b> 네이버·카카오는 이 정보를 공개 API로 제공하지 않습니다. 그래서 이 페이지는 그런 정보를 추측해서 적지 않고, 모든 카드에 <b>네이버 지도(영업시간·메뉴 확인)</b>과 <b>카카오맵(실시간 정보)</b> 버튼을 붙여 장소 이름 + 가장 가까운 역 이름으로 바로 검색되게 했습니다. OSM 영업시간이 표시된 경우에도 오래된 정보일 수 있으니, 문 앞에서 지도 앱으로 한 번 더 확인하세요.</p></div></div>
+
+<div class="kn-tpanel" id="tt-apps" role="tabpanel" data-ttpanel="apps" hidden><div class="nb"><h3 class="nb-title">📱 유용한 앱 — 한국에서 실제로 쓰는 것들</h3><p class="nb-lead apps-head">한국 여행자가 실제로 설치하는 앱만 골랐습니다. 지도·번역·택시·기차·맛집 대기·교통카드·응급까지, 언제 왜 필요한지와 함께 공식 App Store / Google Play 링크를 붙였습니다. 링크는 2026년 12월 14일 기준으로 앱 이름과 개발사를 확인한 공식 스토어 주소입니다.</p><div class="app-grid"><article class="app-card"><div class="app-card__top"><h4>네이버 지도</h4><span>Naver Map</span></div><span class="app-tag">지도 · 길찾기</span><p class="app-desc">한국에서는 구글 지도보다 도로·대중교통·매장 정보가 촘촘합니다. 영어 화면을 지원하고, 가게 영업시간·메뉴가 네이버 플레이스와 이어집니다. 버스 번호·환승·도착 시각을 여기서 확인하세요.</p><div class="app-st"><a href="https://apps.apple.com/app/id311867728" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.nhn.android.nmap" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>카카오맵</h4><span>KakaoMap</span></div><span class="app-tag">지도 · 길찾기</span><p class="app-desc">도보·대중교통 길찾기와 주변 검색이 빠릅니다. 영어 화면을 지원해서 같은 장소를 네이버 지도와 교차 확인할 때 쓰기 좋습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id304608425" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=net.daum.android.map" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>파파고</h4><span>Papago</span></div><span class="app-tag">번역</span><p class="app-desc">메뉴판·간판을 카메라로 찍어 번역합니다. 한국어↔영어에 특화돼 있어 식당·약국에서 말이 통하지 않을 때 가장 빠른 도구입니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id1147874819" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.naver.labs.translator" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>카카오 T</h4><span>Kakao T</span></div><span class="app-tag">택시</span><p class="app-desc">택시 호출 앱입니다. 목적지를 넣으면 미터기 예상 요금과 도착 시간이 나오고, 결제는 앱에 등록한 카드나 차 안 카드·현금으로 합니다. 심야·비 오는 날에는 호출이 오래 걸립니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id981110422" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.kakao.taxi" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>코레일+ (Korail+)</h4><span>Korail+</span></div><span class="app-tag">기차 예매</span><p class="app-desc">KTX·ITX·무궁화 기차표를 좌석 지정까지 예매하고 환불도 앱에서 합니다. 외국 카드 결제가 막히는 경우가 있어, 그때는 코레일 영문 홈페이지나 역 창구를 쓰세요.</p><div class="app-st"><a href="https://apps.apple.com/app/id1000558562" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.korail.talk" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>SRT</h4><span>SRT</span></div><span class="app-tag">기차 예매</span><p class="app-desc">수서역에서 출발하는 고속철도 예매 앱입니다. 수서에서 부산·동대구로 갈 때 KTX보다 싸거나 빠른 편이 있습니다. 서울 강남·송파 쪽 숙소라면 출발역이 가깝습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id1350286957" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=kr.co.srail.newapp" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>캐치테이블 (CATCHTABLE)</h4><span>CATCHTABLE</span></div><span class="app-tag">맛집 예약·대기</span><p class="app-desc">인기 식당의 원격 웨이팅(대기 걸기)과 예약 앱입니다. 성수·한남·강남처럼 줄이 긴 곳은 앱으로 대기를 걸어 두고 주변을 둘러보는 편이 낫습니다. 영어 버전이 따로 있습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id1639046576" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>배달의민족 (Baemin)</h4><span>Baemin</span></div><span class="app-tag">배달</span><p class="app-desc">한국에서 가장 많이 쓰는 배달 앱입니다. 숙소로 음식을 받을 때 씁니다. 한국 휴대폰 번호와 결제수단이 필요할 수 있습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id378084485" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.sampleapp" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>Subway Korea</h4><span>Subway Korea</span></div><span class="app-tag">지하철 노선도</span><p class="app-desc">영문 지하철 노선도와 최단 경로를 보여줍니다. 전국 도시철도 노선도가 들어 있고, 지하철 안처럼 인터넷이 약한 곳에서도 노선도를 볼 수 있습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id325924444" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.imagedrome.jihachul" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>티머니GO (T-money GO)</h4><span>T-money GO</span></div><span class="app-tag">교통카드</span><p class="app-desc">교통카드 잔액 확인·충전, 택시 호출, 따릉이(공공자전거), 고속·시외버스 예매를 한 앱에서 합니다. 충전한 교통카드로 지하철·버스를 탑니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id1483433931" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=kr.co.tmoney.tia" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>응급의료정보제공</h4><span>Emergency Ready App</span></div><span class="app-tag">응급</span><p class="app-desc">가까운 응급실·약국을 찾고 119로 바로 연결합니다. 보건복지부 공식 앱입니다. 여행 중 다치거나 급할 때 쓰세요.</p><div class="app-st"><a href="https://apps.apple.com/app/id385668523" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=kr.go.mw" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>카카오톡</h4><span>KakaoTalk</span></div><span class="app-tag">메신저</span><p class="app-desc">한국에서 연락은 카카오톡으로 합니다. 숙소·투어·식당 예약 확인 메시지가 이 앱으로 오는 경우가 많습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id362057947" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.kakao.talk" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article><article class="app-card"><div class="app-card__top"><h4>WOWPASS</h4><span>WOWPASS</span></div><span class="app-tag">환전·선불카드</span><p class="app-desc">외국인 방문객용 선불카드·환전 앱입니다. 무인 기기에서 원화로 충전·환전하고 카드로 결제하며, 교통카드로도 쓸 수 있습니다.</p><div class="app-st"><a href="https://apps.apple.com/app/id1626691440" target="_blank" rel="noopener"><b>&#63743;</b> App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.wow.wowpass" target="_blank" rel="noopener"><b>▶</b> Google Play ↗</a></div></article></div><p class="apps-note">설치·결제는 각 스토어 계정 기준입니다. 앱 화면 언어가 한국어뿐인 경우가 있으니, 영어 화면 설정이 있는 앱은 그렇게 표시했습니다. 요금·기능·정책은 앱마다 자주 바뀌니 결제 전에 앱 안에서 확인하세요.</p></div></div>
+    </div>
   </section>
 
 
@@ -23505,6 +23634,7 @@ dialog.lm-modal[open]{display:block}
     });
     return legs;
   }
+  window.__v148RT = { linesAt: RT_LINES_AT, findRoute: findRoute, routeLegs: routeLegs, lineKo: (typeof lineKo === 'function' ? lineKo : function (n) { return n; }) };
 
   function nfWon(n) { return '₩' + nf.format(Math.round(n / 10) * 10); }
   function r100(n) { return Math.round(n / 100) * 100; }
@@ -25969,6 +26099,7 @@ dialog.lm-modal[open]{display:block}
         return '<button type="button" role="option" data-city="' + c.k + '"' + (tState[side] === c.k ? ' class="is-cur"' : '') + '>'
           + '<span>' + esc(c.n) + '</span><small>' + esc(c.n2) + '</small></button>';
       }).join('') : '<em>' + esc(T.tr.nohit) + '</em>';
+      if (q && window.__v148StationRows) html += window.__v148StationRows(q, rows.length);
       if (q) html += geoRow(q);
       list.innerHTML = html;
       list.hidden = false;
@@ -26001,6 +26132,12 @@ dialog.lm-modal[open]{display:block}
     input.addEventListener('focus', function () { input.select(); paint(); });
     input.addEventListener('input', paint);
     list.addEventListener('click', function (e) {
+      var s8 = e.target.closest('[data-v148st]');
+      if (s8) {
+        var pp = s8.getAttribute('data-v148st').split('|');
+        useAddress({ name: pp[2], alt: pp[2], sub: pp[3] || '', lat: parseFloat(pp[0]), lng: parseFloat(pp[1]), id: 'st:' + pp[2], kind: 'geo' });
+        return;
+      }
       var g = e.target.closest('[data-tgeo]');
       if (g) { lookupAddress((input.value || '').trim()); return; }
       var a = e.target.closest('[data-taddr]');
@@ -26429,7 +26566,7 @@ dialog.lm-modal[open]{display:block}
     var a = endpoint('from'), b = endpoint('to');
     if (!a || !b) { tres.innerHTML = ''; paintTMap(); return; }
     if (a.isCity && b.isCity && a.city === b.city) {
-      tres.innerHTML = '<p class="v14-tmeta">' + esc(LANG === 'ko' ? '출발과 도착이 같습니다.' : 'Pick two different cities.') + '</p>';
+      tres.innerHTML = (window.__v148 ? window.__v148.sameCity(a, b) : '<p class="v14-tmeta">' + esc(LANG === 'ko' ? '출발과 도착이 같습니다.' : 'Pick two different cities.') + '</p>');
       paintTMap();
       return;
     }
@@ -26437,15 +26574,24 @@ dialog.lm-modal[open]{display:block}
       ? Math.round(haversine([a.lat, a.lng], [b.lat, b.lng]) * 10) / 10 : null;
     var html = routeHead(a, b, dist);
     var rr = (a.isCity && b.isCity) ? routeOf(a.city, b.city) : null;
-    if (rr) {
+    var V8 = window.__v148 || null;
+    var localTrip = V8 ? V8.isLocal(a, b, dist) : false;
+    if (V8) html += V8.badge(localTrip);
+    if (rr && !localTrip) {
       var c1 = cityByKey[a.city], c2 = cityByKey[b.city];
       html += modeCard('rail', rr.r.rail, c1, c2, dist, rr.rev);
       html += modeCard('bus', rr.r.bus, c1, c2, dist, rr.rev);
       if (rr.r.air) html += modeCard('air', rr.r.air, c1, c2, dist, rr.rev);
       if (rr.r.ferry) html += modeCard('ferry', rr.r.ferry, c1, c2, dist, rr.rev);
       if (rr.r.note) html += '<p class="v14-tnote">' + esc(rr.r.note) + '</p>';
+    } else if (localTrip) {
+      html += V8.localPlan(a, b, dist, rr);
     } else {
       html += altPlan(a, b);
+    }
+    if (V8) {
+      html += V8.stationCard(a, b);
+      if (rr || localTrip) html += V8.linkCard(a, b);
     }
     tres.innerHTML = html;
     paintTMap();
@@ -26529,5 +26675,742 @@ dialog.lm-modal[open]{display:block}
 })();
 </script>
 
+<!-- ===== Korea Now v14.8 (2026-12-14) ===== -->
+<script type="application/json" id="v148Subway">[{"n":"가야대역","en":"Kaya University","x":128.865,"y":35.26667,"l":["부산김해경전철"],"a":"busan"},{"n":"가야역","en":"Gaya","x":129.0427,"y":35.15585,"l":["부산 2호선"],"a":"busan"},{"n":"감전역","en":"Gamjeon","x":128.991,"y":35.1556,"l":["부산 2호선"],"a":"busan"},{"n":"강서구청역","en":"Gangseo-gu Office","x":128.982,"y":35.2112,"l":["부산 3호선"],"a":"busan"},{"n":"개금역","en":"Gaegeum","x":129.0205,"y":35.1533,"l":["부산 2호선"],"a":"busan"},{"n":"경성대·부경대역","en":"Kyungsung University–Pukyong National University","x":129.101,"y":35.1376,"l":["부산 2호선"],"a":"busan"},{"n":"고촌역","en":"Gochon","x":129.1604,"y":35.23602,"l":["부산 4호선"],"a":"busan"},{"n":"공항역","en":"Gimhae International Airport","x":128.949,"y":35.172,"l":["부산김해경전철"],"a":"busan"},{"n":"광안역","en":"Gwangan","x":129.11317,"y":35.1579,"l":["부산 2호선"],"a":"busan"},{"n":"괘법르네시떼역","en":"Gwaebeop Renecite","x":128.9778,"y":35.16324,"l":["부산김해경전철"],"a":"busan"},{"n":"괴정역","en":"Goejeong","x":128.9925,"y":35.1,"l":["부산 1호선"],"a":"busan"},{"n":"구남역","en":"Gunam","x":128.9955,"y":35.19765,"l":["부산 2호선"],"a":"busan"},{"n":"구명역","en":"Gumyeong","x":128.99935,"y":35.2025,"l":["부산 2호선"],"a":"busan"},{"n":"구서역","en":"Guseo","x":129.091,"y":35.2474,"l":["부산 1호선"],"a":"busan"},{"n":"구포역","en":"Gupo","x":128.99639,"y":35.20667,"l":["부산 3호선"],"a":"busan"},{"n":"국제금융센터·부산은행역","en":"Busan International Finance Center–Busan Bank","x":129.0668,"y":35.1457,"l":["부산 2호선"],"a":"busan"},{"n":"금곡역","en":"Geumgok","x":129.0169,"y":35.2673,"l":["부산 2호선"],"a":"busan"},{"n":"금련산역","en":"Geumnyeonsan","x":129.111,"y":35.1498,"l":["부산 2호선"],"a":"busan"},{"n":"금사역","en":"Geumsa","x":129.11517,"y":35.21581,"l":["부산 4호선"],"a":"busan"},{"n":"김해대학역","en":"Gimhae College","x":128.915,"y":35.2291,"l":["부산김해경전철"],"a":"busan"},{"n":"김해시청역","en":"Gimhae City Hall","x":128.89,"y":35.2272,"l":["부산김해경전철"],"a":"busan"},{"n":"낙민역","en":"Nangmin","x":129.09079,"y":35.20036,"l":["부산 4호선"],"a":"busan"},{"n":"남산역","en":"Namsan","x":129.09256,"y":35.26543,"l":["부산 1호선"],"a":"busan"},{"n":"남산정역","en":"Namsanjeong","x":129.02447,"y":35.21336,"l":["부산 3호선"],"a":"busan"},{"n":"남양산역","en":"Namyangsan","x":129.019,"y":35.3254,"l":["부산 2호선"],"a":"busan"},{"n":"남천역","en":"Namcheon","x":129.108,"y":35.1421,"l":["부산 2호선"],"a":"busan"},{"n":"남포역","en":"Nampo","x":129.03466,"y":35.09788,"l":["부산 1호선"],"a":"busan"},{"n":"낫개역","en":"Natgae","x":128.97956,"y":35.06489,"l":["부산 1호선"],"a":"busan"},{"n":"냉정역","en":"Naengjeong","x":129.0124,"y":35.1513,"l":["부산 2호선"],"a":"busan"},{"n":"노포역","en":"Nopo","x":129.095,"y":35.2836,"l":["부산 1호선"],"a":"busan"},{"n":"다대포항역","en":"Dadaepo Harbor","x":128.97092,"y":35.05689,"l":["부산 1호선"],"a":"busan"},{"n":"다대포해수욕장역","en":"Dadaepo Beach","x":128.96614,"y":35.04789,"l":["부산 1호선"],"a":"busan"},{"n":"당리역","en":"Dangni","x":128.97409,"y":35.10344,"l":["부산 1호선"],"a":"busan"},{"n":"대사역","en":"Daesa","x":128.93842,"y":35.21769,"l":["부산김해경전철"],"a":"busan"},{"n":"대연역","en":"Daeyeon","x":129.092,"y":35.1351,"l":["부산 2호선"],"a":"busan"},{"n":"대저역","en":"Daejeo","x":128.9611,"y":35.21335,"l":["부산 3호선"],"a":"busan"},{"n":"대티역","en":"Daeti","x":128.99972,"y":35.10306,"l":["부산 1호선"],"a":"busan"},{"n":"덕두역","en":"Deokdu","x":128.95409,"y":35.18203,"l":["부산김해경전철"],"a":"busan"},{"n":"덕천역","en":"Deokcheon","x":129.005,"y":35.2101,"l":["부산 2호선","부산 3호선"],"a":"busan"},{"n":"덕포역","en":"Deokpo","x":128.9839,"y":35.1738,"l":["부산 2호선"],"a":"busan"},{"n":"동대신역","en":"Dongdaesin","x":129.018,"y":35.1105,"l":["부산 1호선"],"a":"busan"},{"n":"동래역","en":"Dongnae","x":129.078,"y":35.2054,"l":["부산 1호선","부산 4호선"],"a":"busan"},{"n":"동매역","en":"Dongmae","x":128.97303,"y":35.08981,"l":["부산 1호선"],"a":"busan"},{"n":"동백역","en":"Dongbaek","x":129.1488,"y":35.161,"l":["부산 2호선"],"a":"busan"},{"n":"동원역","en":"Dongwon","x":129.0124,"y":35.2586,"l":["부산 2호선"],"a":"busan"},{"n":"동의대역","en":"Dong-eui University","x":129.0325,"y":35.1541,"l":["부산 2호선"],"a":"busan"},{"n":"두실역","en":"Dusil","x":129.0914,"y":35.25703,"l":["부산 1호선"],"a":"busan"},{"n":"등구역","en":"Deunggu","x":128.95409,"y":35.18203,"l":["부산김해경전철"],"a":"busan"},{"n":"만덕역","en":"Mandeok","x":129.03676,"y":35.21298,"l":["부산 3호선"],"a":"busan"},{"n":"망미역","en":"Mangmi","x":129.1082,"y":35.1715,"l":["부산 3호선"],"a":"busan"},{"n":"명륜역","en":"Myeongnyun","x":129.08,"y":35.2125,"l":["부산 1호선"],"a":"busan"},{"n":"명장역","en":"Myeongjang","x":129.10162,"y":35.20502,"l":["부산 4호선"],"a":"busan"},{"n":"모덕역","en":"Modeok","x":128.9856,"y":35.1803,"l":["부산 2호선"],"a":"busan"},{"n":"모라역","en":"Mora","x":128.9885,"y":35.1894,"l":["부산 2호선"],"a":"busan"},{"n":"못골역","en":"Motgol","x":129.0848,"y":35.1348,"l":["부산 2호선"],"a":"busan"},{"n":"문현역","en":"Munhyeon","x":129.0674,"y":35.1391,"l":["부산 2호선"],"a":"busan"},{"n":"물만골역","en":"Mulmangol","x":129.08584,"y":35.17664,"l":["부산 3호선"],"a":"busan"},{"n":"미남역","en":"Minam","x":129.069,"y":35.2064,"l":["부산 3호선","부산 4호선"],"a":"busan"},{"n":"민락역","en":"Millak","x":129.1217,"y":35.1674,"l":["부산 2호선"],"a":"busan"},{"n":"박물관역","en":"Gimhae National Museum","x":128.872,"y":35.2402,"l":["부산김해경전철"],"a":"busan"},{"n":"반여농산물시장역","en":"Banyeo Agricultural Market","x":129.12404,"y":35.21776,"l":["부산 4호선"],"a":"busan"},{"n":"배산역","en":"Baesan","x":129.09553,"y":35.17353,"l":["부산 3호선"],"a":"busan"},{"n":"범내골역","en":"Beomnaegol","x":129.059,"y":35.1473,"l":["부산 1호선"],"a":"busan"},{"n":"범어사역","en":"Beomeosa","x":129.093,"y":35.2731,"l":["부산 1호선"],"a":"busan"},{"n":"범일역","en":"Beomil","x":129.059,"y":35.1414,"l":["부산 1호선"],"a":"busan"},{"n":"벡스코역","en":"BEXCO","x":129.13889,"y":35.16861,"l":["부산 2호선"],"a":"busan"},{"n":"봉황역","en":"Bonghwang","x":128.874,"y":35.2274,"l":["부산김해경전철"],"a":"busan"},{"n":"부산대양산캠퍼스역","en":"Pusan National University Yangsan Campus","x":129.0139,"y":35.3168,"l":["부산 2호선"],"a":"busan"},{"n":"부산대역","en":"Pusan National University","x":129.089,"y":35.2299,"l":["부산 1호선"],"a":"busan"},{"n":"부산역","en":"Busan","x":129.03982,"y":35.11553,"l":["부산 1호선"],"a":"busan"},{"n":"부산진역","en":"Busanjin","x":129.04791,"y":35.12777,"l":["동해선","부산 1호선"],"a":"busan"},{"n":"부암역","en":"Buam","x":129.0504,"y":35.1574,"l":["부산 2호선"],"a":"busan"},{"n":"부원역","en":"Buwon","x":128.884,"y":35.2265,"l":["부산김해경전철"],"a":"busan"},{"n":"부전역","en":"Bujeon","x":129.063,"y":35.1624,"l":["부산 1호선"],"a":"busan"},{"n":"불암역","en":"Buram","x":128.928,"y":35.2222,"l":["부산김해경전철"],"a":"busan"},{"n":"사상역","en":"Sasang","x":128.98456,"y":35.16248,"l":["부산 2호선"],"a":"busan"},{"n":"사직역","en":"Sajik","x":129.06502,"y":35.19907,"l":["부산 3호선"],"a":"busan"},{"n":"사하역","en":"Saha","x":128.98333,"y":35.09972,"l":["부산 1호선"],"a":"busan"},{"n":"서대신역","en":"Seodaesin","x":129.01194,"y":35.11083,"l":["부산 1호선"],"a":"busan"},{"n":"서동역","en":"Seodong","x":129.10162,"y":35.20502,"l":["부산 4호선"],"a":"busan"},{"n":"서면역","en":"Seomyeon","x":129.05917,"y":35.15778,"l":["부산 1호선","부산 2호선"],"a":"busan"},{"n":"서부산유통지구역","en":"Seobusan Yutongjigu","x":128.955,"y":35.1664,"l":["부산김해경전철"],"a":"busan"},{"n":"석대역","en":"Seokdae","x":129.13713,"y":35.21828,"l":["부산 4호선"],"a":"busan"},{"n":"센텀시티역","en":"Centum City","x":129.13121,"y":35.16859,"l":["부산 2호선"],"a":"busan"},{"n":"수로왕릉역","en":"Royal Tomb of King Suro","x":128.872,"y":35.2329,"l":["부산김해경전철"],"a":"busan"},{"n":"수안역","en":"Suan","x":129.08383,"y":35.2018,"l":["부산 4호선"],"a":"busan"},{"n":"수영역","en":"Suyeong","x":129.115,"y":35.1673,"l":["부산 2호선","부산 3호선"],"a":"busan"},{"n":"수정역","en":"Sujeong","x":129.0092,"y":35.2233,"l":["부산 2호선"],"a":"busan"},{"n":"숙등역","en":"Sukdeung","x":129.01219,"y":35.2118,"l":["부산 3호선"],"a":"busan"},{"n":"시청역","en":"City Hall","x":129.077,"y":35.1798,"l":["부산 1호선"],"a":"busan"},{"n":"신장림역","en":"Sinjangnim","x":128.9765,"y":35.07397,"l":["부산 1호선"],"a":"busan"},{"n":"신평역","en":"Sinpyeong","x":128.96056,"y":35.09557,"l":["부산 1호선"],"a":"busan"},{"n":"안평역","en":"Anpyeong","x":129.17183,"y":35.23734,"l":["부산 4호선"],"a":"busan"},{"n":"양산역","en":"Yangsan","x":129.027,"y":35.3386,"l":["부산 2호선"],"a":"busan"},{"n":"양산중앙역","en":"Yangsanjungan Station","x":129.0337,"y":35.34377,"l":["부산 2호선"],"a":"busan"},{"n":"양정역","en":"Yangjeong","x":129.071,"y":35.173,"l":["부산 1호선"],"a":"busan"},{"n":"연산역","en":"Yeonsan","x":129.082,"y":35.1861,"l":["부산 1호선","부산 3호선"],"a":"busan"},{"n":"연지공원역","en":"Yeonji Park","x":128.869,"y":35.2497,"l":["부산김해경전철"],"a":"busan"},{"n":"영산대역","en":"Youngsan University","x":129.14617,"y":35.22564,"l":["부산 4호선"],"a":"busan"},{"n":"온천장역","en":"Oncheonjang","x":129.087,"y":35.2205,"l":["부산 1호선"],"a":"busan"},{"n":"윗반송역","en":"Witbansong","x":129.15402,"y":35.23251,"l":["부산 4호선"],"a":"busan"},{"n":"율리역","en":"Yulli","x":129.0129,"y":35.2465,"l":["부산 2호선"],"a":"busan"},{"n":"인제대역","en":"Inje University","x":128.902,"y":35.2282,"l":["부산김해경전철"],"a":"busan"},{"n":"자갈치역","en":"Jagalchi","x":129.027,"y":35.0974,"l":["부산 1호선"],"a":"busan"},{"n":"장림역","en":"Jangnim","x":128.97736,"y":35.08194,"l":["부산 1호선"],"a":"busan"},{"n":"장산역","en":"Jangsan","x":129.17699,"y":35.16991,"l":["부산 2호선"],"a":"busan"},{"n":"장신대역","en":"Presbyterian University","x":128.867,"y":35.2596,"l":["부산김해경전철"],"a":"busan"},{"n":"장전역","en":"Jangjeon","x":129.088,"y":35.2379,"l":["부산 1호선"],"a":"busan"},{"n":"전포역","en":"Jeonpo","x":129.0654,"y":35.1529,"l":["부산 2호선"],"a":"busan"},{"n":"종합운동장역","en":"Sports Complex","x":129.0678,"y":35.19126,"l":["부산 3호선"],"a":"busan"},{"n":"좌천역","en":"Jwacheon","x":129.054,"y":35.1341,"l":["부산 1호선"],"a":"busan"},{"n":"주례역","en":"Jurye","x":129.0031,"y":35.1505,"l":["부산 2호선"],"a":"busan"},{"n":"중동역","en":"Jung-dong","x":129.1678,"y":35.16665,"l":["부산 2호선"],"a":"busan"},{"n":"중앙역","en":"Jungang","x":129.036,"y":35.104,"l":["부산 1호선"],"a":"busan"},{"n":"증산역","en":"Jeungsan","x":129.0103,"y":35.3083,"l":["부산 2호선"],"a":"busan"},{"n":"지게골역","en":"Jigegol","x":129.0742,"y":35.1357,"l":["부산 2호선"],"a":"busan"},{"n":"지내역","en":"Jinae","x":128.924,"y":35.2276,"l":["부산김해경전철"],"a":"busan"},{"n":"체육공원역","en":"Sports Park","x":128.9695,"y":35.2125,"l":["부산 3호선"],"a":"busan"},{"n":"초량역","en":"Choryang","x":129.043,"y":35.1211,"l":["부산 1호선"],"a":"busan"},{"n":"충렬사역","en":"Chungnyeolsa","x":129.0976,"y":35.1997,"l":["부산 4호선"],"a":"busan"},{"n":"토성역","en":"Toseong","x":129.02,"y":35.1008,"l":["부산 1호선"],"a":"busan"},{"n":"평강역","en":"Pyeonggang","x":128.95075,"y":35.21406,"l":["부산김해경전철"],"a":"busan"},{"n":"하단역","en":"Hadan","x":128.96675,"y":35.10623,"l":["부산 1호선"],"a":"busan"},{"n":"해운대역","en":"Haeundae","x":129.15889,"y":35.16367,"l":["부산 2호선"],"a":"busan"},{"n":"호포역","en":"Hopo","x":129.017,"y":35.281,"l":["부산 2호선"],"a":"busan"},{"n":"화명역","en":"Hwamyeong","x":129.0138,"y":35.2352,"l":["부산 2호선"],"a":"busan"},{"n":"4.19민주묘지역","en":"April 19th National Cemetery","x":127.01367,"y":37.64944,"l":["우이신설선"],"a":"capital"},{"n":"가능역","en":"Ganeung","x":127.04417,"y":37.74833,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"가락시장역","en":"Garak Market","x":127.11806,"y":37.49306,"l":["3호선","8호선"],"a":"capital"},{"n":"가산디지털단지역","en":"Gasan Digital Complex","x":126.8825,"y":37.48167,"l":["1호선","7호선"],"a":"capital"},{"n":"가양역","en":"Gayang","x":126.85528,"y":37.56111,"l":["9호선"],"a":"capital"},{"n":"가오리역","en":"Gaori","x":127.01686,"y":37.64103,"l":["우이신설선"],"a":"capital"},{"n":"가재울역","en":"Gajaeul","x":126.68383,"y":37.48411,"l":["인천2호선"],"a":"capital"},{"n":"가정역","en":"Gajeong","x":126.67528,"y":37.52472,"l":["인천2호선"],"a":"capital"},{"n":"가정중앙시장역","en":"Gajeong Jungang Market","x":126.67682,"y":37.51747,"l":["인천2호선"],"a":"capital"},{"n":"가좌역","en":"Gajwa","x":126.91525,"y":37.56866,"l":["경의중앙선"],"a":"capital"},{"n":"가천대역","en":"Gachon University","x":127.12694,"y":37.44778,"l":["수인분당선"],"a":"capital"},{"n":"가평역","en":"Gapyeong railwat","x":127.5131,"y":37.82423,"l":["경춘선"],"a":"capital"},{"n":"간석역","en":"Ganseok","x":126.69407,"y":37.46469,"l":["1호선"],"a":"capital"},{"n":"간석오거리역","en":"Ganseogogeori","x":126.70794,"y":37.467,"l":["인천1호선"],"a":"capital"},{"n":"갈매역","en":"Galmae","x":127.1148,"y":37.63414,"l":["경춘선"],"a":"capital"},{"n":"갈산역","en":"Galsan","x":126.72148,"y":37.51728,"l":["인천1호선"],"a":"capital"},{"n":"강남구청역","en":"Gangnam-gu Office","x":127.04139,"y":37.51722,"l":["7호선","수인분당선"],"a":"capital"},{"n":"강남대역","en":"Kangnam University","x":127.126,"y":37.2703,"l":["용인에버라인"],"a":"capital"},{"n":"강남역","en":"Gangnam","x":127.02758,"y":37.49793,"l":["2호선","신분당선"],"a":"capital"},{"n":"강동구청역","en":"Gangdong-gu Office","x":127.12056,"y":37.53083,"l":["8호선"],"a":"capital"},{"n":"강동역","en":"Gangdong","x":127.13222,"y":37.53583,"l":["5호선"],"a":"capital"},{"n":"강매역","en":"Gangmae","x":126.84353,"y":37.61231,"l":["경의중앙선"],"a":"capital"},{"n":"강변역","en":"Gangbyeon","x":127.09472,"y":37.535,"l":["2호선"],"a":"capital"},{"n":"강촌역","en":"Gangchon","x":127.63171,"y":37.81647,"l":["경춘선"],"a":"capital"},{"n":"개롱역","en":"Gaerong","x":127.135,"y":37.49806,"l":["5호선"],"a":"capital"},{"n":"개봉역","en":"Gaebong","x":126.85848,"y":37.49448,"l":["1호선"],"a":"capital"},{"n":"개운포역","en":"Gaeunpo","x":129.3213,"y":35.50785,"l":["동해선"],"a":"capital"},{"n":"개포동역","en":"Gaepo-dong","x":127.06611,"y":37.48889,"l":["수인분당선"],"a":"capital"},{"n":"개화산역","en":"Gaehwasan","x":126.80611,"y":37.57222,"l":["5호선"],"a":"capital"},{"n":"개화역","en":"Gaehwa","x":126.79833,"y":37.57861,"l":["9호선"],"a":"capital"},{"n":"거여역","en":"Geoyeo","x":127.14361,"y":37.49333,"l":["5호선"],"a":"capital"},{"n":"거제역","en":"Geoje","x":129.076,"y":35.1909,"l":["동해선"],"a":"capital"},{"n":"거제해맞이역","en":"Geojehaemaji","x":129.069,"y":35.1822,"l":["동해선"],"a":"capital"},{"n":"건국대역","en":"Konkuk University","x":127.06972,"y":37.54,"l":["2호선","7호선"],"a":"capital"},{"n":"걸포북변역","en":"Geolpobukbyeon","x":126.70575,"y":37.63164,"l":["김포골드라인"],"a":"capital"},{"n":"검단사거리역","en":"Geomdan Sageori","x":126.65673,"y":37.60182,"l":["인천2호선"],"a":"capital"},{"n":"검단오류역","en":"Geomdan Oryu","x":126.6279,"y":37.59498,"l":["인천2호선"],"a":"capital"},{"n":"검단호수공원역","en":"Geomdan Lake Park","x":126.68828,"y":37.6025,"l":["인천1호선"],"a":"capital"},{"n":"검바위역","en":"Geombawi","x":126.67754,"y":37.56109,"l":["인천2호선"],"a":"capital"},{"n":"검암역","en":"Geomam","x":126.67361,"y":37.56917,"l":["공항철도","인천2호선"],"a":"capital"},{"n":"경기광주역","en":"Gyeonggi Gwangju","x":127.25265,"y":37.3992,"l":["경강선"],"a":"capital"},{"n":"경기도청북부청사역","en":"Provincial Government North Office","x":127.07162,"y":37.75072,"l":["의정부경전철"],"a":"capital"},{"n":"경마공원역","en":"Seoul Racecourse Park","x":127.00784,"y":37.44403,"l":["4호선"],"a":"capital"},{"n":"경복궁역","en":"Gyeongbokgung","x":126.97359,"y":37.57577,"l":["3호선"],"a":"capital"},{"n":"경인교대입구역","en":"Gyeongin National University of Education","x":126.72267,"y":37.5386,"l":["인천1호선"],"a":"capital"},{"n":"경전철의정부역","en":"Uijeongbu","x":127.0433,"y":37.7373,"l":["의정부경전철"],"a":"capital"},{"n":"경찰병원역","en":"National Police Hospital","x":127.12432,"y":37.49575,"l":["3호선"],"a":"capital"},{"n":"계산역","en":"Gyesan","x":126.72852,"y":37.54333,"l":["인천1호선"],"a":"capital"},{"n":"계양역","en":"Gyeyang","x":126.73639,"y":37.57139,"l":["공항철도","인천1호선"],"a":"capital"},{"n":"고덕역","en":"Godeok","x":127.15417,"y":37.555,"l":["5호선"],"a":"capital"},{"n":"고려대역","en":"Korea University","x":127.03639,"y":37.59056,"l":["6호선"],"a":"capital"},{"n":"고산역","en":"Gosan","x":127.09488,"y":37.72863,"l":["의정부경전철"],"a":"capital"},{"n":"고색역","en":"Gosaek","x":126.98033,"y":37.24969,"l":["수인분당선"],"a":"capital"},{"n":"고속터미널역","en":"Express Bus Terminal Station, Seoul","x":127.00447,"y":37.50594,"l":["3호선","7호선","9호선"],"a":"capital"},{"n":"고잔역","en":"Gojan","x":126.82306,"y":37.31686,"l":["4호선","수인분당선"],"a":"capital"},{"n":"고진역","en":"Gojin","x":127.214,"y":37.2447,"l":["용인에버라인"],"a":"capital"},{"n":"고촌역","en":"Gochon","x":126.77036,"y":37.60125,"l":["김포골드라인"],"a":"capital"},{"n":"곡산역","en":"Goksan","x":126.80144,"y":37.64634,"l":["경의중앙선"],"a":"capital"},{"n":"곤제역","en":"Gonjae","x":127.084,"y":37.7505,"l":["의정부경전철"],"a":"capital"},{"n":"곤지암역","en":"Gonjiam","x":127.34625,"y":37.35053,"l":["경강선"],"a":"capital"},{"n":"공덕역","en":"Gongdeok","x":126.95111,"y":37.54306,"l":["5호선","6호선","경의중앙선","공항철도"],"a":"capital"},{"n":"공릉역","en":"Gongneung","x":127.07297,"y":37.62553,"l":["7호선"],"a":"capital"},{"n":"공항시장역","en":"Airport Market","x":126.81028,"y":37.56361,"l":["9호선"],"a":"capital"},{"n":"공항화물청사역","en":"Incheon International Airport Cargo Terminal","x":126.47778,"y":37.45889,"l":["공항철도"],"a":"capital"},{"n":"과천역","en":"Gwacheon","x":126.99693,"y":37.43299,"l":["4호선"],"a":"capital"},{"n":"관악산역","en":"Gwanaksan","x":126.94531,"y":37.46869,"l":["신림선"],"a":"capital"},{"n":"관악역","en":"Gwanak","x":126.90917,"y":37.41889,"l":["1호선"],"a":"capital"},{"n":"광교역","en":"Gwanggyo","x":127.04488,"y":37.30183,"l":["신분당선"],"a":"capital"},{"n":"광교중앙역","en":"Gwanggyo Jungang","x":127.05165,"y":37.28848,"l":["신분당선"],"a":"capital"},{"n":"광나루역","en":"Gwangnaru","x":127.10361,"y":37.54528,"l":["5호선"],"a":"capital"},{"n":"광명사거리역","en":"Gwangmyeongsageori","x":126.85472,"y":37.47917,"l":["7호선"],"a":"capital"},{"n":"광명역","en":"Gwangmyeong","x":126.885,"y":37.41639,"l":["1호선"],"a":"capital"},{"n":"광운대역","en":"Kwangwoon University","x":127.06139,"y":37.62306,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"광화문역","en":"Gwanghwamun","x":126.97658,"y":37.57158,"l":["5호선"],"a":"capital"},{"n":"광흥창역","en":"Gwangheungchang","x":126.93194,"y":37.5475,"l":["6호선"],"a":"capital"},{"n":"교대역","en":"Seoul National University of Education","x":127.01361,"y":37.49361,"l":["2호선","3호선"],"a":"capital"},{"n":"교대역","en":"Busan National University of Education","x":129.07961,"y":35.19377,"l":["동해선"],"a":"capital"},{"n":"구래역","en":"Gurae","x":126.62878,"y":37.64547,"l":["김포골드라인"],"a":"capital"},{"n":"구로디지털단지역","en":"Guro Digital Complex","x":126.90139,"y":37.48528,"l":["2호선"],"a":"capital"},{"n":"구로역","en":"Guro","x":126.88222,"y":37.50306,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"구룡역","en":"Guryong","x":127.05917,"y":37.48667,"l":["수인분당선"],"a":"capital"},{"n":"구리역","en":"Guri","x":127.14084,"y":37.60227,"l":["8호선","경의중앙선"],"a":"capital"},{"n":"구반포역","en":"Gubanpo","x":126.98722,"y":37.50139,"l":["9호선"],"a":"capital"},{"n":"구산역","en":"Gusan","x":126.91722,"y":37.61139,"l":["6호선"],"a":"capital"},{"n":"구성역","en":"Guseong","x":127.10575,"y":37.29901,"l":["수인분당선"],"a":"capital"},{"n":"구의역","en":"Guui","x":127.08583,"y":37.53806,"l":["2호선"],"a":"capital"},{"n":"구파발역","en":"Gupabal","x":126.91882,"y":37.63671,"l":["3호선"],"a":"capital"},{"n":"국수역","en":"Guksu","x":127.39939,"y":37.51618,"l":["경의중앙선"],"a":"capital"},{"n":"국제업무지구역","en":"International Business District","x":126.63021,"y":37.39995,"l":["인천1호선"],"a":"capital"},{"n":"국회의사당역","en":"National Assembly","x":126.9175,"y":37.52861,"l":["9호선"],"a":"capital"},{"n":"군자역","en":"Gunja","x":127.07944,"y":37.55722,"l":["5호선","7호선"],"a":"capital"},{"n":"군포역","en":"Gunpo","x":126.94861,"y":37.35361,"l":["1호선"],"a":"capital"},{"n":"굴봉산역","en":"Gulbongsan","x":127.55035,"y":37.843,"l":["경춘선"],"a":"capital"},{"n":"굴포천역","en":"Gulpocheon","x":126.73148,"y":37.50695,"l":["7호선"],"a":"capital"},{"n":"굽은다리역","en":"Gubeundari","x":127.14278,"y":37.54556,"l":["5호선"],"a":"capital"},{"n":"귤현역","en":"Gyulhyeon","x":126.74265,"y":37.56635,"l":["인천1호선"],"a":"capital"},{"n":"금곡역","en":"Geumgok","x":127.20181,"y":37.63313,"l":["경춘선"],"a":"capital"},{"n":"금릉역","en":"Geumneung","x":126.76599,"y":37.75061,"l":["경의중앙선"],"a":"capital"},{"n":"금정역","en":"Geumjeong","x":126.94333,"y":37.3725,"l":["1호선","4호선"],"a":"capital"},{"n":"금천구청역","en":"Geumcheon-gu Office","x":126.89417,"y":37.45556,"l":["1호선"],"a":"capital"},{"n":"금촌역","en":"Geumchon","x":126.77397,"y":37.76574,"l":["경의중앙선"],"a":"capital"},{"n":"금호역","en":"Geumho","x":127.016,"y":37.54799,"l":["3호선"],"a":"capital"},{"n":"기장역","en":"Gijang","x":129.219,"y":35.2429,"l":["동해선"],"a":"capital"},{"n":"기흥역","en":"Giheung","x":127.11597,"y":37.2753,"l":["수인분당선","용인에버라인"],"a":"capital"},{"n":"길동역","en":"Gil-dong","x":127.14,"y":37.53778,"l":["5호선"],"a":"capital"},{"n":"길음역","en":"Gireum","x":127.02502,"y":37.60334,"l":["4호선"],"a":"capital"},{"n":"김량장역","en":"Gimnyangjang","x":127.199,"y":37.2374,"l":["용인에버라인"],"a":"capital"},{"n":"김유정역","en":"Gimyujeong","x":127.716,"y":37.81938,"l":["경춘선"],"a":"capital"},{"n":"김포공항역","en":"Gimpo International Airport","x":126.80083,"y":37.5625,"l":["5호선","9호선","공항철도","김포골드라인","서해선"],"a":"capital"},{"n":"까치산역","en":"Kkachisan","x":126.84667,"y":37.53167,"l":["5호선"],"a":"capital"},{"n":"까치울역","en":"Kkachiul","x":126.81095,"y":37.50624,"l":["7호선"],"a":"capital"},{"n":"낙성대역","en":"Nakseongdae","x":126.96389,"y":37.47694,"l":["2호선"],"a":"capital"},{"n":"남구로역","en":"Namguro","x":126.88722,"y":37.48611,"l":["7호선"],"a":"capital"},{"n":"남동구청역","en":"Namdong-gu Office","x":126.73667,"y":37.44806,"l":["인천2호선"],"a":"capital"},{"n":"남동인더스파크역","en":"Namdong Induspark","x":126.69524,"y":37.40777,"l":["수인분당선"],"a":"capital"},{"n":"남부터미널역","en":"Nambu Bus Terminal","x":127.01621,"y":37.48499,"l":["3호선"],"a":"capital"},{"n":"남성역","en":"Namseong","x":126.97111,"y":37.48444,"l":["7호선"],"a":"capital"},{"n":"남영역","en":"Namyeong","x":126.97139,"y":37.54056,"l":["1호선"],"a":"capital"},{"n":"남위례역","en":"Namwirye","x":127.13917,"y":37.46282,"l":["8호선"],"a":"capital"},{"n":"남창역","en":"Namchang","x":129.284,"y":35.4173,"l":["동해선"],"a":"capital"},{"n":"남춘천역","en":"Namchuncheon","x":127.72926,"y":37.861,"l":["경춘선"],"a":"capital"},{"n":"남한산성입구역","en":"Namhansanseong","x":127.15972,"y":37.45167,"l":["8호선"],"a":"capital"},{"n":"내방역","en":"Naebang","x":126.99361,"y":37.48778,"l":["7호선"],"a":"capital"},{"n":"노들역","en":"Nodeul","x":126.95306,"y":37.51306,"l":["9호선"],"a":"capital"},{"n":"노량진역","en":"Noryangjin","x":126.94198,"y":37.51427,"l":["1호선","9호선"],"a":"capital"},{"n":"노원역","en":"Nowon","x":127.06345,"y":37.65637,"l":["4호선","7호선"],"a":"capital"},{"n":"녹번역","en":"Nokbeon","x":126.93576,"y":37.6009,"l":["3호선"],"a":"capital"},{"n":"녹사평역","en":"Noksapyeong","x":126.98667,"y":37.53472,"l":["6호선"],"a":"capital"},{"n":"녹양역","en":"Nogyang","x":127.04194,"y":37.75889,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"녹천역","en":"Nokcheon","x":127.05083,"y":37.64472,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"논현역","en":"Nonhyeon","x":127.02139,"y":37.51111,"l":["7호선","신분당선"],"a":"capital"},{"n":"능곡역","en":"Neunggok","x":126.82098,"y":37.61889,"l":["경의중앙선"],"a":"capital"},{"n":"능길역","en":"Neunggil","x":126.76725,"y":37.33747,"l":["4호선"],"a":"capital"},{"n":"다산역","en":"Dasan","x":127.1498,"y":37.6242,"l":["8호선"],"a":"capital"},{"n":"단대오거리역","en":"Dandaeogeori","x":127.15667,"y":37.445,"l":["8호선"],"a":"capital"},{"n":"달미역","en":"Dalmi","x":126.80947,"y":37.34867,"l":["서해선"],"a":"capital"},{"n":"달월역","en":"Darwol","x":126.74525,"y":37.37975,"l":["수인분당선"],"a":"capital"},{"n":"답십리역","en":"Dapsimni","x":127.0525,"y":37.56694,"l":["5호선"],"a":"capital"},{"n":"당곡역","en":"Danggok","x":126.92804,"y":37.48931,"l":["신림선"],"a":"capital"},{"n":"당산역","en":"Dangsan","x":126.90222,"y":37.53444,"l":["2호선","9호선"],"a":"capital"},{"n":"당정역","en":"Dangjeong","x":126.94833,"y":37.34444,"l":["1호선"],"a":"capital"},{"n":"대곡역","en":"Daegok","x":126.81053,"y":37.63088,"l":["3호선","경의중앙선","일산선"],"a":"capital"},{"n":"대공원역","en":"Seoul Grand Park","x":127.00651,"y":37.43564,"l":["4호선"],"a":"capital"},{"n":"대림역","en":"Daerim","x":126.895,"y":37.49333,"l":["2호선","7호선"],"a":"capital"},{"n":"대모산입구역","en":"Daemosan","x":127.07278,"y":37.49111,"l":["수인분당선"],"a":"capital"},{"n":"대방역","en":"Daebang","x":126.92639,"y":37.51333,"l":["1호선","신림선"],"a":"capital"},{"n":"대성리역","en":"Daeseong-ri","x":127.37937,"y":37.68438,"l":["경춘선"],"a":"capital"},{"n":"대야미역","en":"Daeyami","x":126.91731,"y":37.32824,"l":["4호선"],"a":"capital"},{"n":"대청역","en":"Daecheong","x":127.07954,"y":37.49352,"l":["3호선"],"a":"capital"},{"n":"대치역","en":"Daechi","x":127.06337,"y":37.49451,"l":["3호선"],"a":"capital"},{"n":"대화역","en":"Daehwa","x":126.7475,"y":37.67611,"l":["일산선"],"a":"capital"},{"n":"대흥역","en":"Daeheung","x":126.94222,"y":37.54778,"l":["6호선"],"a":"capital"},{"n":"덕계역","en":"Deokgye","x":127.05639,"y":37.81889,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"덕소역","en":"Deokso","x":127.20937,"y":37.58647,"l":["경의중앙선"],"a":"capital"},{"n":"덕정역","en":"Deokjeong","x":127.06139,"y":37.84444,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"덕하역","en":"Deokha","x":129.309,"y":35.4955,"l":["동해선"],"a":"capital"},{"n":"도곡역","en":"Dogok","x":127.05538,"y":37.49083,"l":["수인분당선"],"a":"capital"},{"n":"도농역","en":"Donong","x":127.16128,"y":37.60826,"l":["경의중앙선"],"a":"capital"},{"n":"도라산역","en":"Dorasan","x":126.71008,"y":37.89871,"l":["경의중앙선"],"a":"capital"},{"n":"도봉산역","en":"Dobongsan","x":127.04583,"y":37.68944,"l":["7호선","경의중앙선"],"a":"capital"},{"n":"도봉역","en":"Dobong","x":127.04528,"y":37.67917,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"도심역","en":"Dosim","x":127.22258,"y":37.57994,"l":["경의중앙선"],"a":"capital"},{"n":"도원역","en":"Dowon","x":126.64231,"y":37.46867,"l":["1호선"],"a":"capital"},{"n":"도화역","en":"Dohwa","x":126.66826,"y":37.46612,"l":["1호선"],"a":"capital"},{"n":"독립문역","en":"Dongnimmun","x":126.95792,"y":37.57451,"l":["3호선"],"a":"capital"},{"n":"독바위역","en":"Dokbawi","x":126.93278,"y":37.61861,"l":["6호선"],"a":"capital"},{"n":"독산역","en":"Doksan","x":126.88972,"y":37.46556,"l":["1호선"],"a":"capital"},{"n":"독정역","en":"Dokjeong","x":126.67599,"y":37.58491,"l":["인천2호선"],"a":"capital"},{"n":"돌곶이역","en":"Dolgoji","x":127.05639,"y":37.61056,"l":["6호선"],"a":"capital"},{"n":"동구릉역","en":"Donggureung","x":127.13805,"y":37.61064,"l":["8호선"],"a":"capital"},{"n":"동대문역","en":"Dongdaemun","x":127.00833,"y":37.57056,"l":["1호선"],"a":"capital"},{"n":"동대문역사문화공원역","en":"Dongdaemun History & Culture Park","x":127.00778,"y":37.565,"l":["2호선","5호선"],"a":"capital"},{"n":"동대입구역","en":"Dongguk University","x":127.00557,"y":37.55903,"l":["3호선"],"a":"capital"},{"n":"동두천역","en":"Dongducheon","x":127.05472,"y":37.92778,"l":["경의중앙선"],"a":"capital"},{"n":"동두천중앙역","en":"Dongducheon Jungang","x":127.05639,"y":37.90222,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"동래역","en":"Dongnae","x":129.09,"y":35.1976,"l":["동해선"],"a":"capital"},{"n":"동막역","en":"동막역","x":126.94449,"y":37.54595,"l":["경의중앙선"],"a":"capital"},{"n":"동막역","en":"Dongmak","x":126.67395,"y":37.39784,"l":["인천1호선"],"a":"capital"},{"n":"동묘앞역","en":"Dongmyo","x":127.01417,"y":37.57194,"l":["1호선","6호선"],"a":"capital"},{"n":"동백역","en":"Dongbaek","x":127.153,"y":37.2691,"l":["용인에버라인"],"a":"capital"},{"n":"동수역","en":"Dongsu","x":126.7183,"y":37.48536,"l":["인천1호선"],"a":"capital"},{"n":"동암역","en":"Dongam","x":126.70334,"y":37.47167,"l":["1호선"],"a":"capital"},{"n":"동오역","en":"Dong-o","x":127.057,"y":37.7452,"l":["의정부경전철"],"a":"capital"},{"n":"동인천역","en":"Dongincheon","x":126.63286,"y":37.47515,"l":["1호선"],"a":"capital"},{"n":"동작역","en":"Dongjak","x":126.98028,"y":37.50278,"l":["4호선","9호선"],"a":"capital"},{"n":"동천역","en":"Dongcheon","x":127.10288,"y":37.33787,"l":["신분당선"],"a":"capital"},{"n":"동춘역","en":"Dongchun","x":126.68013,"y":37.40415,"l":["인천1호선"],"a":"capital"},{"n":"두정역","en":"Dujeong","x":127.149,"y":36.83289,"l":["1호선"],"a":"capital"},{"n":"둔전역","en":"Dunjeon","x":127.214,"y":37.2672,"l":["용인에버라인"],"a":"capital"},{"n":"둔촌동역","en":"Dunchon-dong","x":127.13611,"y":37.52778,"l":["5호선"],"a":"capital"},{"n":"둔촌오륜역","en":"Dunchon–Oryun","x":127.13842,"y":37.51984,"l":["9호선"],"a":"capital"},{"n":"등촌역","en":"Deungchon","x":126.86472,"y":37.55111,"l":["9호선"],"a":"capital"},{"n":"디지털미디어시티역","en":"Digital Media City","x":126.90132,"y":37.57654,"l":["6호선","경의중앙선","공항철도"],"a":"capital"},{"n":"뚝섬역","en":"Ttukseom","x":127.0475,"y":37.54722,"l":["2호선"],"a":"capital"},{"n":"마곡나루역","en":"Magongnaru","x":126.829,"y":37.5672,"l":["9호선","공항철도"],"a":"capital"},{"n":"마곡역","en":"Magok","x":126.82542,"y":37.56017,"l":["5호선"],"a":"capital"},{"n":"마두역","en":"Madu","x":126.7774,"y":37.65208,"l":["3호선","일산선"],"a":"capital"},{"n":"마들역","en":"Madeul","x":127.05778,"y":37.66472,"l":["7호선"],"a":"capital"},{"n":"마산역","en":"Masan","x":126.64444,"y":37.64081,"l":["김포골드라인"],"a":"capital"},{"n":"마석역","en":"Maseok","x":127.31236,"y":37.6523,"l":["경춘선"],"a":"capital"},{"n":"마장역","en":"Majang","x":127.04306,"y":37.56611,"l":["5호선"],"a":"capital"},{"n":"마전역","en":"Majeon","x":127.05006,"y":37.79276,"l":["경의중앙선"],"a":"capital"},{"n":"마전역","en":"Majeon","x":126.66718,"y":37.5976,"l":["인천2호선"],"a":"capital"},{"n":"마천역","en":"Macheon","x":127.15278,"y":37.495,"l":["5호선"],"a":"capital"},{"n":"마포구청역","en":"Mapo-gu Office","x":126.90306,"y":37.56389,"l":["6호선"],"a":"capital"},{"n":"마포역","en":"Mapo","x":126.94611,"y":37.53972,"l":["5호선"],"a":"capital"},{"n":"만수역","en":"Mansu","x":126.73167,"y":37.455,"l":["인천2호선"],"a":"capital"},{"n":"망양역","en":"Mangyang","x":129.28825,"y":35.45598,"l":["동해선"],"a":"capital"},{"n":"망우역","en":"Mangu","x":127.09235,"y":37.5992,"l":["경의중앙선","경춘선"],"a":"capital"},{"n":"망원역","en":"Mangwon","x":126.91,"y":37.55611,"l":["6호선"],"a":"capital"},{"n":"망월사역","en":"Mangwolsa","x":127.0475,"y":37.71028,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"망포역","en":"Mangpo","x":127.05736,"y":37.2458,"l":["수인분당선"],"a":"capital"},{"n":"매교역","en":"Maegyo","x":127.01569,"y":37.26548,"l":["수인분당선"],"a":"capital"},{"n":"매봉역","en":"Maebong","x":127.04671,"y":37.48691,"l":["3호선"],"a":"capital"},{"n":"매탄권선역","en":"Maetan–Gwonseon","x":127.04,"y":37.253,"l":["수인분당선"],"a":"capital"},{"n":"먹골역","en":"Meokgol","x":127.07778,"y":37.61056,"l":["7호선"],"a":"capital"},{"n":"면목역","en":"Myeonmok","x":127.0875,"y":37.58861,"l":["7호선"],"a":"capital"},{"n":"명동역","en":"Myeong-dong","x":126.98666,"y":37.56094,"l":["4호선"],"a":"capital"},{"n":"명일역","en":"Myeongil","x":127.14389,"y":37.55139,"l":["5호선"],"a":"capital"},{"n":"명지대역","en":"Myongji University","x":127.19057,"y":37.23811,"l":["용인에버라인"],"a":"capital"},{"n":"명학역","en":"Myeonghak","x":126.93556,"y":37.385,"l":["1호선"],"a":"capital"},{"n":"모란역","en":"Moran","x":127.12972,"y":37.43139,"l":["8호선","수인분당선"],"a":"capital"},{"n":"모래내시장역","en":"Moraenae Market","x":126.71743,"y":37.45588,"l":["인천2호선"],"a":"capital"},{"n":"목동역","en":"Mok-dong","x":126.86483,"y":37.52606,"l":["5호선"],"a":"capital"},{"n":"몽촌토성역","en":"Mongchontoseong","x":127.11278,"y":37.5175,"l":["8호선"],"a":"capital"},{"n":"무악재역","en":"Muakjae","x":126.95035,"y":37.58225,"l":["3호선"],"a":"capital"},{"n":"문래역","en":"Mullae","x":126.895,"y":37.51889,"l":["2호선"],"a":"capital"},{"n":"문산역","en":"Munsan","x":126.78804,"y":37.85447,"l":["경의중앙선"],"a":"capital"},{"n":"문정역","en":"Munjeong","x":127.12236,"y":37.48593,"l":["8호선"],"a":"capital"},{"n":"문학경기장역","en":"Munhak Sports Complex","x":126.69785,"y":37.43489,"l":["인천1호선"],"a":"capital"},{"n":"미금역","en":"Migeum","x":127.10895,"y":37.34998,"l":["수인분당선"],"a":"capital"},{"n":"미생정역","en":"Hyochang","x":126.95883,"y":37.53947,"l":["경의중앙선"],"a":"capital"},{"n":"미아사거리역","en":"Miasageori","x":127.02999,"y":37.61321,"l":["4호선"],"a":"capital"},{"n":"미아역","en":"Mia","x":127.026,"y":37.6266,"l":["4호선"],"a":"capital"},{"n":"박촌역","en":"Bakchon","x":126.74535,"y":37.55422,"l":["인천1호선"],"a":"capital"},{"n":"반월역","en":"Banwol","x":126.90353,"y":37.31213,"l":["4호선"],"a":"capital"},{"n":"반포역","en":"Banpo","x":127.01167,"y":37.50806,"l":["7호선"],"a":"capital"},{"n":"발곡역","en":"Balgok","x":127.05289,"y":37.72698,"l":["의정부경전철"],"a":"capital"},{"n":"발산역","en":"Balsan","x":126.83722,"y":37.55861,"l":["5호선"],"a":"capital"},{"n":"방배역","en":"Bangbae","x":126.99778,"y":37.48139,"l":["2호선"],"a":"capital"},{"n":"방이역","en":"Bangi","x":127.12583,"y":37.50861,"l":["5호선"],"a":"capital"},{"n":"방학역","en":"Banghak","x":127.04417,"y":37.66722,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"방화역","en":"Banghwa","x":126.81278,"y":37.5775,"l":["5호선"],"a":"capital"},{"n":"배방역","en":"Baebang","x":127.05294,"y":36.77765,"l":["1호선"],"a":"capital"},{"n":"백마역","en":"Baengma","x":126.7944,"y":37.6583,"l":["경의중앙선"],"a":"capital"},{"n":"백석역","en":"Baekseok","x":126.78787,"y":37.64301,"l":["3호선","일산선"],"a":"capital"},{"n":"백양리역","en":"Baegyang-ri","x":127.61255,"y":37.82667,"l":["경춘선"],"a":"capital"},{"n":"버티고개역","en":"Beotigogae","x":127.00639,"y":37.54778,"l":["6호선"],"a":"capital"},{"n":"범계역","en":"Beomgye","x":126.95061,"y":37.38965,"l":["4호선"],"a":"capital"},{"n":"범골역","en":"Beomgol","x":127.044,"y":37.7287,"l":["의정부경전철"],"a":"capital"},{"n":"범일역","en":"Beomil","x":129.057,"y":35.1451,"l":["동해선"],"a":"capital"},{"n":"별내별가람역","en":"Byeollae Byeolgaram","x":127.11598,"y":37.66782,"l":["4호선"],"a":"capital"},{"n":"별내역","en":"Byeollae","x":127.12721,"y":37.64222,"l":["8호선","경춘선"],"a":"capital"},{"n":"보라매공원역","en":"Boramae Park","x":126.91863,"y":37.49426,"l":["신림선"],"a":"capital"},{"n":"보라매병원역","en":"Boramae Medical Center","x":126.9242,"y":37.49281,"l":["신림선"],"a":"capital"},{"n":"보라매역","en":"Boramae","x":126.92,"y":37.5,"l":["신림선"],"a":"capital"},{"n":"보문역","en":"Bomun","x":127.01972,"y":37.58556,"l":["6호선","우이신설선"],"a":"capital"},{"n":"보산역","en":"Bosan","x":127.05722,"y":37.91361,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"보정역","en":"Bojeong","x":127.10835,"y":37.3126,"l":["수인분당선"],"a":"capital"},{"n":"보평역","en":"Bopyeong","x":127.219,"y":37.259,"l":["용인에버라인"],"a":"capital"},{"n":"복정역","en":"Bokjeong","x":127.12694,"y":37.47083,"l":["8호선"],"a":"capital"},{"n":"봉명역","en":"Bongmyeong","x":127.13554,"y":36.80111,"l":["1호선"],"a":"capital"},{"n":"봉은사역","en":"Bongeunsa","x":127.06027,"y":37.51422,"l":["9호선"],"a":"capital"},{"n":"봉천역","en":"Bongcheon","x":126.94194,"y":37.48236,"l":["2호선"],"a":"capital"},{"n":"봉화산역","en":"Bonghwasan","x":127.09139,"y":37.6175,"l":["6호선"],"a":"capital"},{"n":"부개역","en":"Bugae","x":126.74061,"y":37.48858,"l":["1호선"],"a":"capital"},{"n":"부발역","en":"Bubal","x":127.48853,"y":37.25989,"l":["경강선"],"a":"capital"},{"n":"부산원동역","en":"Busanwondong","x":129.11417,"y":35.19361,"l":["동해선"],"a":"capital"},{"n":"부전역","en":"Bujeon","x":129.06,"y":35.1646,"l":["동해선"],"a":"capital"},{"n":"부천시청역","en":"Bucheon City Hall","x":126.76356,"y":37.50461,"l":["7호선"],"a":"capital"},{"n":"부천역","en":"Bucheon","x":126.78266,"y":37.48396,"l":["1호선"],"a":"capital"},{"n":"부천종합운동장역","en":"Bucheon Stadium","x":126.79735,"y":37.50538,"l":["7호선"],"a":"capital"},{"n":"부평구청역","en":"Bupyeong-gu Office","x":126.72054,"y":37.50841,"l":["7호선","인천1호선"],"a":"capital"},{"n":"부평삼거리역","en":"Bupyeongsamgeori","x":126.71022,"y":37.47758,"l":["인천1호선"],"a":"capital"},{"n":"부평시장역","en":"Bupyeong Market","x":126.72221,"y":37.49828,"l":["인천1호선"],"a":"capital"},{"n":"부평역","en":"Bupyeong","x":126.72407,"y":37.48955,"l":["1호선","인천1호선"],"a":"capital"},{"n":"북한산보국문역","en":"Bukhansan Bogungmun","x":127.00792,"y":37.61253,"l":["우이신설선"],"a":"capital"},{"n":"북한산우이역","en":"Bukhansan Ui","x":127.0125,"y":37.66333,"l":["우이신설선"],"a":"capital"},{"n":"불광역","en":"Bulgwang","x":126.92951,"y":37.61083,"l":["3호선","6호선"],"a":"capital"},{"n":"빈정역","en":"Binjeong","x":126.8658,"y":37.26849,"l":["수인분당선"],"a":"capital"},{"n":"사가정역","en":"Sagajeong","x":127.08833,"y":37.58083,"l":["7호선"],"a":"capital"},{"n":"사당역","en":"Sadang","x":126.98161,"y":37.4765,"l":["2호선"],"a":"capital"},{"n":"사릉역","en":"Sareung","x":127.17892,"y":37.65039,"l":["경춘선"],"a":"capital"},{"n":"사리역","en":"Sari","x":126.85719,"y":37.29087,"l":["수인분당선"],"a":"capital"},{"n":"사우역","en":"Sau","x":126.71972,"y":37.62036,"l":["김포골드라인"],"a":"capital"},{"n":"사평역","en":"Sapyeong","x":127.01522,"y":37.50416,"l":["9호선"],"a":"capital"},{"n":"산곡역","en":"Sangok","x":126.70351,"y":37.50855,"l":["7호선"],"a":"capital"},{"n":"산본역","en":"Sanbon","x":126.93301,"y":37.35809,"l":["4호선"],"a":"capital"},{"n":"산성역","en":"Sanseong","x":127.15,"y":37.45694,"l":["8호선"],"a":"capital"},{"n":"삼가역","en":"Samga","x":127.168,"y":37.2422,"l":["용인에버라인"],"a":"capital"},{"n":"삼각지역","en":"Samgakji","x":126.97393,"y":37.53551,"l":["6호선"],"a":"capital"},{"n":"삼동역","en":"Samdong","x":127.20354,"y":37.4088,"l":["경강선"],"a":"capital"},{"n":"삼산체육관역","en":"Samsan Gymnasium","x":126.74208,"y":37.50643,"l":["7호선"],"a":"capital"},{"n":"삼성역","en":"Samseong","x":127.06319,"y":37.50887,"l":["2호선"],"a":"capital"},{"n":"삼성중앙역","en":"Samseongjungang","x":127.0525,"y":37.51278,"l":["9호선"],"a":"capital"},{"n":"삼송역","en":"Samsong","x":126.89546,"y":37.65304,"l":["일산선"],"a":"capital"},{"n":"삼양사거리역","en":"Samyangsageori","x":127.02058,"y":37.62111,"l":["우이신설선"],"a":"capital"},{"n":"삼양역","en":"Samyang","x":127.01819,"y":37.62658,"l":["우이신설선"],"a":"capital"},{"n":"삼전역","en":"Samjeon","x":127.08721,"y":37.50453,"l":["9호선"],"a":"capital"},{"n":"상갈역","en":"Sanggal","x":127.10872,"y":37.2618,"l":["수인분당선"],"a":"capital"},{"n":"상계역","en":"Sanggye","x":127.07344,"y":37.66095,"l":["4호선"],"a":"capital"},{"n":"상도역","en":"Sangdo","x":126.94778,"y":37.50278,"l":["7호선"],"a":"capital"},{"n":"상동역","en":"Sang-dong","x":126.75308,"y":37.50577,"l":["7호선"],"a":"capital"},{"n":"상록수역","en":"Sangnoksu","x":126.86641,"y":37.30271,"l":["4호선"],"a":"capital"},{"n":"상봉역","en":"Sangbong","x":127.08576,"y":37.59557,"l":["7호선","경의중앙선"],"a":"capital"},{"n":"상수역","en":"Sangsu","x":126.9225,"y":37.54778,"l":["6호선"],"a":"capital"},{"n":"상왕십리역","en":"Sangwangsimni","x":127.02944,"y":37.56417,"l":["2호선"],"a":"capital"},{"n":"상월곡역","en":"Sangwolgok","x":127.04833,"y":37.60639,"l":["6호선"],"a":"capital"},{"n":"상일동역","en":"Sangil-dong","x":127.16583,"y":37.55667,"l":["5호선"],"a":"capital"},{"n":"상천역","en":"Sangcheon","x":127.45385,"y":37.76978,"l":["경춘선"],"a":"capital"},{"n":"상현역","en":"Sanghyeon","x":127.06915,"y":37.29703,"l":["신분당선"],"a":"capital"},{"n":"새말역","en":"Sae-mal","x":127.064,"y":37.7488,"l":["의정부경전철"],"a":"capital"},{"n":"새절역","en":"Saejeol","x":126.91361,"y":37.59111,"l":["6호선"],"a":"capital"},{"n":"샛강역","en":"Saetgang","x":126.92806,"y":37.5175,"l":["9호선","신림선"],"a":"capital"},{"n":"서강대역","en":"Sogang University","x":126.93539,"y":37.55213,"l":["경의중앙선"],"a":"capital"},{"n":"서대문역","en":"Seodaemun","x":126.96664,"y":37.56575,"l":["5호선"],"a":"capital"},{"n":"서동탄역","en":"Seodongtan","x":127.05204,"y":37.19567,"l":["1호선"],"a":"capital"},{"n":"서부여성회관역","en":"West Woman's Community Center","x":126.67586,"y":37.5003,"l":["인천2호선"],"a":"capital"},{"n":"서빙고역","en":"Seobinggo","x":126.98856,"y":37.51957,"l":["경의중앙선"],"a":"capital"},{"n":"서생역","en":"Seosaeng","x":129.29231,"y":35.34481,"l":["동해선"],"a":"capital"},{"n":"서울대벤처타운역","en":"Seoul National University Venture Town","x":126.93341,"y":37.47218,"l":["신림선"],"a":"capital"},{"n":"서울대입구역","en":"Seoul National University","x":126.95278,"y":37.48111,"l":["2호선"],"a":"capital"},{"n":"서울숲역","en":"Seoul Forest","x":127.04469,"y":37.54365,"l":["수인분당선"],"a":"capital"},{"n":"서울역","en":"Seoul","x":126.972,"y":37.5558,"l":["1호선","경의중앙선","공항철도"],"a":"capital"},{"n":"서울지방병무청역","en":"Seoul Regional Military Manpower Administration","x":126.92229,"y":37.50498,"l":["신림선"],"a":"capital"},{"n":"서원역","en":"Seowon","x":126.93339,"y":37.478,"l":["신림선"],"a":"capital"},{"n":"서정리역","en":"Seojeong-ri","x":127.05389,"y":37.05639,"l":["1호선"],"a":"capital"},{"n":"서초역","en":"Seocho","x":127.00806,"y":37.49194,"l":["2호선"],"a":"capital"},{"n":"서해구청역","en":"Seohae-gu Office","x":126.67686,"y":37.54401,"l":["인천2호선"],"a":"capital"},{"n":"서현역","en":"Seohyeon","x":127.12329,"y":37.38512,"l":["수인분당선"],"a":"capital"},{"n":"서화성역","en":"Seohwaseong","x":126.787,"y":37.248,"l":["서해선"],"a":"capital"},{"n":"석계역","en":"Seokgye","x":127.06528,"y":37.61472,"l":["1호선","6호선","경의중앙선"],"a":"capital"},{"n":"석남역","en":"Seongnam","x":126.67621,"y":37.50621,"l":["7호선","인천2호선"],"a":"capital"},{"n":"석바위시장역","en":"Seokbawi Market","x":126.69239,"y":37.45768,"l":["인천2호선"],"a":"capital"},{"n":"석불역","en":"Seokbul","x":127.65484,"y":37.46004,"l":["경의중앙선"],"a":"capital"},{"n":"석수역","en":"Seoksu","x":126.9025,"y":37.43444,"l":["1호선"],"a":"capital"},{"n":"석천사거리역","en":"Seokcheon Sageori","x":126.71082,"y":37.45677,"l":["인천2호선"],"a":"capital"},{"n":"석촌고분역","en":"Seokchon Ancient Tomb","x":127.09661,"y":37.50244,"l":["9호선"],"a":"capital"},{"n":"석촌역","en":"Seokchon","x":127.10694,"y":37.50528,"l":["8호선","9호선"],"a":"capital"},{"n":"선릉역","en":"Seolleung","x":127.04899,"y":37.50445,"l":["2호선","수인분당선"],"a":"capital"},{"n":"선바위역","en":"Seonbawi","x":127.00214,"y":37.45186,"l":["4호선"],"a":"capital"},{"n":"선부역","en":"Seonbu","x":126.80992,"y":37.33436,"l":["서해선"],"a":"capital"},{"n":"선유도역","en":"Seonyudo","x":126.89389,"y":37.53778,"l":["9호선"],"a":"capital"},{"n":"선정릉역","en":"Seonjeongneung","x":127.04385,"y":37.5103,"l":["9호선","수인분당선"],"a":"capital"},{"n":"선학역","en":"Seonhak","x":126.69898,"y":37.42701,"l":["인천1호선"],"a":"capital"},{"n":"성균관대역","en":"Sungkyunkwan University","x":126.97222,"y":37.30028,"l":["1호선"],"a":"capital"},{"n":"성남역","en":"Seongnam","x":127.11942,"y":37.39473,"l":["경강선"],"a":"capital"},{"n":"성복역","en":"Seongbok","x":127.0802,"y":37.3132,"l":["신분당선"],"a":"capital"},{"n":"성수역","en":"Seongsu","x":127.05611,"y":37.54444,"l":["2호선"],"a":"capital"},{"n":"성신여대입구역","en":"Sungshin Women's University","x":127.01637,"y":37.5926,"l":["우이신설선"],"a":"capital"},{"n":"성환역","en":"Seonghwan","x":127.12778,"y":36.91556,"l":["1호선"],"a":"capital"},{"n":"세류역","en":"Seryu","x":127.01417,"y":37.24417,"l":["1호선"],"a":"capital"},{"n":"세마역","en":"Sema","x":127.04333,"y":37.1875,"l":["1호선"],"a":"capital"},{"n":"세종대왕릉역","en":"Sejongdaewangneung","x":127.5708,"y":37.29365,"l":["경강선"],"a":"capital"},{"n":"센텀역","en":"Centum","x":129.12451,"y":35.17945,"l":["동해선"],"a":"capital"},{"n":"센트럴파크역","en":"Central Park","x":126.63459,"y":37.39303,"l":["인천1호선"],"a":"capital"},{"n":"소래포구역","en":"Soraepogu","x":126.73354,"y":37.40097,"l":["수인분당선"],"a":"capital"},{"n":"소사역","en":"Sosa","x":126.79545,"y":37.48273,"l":["서해선"],"a":"capital"},{"n":"소새울역","en":"Sosaeul","x":126.79739,"y":37.46822,"l":["서해선"],"a":"capital"},{"n":"소요산역","en":"Soyosan","x":127.06083,"y":37.94861,"l":["경의중앙선"],"a":"capital"},{"n":"솔밭공원역","en":"Solbat Park","x":127.01325,"y":37.65597,"l":["우이신설선"],"a":"capital"},{"n":"솔샘역","en":"Solsaem","x":127.01325,"y":37.62025,"l":["우이신설선"],"a":"capital"},{"n":"송내역","en":"Songnae","x":126.7528,"y":37.48759,"l":["1호선"],"a":"capital"},{"n":"송도달빛축제공원역","en":"Songdo Moonlight Festival Park","x":126.62611,"y":37.40681,"l":["인천1호선"],"a":"capital"},{"n":"송도역","en":"Songdo","x":126.65448,"y":37.42971,"l":["수인분당선"],"a":"capital"},{"n":"송산역","en":"Songsan","x":127.087,"y":37.7372,"l":["의정부경전철"],"a":"capital"},{"n":"송정역","en":"Songjeong","x":126.81194,"y":37.56111,"l":["5호선"],"a":"capital"},{"n":"송정역","en":"Songjeong","x":129.2,"y":35.1809,"l":["동해선"],"a":"capital"},{"n":"송탄역","en":"Songtan","x":127.05417,"y":37.07528,"l":["1호선"],"a":"capital"},{"n":"송파나루역","en":"Songpanaru","x":127.11279,"y":37.51125,"l":["9호선"],"a":"capital"},{"n":"송파역","en":"Songpa","x":127.1122,"y":37.49974,"l":["8호선"],"a":"capital"},{"n":"수내역","en":"Sunae","x":127.11428,"y":37.37855,"l":["수인분당선"],"a":"capital"},{"n":"수락산역","en":"Suraksan","x":127.05528,"y":37.67778,"l":["7호선"],"a":"capital"},{"n":"수리산역","en":"Surisan","x":126.92546,"y":37.35018,"l":["4호선"],"a":"capital"},{"n":"수색역","en":"Susaek","x":126.89395,"y":37.58176,"l":["경의중앙선"],"a":"capital"},{"n":"수서역","en":"Suseo","x":127.10194,"y":37.48694,"l":["3호선","수인분당선"],"a":"capital"},{"n":"수원시청역","en":"Suwon City Hall","x":127.031,"y":37.2619,"l":["수인분당선"],"a":"capital"},{"n":"수유역","en":"Suyu","x":127.02574,"y":37.63806,"l":["4호선"],"a":"capital"},{"n":"수지구청역","en":"Suji-gu Office","x":127.09527,"y":37.32283,"l":["신분당선"],"a":"capital"},{"n":"수진역","en":"Sujin","x":127.14083,"y":37.4375,"l":["8호선"],"a":"capital"},{"n":"수철리역","en":"Sucheol-ri","x":127.02298,"y":37.54335,"l":["경의중앙선"],"a":"capital"},{"n":"숙대입구역","en":"Sookmyung Women's University","x":126.97213,"y":37.54456,"l":["4호선"],"a":"capital"},{"n":"숭실대입구역","en":"Soongsil University","x":126.95389,"y":37.49611,"l":["7호선"],"a":"capital"},{"n":"숭의역","en":"Sungui","x":126.63831,"y":37.46081,"l":["수인분당선"],"a":"capital"},{"n":"시민공원역","en":"Citizens Park","x":126.68111,"y":37.45833,"l":["인천2호선"],"a":"capital"},{"n":"시우역","en":"Siu","x":126.79572,"y":37.31308,"l":["서해선"],"a":"capital"},{"n":"시청·용인대역","en":"City Hall–Yongin University","x":127.179,"y":37.2395,"l":["용인에버라인"],"a":"capital"},{"n":"시청역","en":"City Hall","x":126.97694,"y":37.56472,"l":["1호선","2호선"],"a":"capital"},{"n":"시흥능곡역","en":"Siheung Neunggok","x":126.80889,"y":37.37014,"l":["서해선"],"a":"capital"},{"n":"시흥대야역","en":"Siheung Daeya","x":126.793,"y":37.45022,"l":["서해선"],"a":"capital"},{"n":"시흥시청역","en":"Siheung City Hall","x":126.8065,"y":37.3805,"l":["서해선"],"a":"capital"},{"n":"신갈역","en":"Singal","x":127.10778,"y":37.31611,"l":["수인분당선"],"a":"capital"},{"n":"신검단중앙역","en":"Singeomdanjungang","x":126.69859,"y":37.60265,"l":["인천1호선"],"a":"capital"},{"n":"신금호역","en":"Singeumho","x":127.02111,"y":37.55444,"l":["5호선"],"a":"capital"},{"n":"신길역","en":"Singil","x":126.9175,"y":37.51694,"l":["1호선","5호선"],"a":"capital"},{"n":"신내역","en":"Sinnae","x":127.1032,"y":37.6129,"l":["6호선","경춘선"],"a":"capital"},{"n":"신논현역","en":"Sinnonhyeon","x":127.02444,"y":37.50444,"l":["9호선","신분당선"],"a":"capital"},{"n":"신답역","en":"Sindap","x":127.04652,"y":37.57001,"l":["2호선"],"a":"capital"},{"n":"신당역","en":"Sindang","x":127.01944,"y":37.56556,"l":["2호선","6호선"],"a":"capital"},{"n":"신대방삼거리역","en":"Sindaebangsamgeori","x":126.92833,"y":37.49972,"l":["7호선"],"a":"capital"},{"n":"신대방역","en":"Sindaebang","x":126.91306,"y":37.48722,"l":["2호선"],"a":"capital"},{"n":"신도림역","en":"Sindorim","x":126.89111,"y":37.50917,"l":["1호선","2호선"],"a":"capital"},{"n":"신둔도예촌역","en":"Shindun-Doyechon","x":127.4052,"y":37.3155,"l":["경강선"],"a":"capital"},{"n":"신림역","en":"Sillim","x":126.92972,"y":37.48417,"l":["2호선","신림선"],"a":"capital"},{"n":"신목동역","en":"Sinmokdong","x":126.88306,"y":37.54417,"l":["9호선"],"a":"capital"},{"n":"신반포역","en":"Sinbanpo","x":126.99583,"y":37.50333,"l":["9호선"],"a":"capital"},{"n":"신방화역","en":"Sinbanghwa","x":126.81667,"y":37.5675,"l":["9호선"],"a":"capital"},{"n":"신사역","en":"Sinsa","x":127.01975,"y":37.51621,"l":["3호선","신분당선"],"a":"capital"},{"n":"신설동역","en":"Sinseol-dong","x":127.02345,"y":37.57548,"l":["1호선","2호선","경의중앙선","우이신설선"],"a":"capital"},{"n":"신연수역","en":"Sinyeonsu","x":126.69393,"y":37.41804,"l":["인천1호선"],"a":"capital"},{"n":"신용산역","en":"Sinyongsan","x":126.9679,"y":37.52913,"l":["4호선"],"a":"capital"},{"n":"신원역","en":"Sinwon","x":127.37248,"y":37.52598,"l":["경의중앙선"],"a":"capital"},{"n":"신이문역","en":"Sinimun","x":127.0675,"y":37.6025,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"신정역","en":"Sinjeong","x":126.85628,"y":37.525,"l":["5호선"],"a":"capital"},{"n":"신중동역","en":"Sinjungdong","x":126.77616,"y":37.50308,"l":["7호선"],"a":"capital"},{"n":"신천역","en":"Sincheon","x":126.78675,"y":37.43919,"l":["서해선"],"a":"capital"},{"n":"신촌역","en":"Sinchon","x":126.93694,"y":37.55528,"l":["2호선"],"a":"capital"},{"n":"신촌역","en":"Sinchon","x":126.943,"y":37.5597,"l":["경의중앙선"],"a":"capital"},{"n":"신포역","en":"Sinpo","x":126.62397,"y":37.46878,"l":["수인분당선"],"a":"capital"},{"n":"신풍역","en":"Sinpung","x":126.91,"y":37.5,"l":["7호선"],"a":"capital"},{"n":"신해운대역","en":"Sinhaeundae","x":129.177,"y":35.1817,"l":["동해선"],"a":"capital"},{"n":"신현역","en":"Sinhyeon","x":126.78783,"y":37.40967,"l":["서해선"],"a":"capital"},{"n":"신흥역","en":"Sinheung","x":127.1475,"y":37.44083,"l":["8호선"],"a":"capital"},{"n":"쌍문역","en":"Ssangmun","x":127.03471,"y":37.64859,"l":["4호선"],"a":"capital"},{"n":"쌍용역","en":"Ssangyong","x":127.1212,"y":36.79379,"l":["1호선"],"a":"capital"},{"n":"아라역","en":"Ara","x":126.71336,"y":37.59214,"l":["인천1호선"],"a":"capital"},{"n":"아산역","en":"Asan","x":127.10458,"y":36.79218,"l":["1호선"],"a":"capital"},{"n":"아시아드경기장역","en":"Asiad Stadium","x":126.67712,"y":37.55131,"l":["인천2호선"],"a":"capital"},{"n":"아신역","en":"Asin","x":127.44299,"y":37.51393,"l":["경의중앙선"],"a":"capital"},{"n":"아차산역","en":"Achasan","x":127.08963,"y":37.55198,"l":["5호선"],"a":"capital"},{"n":"아현리역","en":"Ahyeon-ri","x":126.956,"y":37.5616,"l":["경의중앙선"],"a":"capital"},{"n":"아현역","en":"Ahyeon","x":126.95616,"y":37.55741,"l":["2호선"],"a":"capital"},{"n":"안국역","en":"Anguk","x":126.98543,"y":37.57644,"l":["3호선"],"a":"capital"},{"n":"안락역","en":"Allak","x":129.104,"y":35.196,"l":["동해선"],"a":"capital"},{"n":"안산역","en":"Ansan","x":126.78845,"y":37.32709,"l":["4호선"],"a":"capital"},{"n":"안암역","en":"Anam","x":127.02917,"y":37.58639,"l":["6호선"],"a":"capital"},{"n":"안양역","en":"Anyang","x":126.9225,"y":37.40222,"l":["1호선"],"a":"capital"},{"n":"암사역","en":"Amsa","x":127.1275,"y":37.55,"l":["8호선"],"a":"capital"},{"n":"암사역사공원역","en":"Amsa History Park","x":127.13578,"y":37.55679,"l":["8호선"],"a":"capital"},{"n":"압구정로데오역","en":"Apgujeong Rodeo","x":127.04063,"y":37.52763,"l":["수인분당선"],"a":"capital"},{"n":"압구정역","en":"Apgujeong","x":127.02833,"y":37.52742,"l":["3호선"],"a":"capital"},{"n":"애오개역","en":"Aeogae","x":126.95667,"y":37.55344,"l":["5호선"],"a":"capital"},{"n":"야당역","en":"Yadang","x":126.7616,"y":37.7129,"l":["경의중앙선"],"a":"capital"},{"n":"야목역","en":"Yamok","x":126.88403,"y":37.26125,"l":["수인분당선"],"a":"capital"},{"n":"야탑역","en":"Yatap","x":127.12869,"y":37.41134,"l":["수인분당선"],"a":"capital"},{"n":"약수역","en":"Yaksu","x":127.01016,"y":37.55406,"l":["6호선"],"a":"capital"},{"n":"양수역","en":"Yangsu","x":127.329,"y":37.5456,"l":["경의중앙선"],"a":"capital"},{"n":"양원역","en":"Yangwon","x":127.10789,"y":37.60654,"l":["경의중앙선"],"a":"capital"},{"n":"양재시민의숲역","en":"Yangjae Citizen's Forest","x":127.038,"y":37.4699,"l":["신분당선"],"a":"capital"},{"n":"양재역","en":"Yangjae","x":127.03389,"y":37.48444,"l":["신분당선"],"a":"capital"},{"n":"양정역","en":"Yangjeong","x":127.194,"y":37.6054,"l":["경의중앙선"],"a":"capital"},{"n":"양주역","en":"Yangju","x":127.04472,"y":37.77444,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"양천향교역","en":"Yangcheonhyanggyo","x":126.84139,"y":37.56833,"l":["9호선"],"a":"capital"},{"n":"양촌역","en":"Yangchon","x":126.61469,"y":37.64164,"l":["김포골드라인"],"a":"capital"},{"n":"양평역","en":"Yangpyeong","x":126.88611,"y":37.52556,"l":["5호선"],"a":"capital"},{"n":"양평역","en":"Yangpyeong","x":127.492,"y":37.4928,"l":["경의중앙선"],"a":"capital"},{"n":"어룡역","en":"Eoryong","x":127.085,"y":37.7427,"l":["의정부경전철"],"a":"capital"},{"n":"어린이대공원역","en":"Children's Grand Park","x":127.07444,"y":37.54778,"l":["7호선"],"a":"capital"},{"n":"어정역","en":"Eojeong","x":127.144,"y":37.275,"l":["용인에버라인"],"a":"capital"},{"n":"어천역","en":"Eocheon","x":126.90917,"y":37.24972,"l":["수인분당선"],"a":"capital"},{"n":"언주역","en":"Eonju","x":127.03389,"y":37.50722,"l":["9호선"],"a":"capital"},{"n":"여의나루역","en":"Yeouinaru","x":126.93281,"y":37.52706,"l":["5호선"],"a":"capital"},{"n":"여의도역","en":"Yeouido","x":126.92417,"y":37.52167,"l":["5호선","9호선"],"a":"capital"},{"n":"여주역","en":"Yeoju","x":127.62859,"y":37.28287,"l":["경강선"],"a":"capital"},{"n":"역곡역","en":"Yeokgok","x":126.81159,"y":37.48512,"l":["1호선"],"a":"capital"},{"n":"역삼역","en":"Yeoksam","x":127.03689,"y":37.50079,"l":["2호선"],"a":"capital"},{"n":"역촌역","en":"Yeokchon","x":126.92278,"y":37.60611,"l":["6호선"],"a":"capital"},{"n":"연수역","en":"Yeonsu","x":126.679,"y":37.4178,"l":["수인분당선"],"a":"capital"},{"n":"연신내역","en":"Yeonsinnae","x":126.92133,"y":37.61882,"l":["6호선"],"a":"capital"},{"n":"염창역","en":"Yeomchang","x":126.87472,"y":37.54694,"l":["9호선"],"a":"capital"},{"n":"영등포구청역","en":"Yeongdeungpo-gu Office","x":126.89661,"y":37.52578,"l":["2호선","5호선"],"a":"capital"},{"n":"영등포시장역","en":"Yeongdeungpo Market","x":126.90506,"y":37.52267,"l":["5호선"],"a":"capital"},{"n":"영등포역","en":"Yeongdeungpo Metro","x":126.90778,"y":37.51556,"l":["1호선"],"a":"capital"},{"n":"영종역","en":"Yeongjong","x":126.52361,"y":37.51139,"l":["공항철도"],"a":"capital"},{"n":"영통역","en":"Yeongtong","x":127.071,"y":37.2515,"l":["수인분당선"],"a":"capital"},{"n":"예술회관역","en":"Arts Center","x":126.70099,"y":37.44951,"l":["인천1호선"],"a":"capital"},{"n":"오금역","en":"Ogeum","x":127.12806,"y":37.50194,"l":["3호선","5호선"],"a":"capital"},{"n":"오남역","en":"Onam","x":127.19295,"y":37.70554,"l":["4호선"],"a":"capital"},{"n":"오류동역","en":"Oryu-dong","x":126.84533,"y":37.49449,"l":["1호선"],"a":"capital"},{"n":"오리역","en":"Ori","x":127.10894,"y":37.33978,"l":["수인분당선"],"a":"capital"},{"n":"오목교역","en":"Omokgyo","x":126.87514,"y":37.52447,"l":["5호선"],"a":"capital"},{"n":"오목천역","en":"Omokcheon","x":126.96374,"y":37.24331,"l":["수인분당선"],"a":"capital"},{"n":"오빈역","en":"Obin","x":127.47385,"y":37.50603,"l":["경의중앙선"],"a":"capital"},{"n":"오산대역","en":"Osan College","x":127.06306,"y":37.16944,"l":["1호선"],"a":"capital"},{"n":"오산역","en":"Osan","x":127.06722,"y":37.14556,"l":["1호선"],"a":"capital"},{"n":"오시리아역","en":"OSIRIA","x":129.20836,"y":35.19631,"l":["동해선"],"a":"capital"},{"n":"오이도역","en":"Oido","x":126.73841,"y":37.36203,"l":["4호선","수인분당선"],"a":"capital"},{"n":"옥수역","en":"Oksu","x":127.01888,"y":37.54061,"l":["경의중앙선"],"a":"capital"},{"n":"온수역","en":"Onsu","x":126.82304,"y":37.49203,"l":["7호선"],"a":"capital"},{"n":"올림픽공원역","en":"Olympic Park","x":127.13087,"y":37.51614,"l":["5호선","9호선"],"a":"capital"},{"n":"완정역","en":"Wanjeong","x":126.67303,"y":37.59287,"l":["인천2호선"],"a":"capital"},{"n":"왕길역","en":"Wanggil","x":126.64236,"y":37.59518,"l":["인천2호선"],"a":"capital"},{"n":"왕십리역","en":"Wangsimni","x":127.03863,"y":37.56131,"l":["2호선","5호선","경의중앙선","수인분당선"],"a":"capital"},{"n":"외대앞역","en":"Hankuk University of Foreign Studies","x":127.06278,"y":37.595,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"용답역","en":"Yongdap","x":127.0509,"y":37.56188,"l":["2호선"],"a":"capital"},{"n":"용두역","en":"Yongdu","x":127.03807,"y":37.574,"l":["2호선"],"a":"capital"},{"n":"용마산역","en":"Yongmasan","x":127.08667,"y":37.57361,"l":["7호선"],"a":"capital"},{"n":"용문역","en":"Yongmun","x":127.595,"y":37.4822,"l":["경의중앙선"],"a":"capital"},{"n":"용산역","en":"Yongsan","x":126.96509,"y":37.53014,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"용유역","en":"Yongyu","x":126.425,"y":37.425,"l":["공항철도"],"a":"capital"},{"n":"용인중앙시장역","en":"Yongin Jungang Market","x":127.209,"y":37.238,"l":["용인에버라인"],"a":"capital"},{"n":"우장산역","en":"Ujangsan","x":126.83639,"y":37.54889,"l":["5호선"],"a":"capital"},{"n":"운길산역","en":"Ungilsan","x":127.31,"y":37.5548,"l":["경의중앙선"],"a":"capital"},{"n":"운서역","en":"Unseo","x":126.49361,"y":37.49278,"l":["공항철도"],"a":"capital"},{"n":"운양역","en":"Unyang","x":126.68383,"y":37.65386,"l":["김포골드라인"],"a":"capital"},{"n":"운연역","en":"Unyeon","x":126.75899,"y":37.43835,"l":["인천2호선"],"a":"capital"},{"n":"운정역","en":"Unjeong","x":126.7671,"y":37.72563,"l":["경의중앙선"],"a":"capital"},{"n":"운천역","en":"Uncheon","x":126.77046,"y":37.87942,"l":["경의중앙선"],"a":"capital"},{"n":"원당역","en":"Wondang","x":126.84306,"y":37.65328,"l":["일산선"],"a":"capital"},{"n":"원덕역","en":"Wondeok","x":127.547,"y":37.4686,"l":["경의중앙선"],"a":"capital"},{"n":"원시역","en":"Wonsi","x":126.78681,"y":37.30264,"l":["서해선"],"a":"capital"},{"n":"원인재역","en":"Woninjae","x":126.68791,"y":37.41241,"l":["수인분당선","인천1호선"],"a":"capital"},{"n":"원종역","en":"Wonjong","x":126.80483,"y":37.52406,"l":["서해선"],"a":"capital"},{"n":"원흥역","en":"Wonheung","x":126.843,"y":37.6533,"l":["일산선"],"a":"capital"},{"n":"월계역","en":"Wolgye","x":127.05806,"y":37.63167,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"월곡역","en":"Wolgok","x":127.04167,"y":37.60194,"l":["6호선"],"a":"capital"},{"n":"월곶역","en":"Wolgot","x":126.743,"y":37.3918,"l":["수인분당선"],"a":"capital"},{"n":"월내역","en":"Wolnae","x":129.275,"y":35.3262,"l":["동해선"],"a":"capital"},{"n":"월드컵경기장역","en":"World Cup Stadium","x":126.89917,"y":37.56972,"l":["6호선"],"a":"capital"},{"n":"월롱역","en":"Wollong","x":126.79294,"y":37.79525,"l":["경의중앙선"],"a":"capital"},{"n":"을지로3가역","en":"Euljiro 3-ga","x":126.99278,"y":37.56629,"l":["2호선"],"a":"capital"},{"n":"을지로4가역","en":"Euljiro 4-ga","x":126.99806,"y":37.56667,"l":["2호선","5호선"],"a":"capital"},{"n":"을지로입구역","en":"Euljiro 1-ga","x":126.9825,"y":37.56611,"l":["2호선"],"a":"capital"},{"n":"응봉역","en":"Eungbong","x":127.03518,"y":37.55083,"l":["경의중앙선"],"a":"capital"},{"n":"응암역","en":"Eungam","x":126.91556,"y":37.59833,"l":["6호선"],"a":"capital"},{"n":"의왕역","en":"Uiwang","x":126.94833,"y":37.32111,"l":["1호선"],"a":"capital"},{"n":"의정부시청역","en":"Uijeongbu City Hall","x":127.035,"y":37.7391,"l":["의정부경전철"],"a":"capital"},{"n":"의정부역","en":"Uijeongbu","x":127.04611,"y":37.73806,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"의정부중앙역","en":"Uijeongbu Jung-ang","x":127.05,"y":37.7436,"l":["의정부경전철"],"a":"capital"},{"n":"이대역","en":"Ewha Womans University","x":126.94583,"y":37.55667,"l":["2호선"],"a":"capital"},{"n":"이매역","en":"Imae","x":127.12837,"y":37.39573,"l":["경강선","수인분당선"],"a":"capital"},{"n":"이수역","en":"Isu","x":126.98204,"y":37.48777,"l":["7호선"],"a":"capital"},{"n":"이천역","en":"Icheon","x":127.44203,"y":37.26453,"l":["경강선"],"a":"capital"},{"n":"이촌역","en":"Ichon","x":126.97316,"y":37.52254,"l":["경의중앙선"],"a":"capital"},{"n":"이태원역","en":"Itaewon","x":126.99389,"y":37.53444,"l":["6호선"],"a":"capital"},{"n":"인덕원역","en":"Indeogwon","x":126.97669,"y":37.402,"l":["4호선"],"a":"capital"},{"n":"인천가좌역","en":"Incheon Gajwa","x":126.67524,"y":37.49046,"l":["인천2호선"],"a":"capital"},{"n":"인천공항1터미널역","en":"Incheon International Airport Terminal 1","x":126.45264,"y":37.44738,"l":["공항철도"],"a":"capital"},{"n":"인천공항2터미널역","en":"Incheon International Airport Terminal 2","x":126.43415,"y":37.46766,"l":["공항철도"],"a":"capital"},{"n":"인천논현역","en":"Incheon Nonhyeon","x":126.72249,"y":37.40064,"l":["수인분당선"],"a":"capital"},{"n":"인천대공원역","en":"Incheon Grand Park","x":126.75305,"y":37.44845,"l":["인천2호선"],"a":"capital"},{"n":"인천대입구역","en":"Incheon National University","x":126.639,"y":37.3859,"l":["인천1호선"],"a":"capital"},{"n":"인천시청역","en":"Incheon City Hall","x":126.70207,"y":37.45686,"l":["인천1호선","인천2호선"],"a":"capital"},{"n":"인천역","en":"Incheon","x":126.61694,"y":37.47583,"l":["1호선","수인분당선"],"a":"capital"},{"n":"인천터미널역","en":"Incheon Bus Terminal","x":126.69964,"y":37.44224,"l":["인천1호선"],"a":"capital"},{"n":"인하대역","en":"Inha University","x":126.64964,"y":37.44847,"l":["수인분당선"],"a":"capital"},{"n":"일광역","en":"Ilgwang","x":129.23282,"y":35.26655,"l":["동해선"],"a":"capital"},{"n":"일산역","en":"Ilsan","x":126.76955,"y":37.68234,"l":["경의중앙선"],"a":"capital"},{"n":"일원역","en":"Irwon","x":127.08405,"y":37.48378,"l":["3호선"],"a":"capital"},{"n":"임진강역","en":"Imjingang","x":126.74708,"y":37.88821,"l":["경의중앙선"],"a":"capital"},{"n":"임학역","en":"Imhak","x":126.73872,"y":37.54505,"l":["인천1호선"],"a":"capital"},{"n":"자양역","en":"Jayang","x":127.06667,"y":37.53167,"l":["7호선"],"a":"capital"},{"n":"작전역","en":"Jakjeon","x":126.72258,"y":37.53033,"l":["인천1호선"],"a":"capital"},{"n":"잠실나루역","en":"Jamsillaru","x":127.10389,"y":37.52028,"l":["2호선"],"a":"capital"},{"n":"잠실새내역","en":"Jamsilsaenae","x":127.08611,"y":37.51139,"l":["2호선"],"a":"capital"},{"n":"잠실역","en":"Jamsil","x":127.10028,"y":37.51333,"l":["2호선","8호선"],"a":"capital"},{"n":"잠원역","en":"Jamwon","x":127.01116,"y":37.51288,"l":["3호선"],"a":"capital"},{"n":"장기역","en":"Janggi","x":126.669,"y":37.64403,"l":["김포골드라인"],"a":"capital"},{"n":"장승배기역","en":"Jangseungbaegi","x":126.93917,"y":37.50472,"l":["7호선"],"a":"capital"},{"n":"장암역","en":"Jangam","x":127.05306,"y":37.7,"l":["7호선"],"a":"capital"},{"n":"장자호수공원역","en":"Jangja Lake Park","x":127.13792,"y":37.58717,"l":["8호선"],"a":"capital"},{"n":"장지역","en":"Jangji","x":127.1263,"y":37.47816,"l":["8호선"],"a":"capital"},{"n":"장한평역","en":"Janghanpyeong","x":127.06361,"y":37.56167,"l":["5호선"],"a":"capital"},{"n":"재송역","en":"Jaesong","x":129.12,"y":35.1895,"l":["동해선"],"a":"capital"},{"n":"전곡역","en":"Jeongok","x":127.071,"y":38.0246,"l":["경의중앙선"],"a":"capital"},{"n":"전대·에버랜드역","en":"Jeondae–Everland","x":127.21913,"y":37.28507,"l":["용인에버라인"],"a":"capital"},{"n":"정릉역","en":"Jeongneung","x":127.01333,"y":37.60289,"l":["우이신설선"],"a":"capital"},{"n":"정발산역","en":"Jeongbalsan","x":126.77329,"y":37.65968,"l":["3호선"],"a":"capital"},{"n":"정부과천청사역","en":"Government Complex Gwacheon","x":126.98992,"y":37.42647,"l":["4호선"],"a":"capital"},{"n":"정왕역","en":"Jeongwang","x":126.74279,"y":37.35166,"l":["4호선","수인분당선"],"a":"capital"},{"n":"정자역","en":"Jeongja","x":127.10812,"y":37.36628,"l":["수인분당선","신분당선"],"a":"capital"},{"n":"제기동역","en":"Jegi-dong","x":127.03464,"y":37.57839,"l":["1호선"],"a":"capital"},{"n":"제물포역","en":"Jemulpo","x":126.6568,"y":37.46678,"l":["1호선"],"a":"capital"},{"n":"종각역","en":"Jonggak","x":126.98306,"y":37.57028,"l":["1호선"],"a":"capital"},{"n":"종로3가역","en":"Jongno 3-ga","x":126.99167,"y":37.57,"l":["1호선","5호선"],"a":"capital"},{"n":"종로5가역","en":"Jongno 5-ga","x":127.00194,"y":37.57083,"l":["1호선"],"a":"capital"},{"n":"종합운동장역","en":"Sports Complex","x":127.07361,"y":37.51111,"l":["2호선","9호선"],"a":"capital"},{"n":"좌천역","en":"Jwacheon","x":129.2451,"y":35.31203,"l":["동해선"],"a":"capital"},{"n":"주안국가산단역","en":"Juan National Industrial Complex","x":126.68116,"y":37.47399,"l":["인천2호선"],"a":"capital"},{"n":"주안역","en":"Juan","x":126.68021,"y":37.46486,"l":["1호선","인천2호선"],"a":"capital"},{"n":"주엽역","en":"Juyeop","x":126.76124,"y":37.67016,"l":["3호선","일산선"],"a":"capital"},{"n":"죽전역","en":"Jukjeon","x":127.10741,"y":37.32457,"l":["수인분당선"],"a":"capital"},{"n":"중계역","en":"Junggye","x":127.06417,"y":37.64472,"l":["7호선"],"a":"capital"},{"n":"중곡역","en":"Junggok","x":127.08417,"y":37.56583,"l":["7호선"],"a":"capital"},{"n":"중동역","en":"Jung-dong","x":126.76455,"y":37.48655,"l":["1호선"],"a":"capital"},{"n":"중랑역","en":"Jungnang","x":127.07662,"y":37.59496,"l":["경의중앙선","경춘선"],"a":"capital"},{"n":"중앙보훈병원역","en":"VHS Medical Center","x":127.14849,"y":37.52881,"l":["9호선"],"a":"capital"},{"n":"중앙역","en":"Jungang","x":126.83864,"y":37.31596,"l":["4호선"],"a":"capital"},{"n":"중화역","en":"Junghwa","x":127.07917,"y":37.6025,"l":["7호선"],"a":"capital"},{"n":"증미역","en":"Jeungmi","x":126.86168,"y":37.55751,"l":["9호선"],"a":"capital"},{"n":"증산역","en":"Jeungsan","x":126.90972,"y":37.58389,"l":["6호선"],"a":"capital"},{"n":"지석역","en":"Jiseok","x":127.137,"y":37.2698,"l":["용인에버라인"],"a":"capital"},{"n":"지식정보단지역","en":"BIT Zone","x":126.64519,"y":37.37827,"l":["인천1호선"],"a":"capital"},{"n":"지축역","en":"Jichuk","x":126.91393,"y":37.648,"l":["3호선","일산선"],"a":"capital"},{"n":"지평역","en":"Jipyeong","x":127.62968,"y":37.4765,"l":["경의중앙선"],"a":"capital"},{"n":"지행역","en":"Jihaeng","x":127.05556,"y":37.89222,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"직산역","en":"Jiksan","x":127.14389,"y":36.87083,"l":["1호선"],"a":"capital"},{"n":"진위역","en":"Jinwi","x":127.06225,"y":37.10944,"l":["1호선"],"a":"capital"},{"n":"진접역","en":"Jinjeop","x":127.20316,"y":37.72047,"l":["4호선"],"a":"capital"},{"n":"창동역","en":"Chang-dong","x":127.04694,"y":37.6525,"l":["경의중앙선"],"a":"capital"},{"n":"창신역","en":"Changsin","x":127.01528,"y":37.57944,"l":["6호선"],"a":"capital"},{"n":"천마산역","en":"Cheonmasan","x":127.28716,"y":37.6578,"l":["경춘선"],"a":"capital"},{"n":"천왕역","en":"Cheonwang","x":126.83861,"y":37.48667,"l":["7호선"],"a":"capital"},{"n":"천호역","en":"Cheonho","x":127.12377,"y":37.53852,"l":["5호선","8호선"],"a":"capital"},{"n":"철산역","en":"Cheolsan","x":126.86806,"y":37.47611,"l":["7호선"],"a":"capital"},{"n":"청계산입구역","en":"Cheonggyesan","x":127.0565,"y":37.4465,"l":["신분당선"],"a":"capital"},{"n":"청구역","en":"Cheonggu","x":127.01389,"y":37.56028,"l":["5호선","6호선"],"a":"capital"},{"n":"청담역","en":"Cheongdam","x":127.05194,"y":37.51917,"l":["7호선"],"a":"capital"},{"n":"청라국제도시역","en":"Cheongna International City","x":126.625,"y":37.5552,"l":["공항철도"],"a":"capital"},{"n":"청량리역","en":"Cheongnyangni","x":127.04823,"y":37.58059,"l":["1호선"],"a":"capital"},{"n":"청명역","en":"Cheongmyeong","x":127.07895,"y":37.25948,"l":["수인분당선"],"a":"capital"},{"n":"청산역","en":"Cheongsan","x":127.07451,"y":37.99519,"l":["경의중앙선"],"a":"capital"},{"n":"청평역","en":"Cheongpyeong","x":127.42628,"y":37.73529,"l":["경춘선"],"a":"capital"},{"n":"초당역","en":"Chodang","x":127.16,"y":37.2609,"l":["용인에버라인"],"a":"capital"},{"n":"초월역","en":"Chowol","x":127.29994,"y":37.37334,"l":["경강선"],"a":"capital"},{"n":"초지역","en":"Choji","x":126.80619,"y":37.32058,"l":["4호선","서해선","수인분당선"],"a":"capital"},{"n":"춘의역","en":"Chunui","x":126.78707,"y":37.50365,"l":["7호선"],"a":"capital"},{"n":"춘천역","en":"Chuncheon","x":127.71691,"y":37.8848,"l":["경춘선"],"a":"capital"},{"n":"충정로역","en":"Chungjeongno","x":126.96361,"y":37.56,"l":["2호선","5호선"],"a":"capital"},{"n":"캠퍼스타운역","en":"Campus Town","x":126.66163,"y":37.38775,"l":["인천1호선"],"a":"capital"},{"n":"탄현역","en":"Tanhyeon","x":126.761,"y":37.694,"l":["경의중앙선"],"a":"capital"},{"n":"탑석역","en":"Tapseok","x":127.089,"y":37.7335,"l":["의정부경전철"],"a":"capital"},{"n":"탕정역","en":"Tangjeong","x":127.08441,"y":36.78818,"l":["1호선"],"a":"capital"},{"n":"태릉입구역","en":"Taereung","x":127.07567,"y":37.61769,"l":["6호선","7호선"],"a":"capital"},{"n":"태평역","en":"Taepyeong","x":127.12806,"y":37.43944,"l":["수인분당선"],"a":"capital"},{"n":"태화강역","en":"Taehwagang","x":129.35421,"y":35.53912,"l":["동해선"],"a":"capital"},{"n":"테크노파크역","en":"Technopark","x":126.656,"y":37.3822,"l":["인천1호선"],"a":"capital"},{"n":"퇴계원역","en":"Toegyewon","x":127.14403,"y":37.64822,"l":["경춘선"],"a":"capital"},{"n":"파주역","en":"Paju","x":126.79289,"y":37.81512,"l":["경의중앙선"],"a":"capital"},{"n":"판교역","en":"Pangyo","x":127.11114,"y":37.39476,"l":["경강선","신분당선"],"a":"capital"},{"n":"팔당역","en":"Paldang","x":127.24399,"y":37.54827,"l":["경의중앙선"],"a":"capital"},{"n":"평내호평역","en":"PyeongnaeHopyeong","x":127.24372,"y":37.65321,"l":["경춘선"],"a":"capital"},{"n":"평촌역","en":"Pyeongchon","x":126.96385,"y":37.3943,"l":["4호선"],"a":"capital"},{"n":"평택역","en":"Pyeongtaek","x":127.085,"y":36.99108,"l":["1호선"],"a":"capital"},{"n":"풍무역","en":"Pungmu","x":126.73258,"y":37.61233,"l":["김포골드라인"],"a":"capital"},{"n":"풍산역","en":"Pungsan","x":126.78663,"y":37.67215,"l":["경의중앙선"],"a":"capital"},{"n":"하계역","en":"Hagye","x":127.06806,"y":37.63639,"l":["7호선"],"a":"capital"},{"n":"하남검단산역","en":"Hanam Geomdansan","x":127.22356,"y":37.5398,"l":["5호선"],"a":"capital"},{"n":"학동역","en":"Hak-dong","x":127.03167,"y":37.51417,"l":["7호선"],"a":"capital"},{"n":"학여울역","en":"Hangnyeoul","x":127.06988,"y":37.4965,"l":["3호선"],"a":"capital"},{"n":"한강진역","en":"Hangangjin","x":127.00167,"y":37.53944,"l":["6호선"],"a":"capital"},{"n":"한국항공대역","en":"Korea Aerospace University","x":126.86771,"y":37.60352,"l":["경의중앙선"],"a":"capital"},{"n":"한남역","en":"Hannam","x":127.0081,"y":37.52913,"l":["경의중앙선"],"a":"capital"},{"n":"한대앞역","en":"Hanyang University at Ansan","x":126.85358,"y":37.30977,"l":["4호선"],"a":"capital"},{"n":"한성대입구역","en":"Hansung University","x":127.00618,"y":37.58842,"l":["4호선"],"a":"capital"},{"n":"한성백제역","en":"Hanseong Baekje","x":127.11621,"y":37.51667,"l":["9호선"],"a":"capital"},{"n":"한양대역","en":"Hanyang University","x":127.04361,"y":37.55528,"l":["2호선"],"a":"capital"},{"n":"한탄강역","en":"Hantangang","x":127.065,"y":38.0071,"l":["경의중앙선"],"a":"capital"},{"n":"한티역","en":"Hanti","x":127.05278,"y":37.49611,"l":["수인분당선"],"a":"capital"},{"n":"합정역","en":"Hapjeong","x":126.91361,"y":37.54917,"l":["2호선","6호선"],"a":"capital"},{"n":"행당역","en":"Haengdang","x":127.02972,"y":37.5575,"l":["5호선"],"a":"capital"},{"n":"행신역","en":"Haengsin","x":126.83381,"y":37.61223,"l":["경의중앙선"],"a":"capital"},{"n":"혜화역","en":"Hyehwa","x":127.00187,"y":37.58228,"l":["4호선"],"a":"capital"},{"n":"호구포역","en":"Hogupo","x":126.70868,"y":37.40162,"l":["수인분당선"],"a":"capital"},{"n":"홍대입구역","en":"Hongik University","x":126.92361,"y":37.55667,"l":["2호선","경의중앙선","공항철도"],"a":"capital"},{"n":"홍제역","en":"Hongje","x":126.9438,"y":37.589,"l":["3호선"],"a":"capital"},{"n":"화계역","en":"Hwagye","x":127.0175,"y":37.63406,"l":["우이신설선"],"a":"capital"},{"n":"화곡역","en":"Hwagok","x":126.84028,"y":37.54167,"l":["5호선"],"a":"capital"},{"n":"화랑대역","en":"Hwarangdae","x":127.08472,"y":37.62,"l":["6호선"],"a":"capital"},{"n":"화서역","en":"Hwaseo","x":126.98889,"y":37.285,"l":["1호선"],"a":"capital"},{"n":"화정역","en":"Hwajeong","x":126.83267,"y":37.63459,"l":["3호선","일산선"],"a":"capital"},{"n":"회기역","en":"Hoegi","x":127.05722,"y":37.58917,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"회룡역","en":"Hoeryong","x":127.04732,"y":37.72411,"l":["1호선","경의중앙선"],"a":"capital"},{"n":"회현역","en":"Hoehyeon","x":126.97814,"y":37.55849,"l":["4호선"],"a":"capital"},{"n":"효자역","en":"Hyoja","x":127.077,"y":37.7539,"l":["의정부경전철"],"a":"capital"},{"n":"효창공원앞역","en":"Hyochang Park","x":126.95945,"y":37.53925,"l":["6호선","경의중앙선"],"a":"capital"},{"n":"흑석역","en":"Heukseok","x":126.96361,"y":37.50889,"l":["9호선"],"a":"capital"},{"n":"흥선역","en":"Heungseon","x":127.037,"y":37.7432,"l":["의정부경전철"],"a":"capital"},{"n":"각산역","en":"Gaksan","x":128.72389,"y":35.86778,"l":["대구 1호선"],"a":"daegu"},{"n":"감삼역","en":"Gamsam","x":128.54806,"y":35.85444,"l":["대구 2호선"],"a":"daegu"},{"n":"강창역","en":"Gangchang","x":128.47917,"y":35.85306,"l":["대구 2호선"],"a":"daegu"},{"n":"건들바위역","en":"Geondeulbawi","x":128.6,"y":35.8554,"l":["대구 3호선"],"a":"daegu"},{"n":"경대병원역","en":"Kyungpook National University Hospital","x":128.60333,"y":35.86306,"l":["대구 2호선"],"a":"daegu"},{"n":"계명대역","en":"Keimyung University","x":128.49167,"y":35.85139,"l":["대구 2호선"],"a":"daegu"},{"n":"고산역","en":"Gosan","x":128.69306,"y":35.84306,"l":["대구 2호선"],"a":"daegu"},{"n":"공단역","en":"Gongdan","x":128.553,"y":35.8925,"l":["대구 3호선"],"a":"daegu"},{"n":"교대역","en":"National University of Education","x":128.59056,"y":35.85111,"l":["대구 1호선"],"a":"daegu"},{"n":"구암역","en":"Guam","x":128.55,"y":35.9258,"l":["대구 3호선"],"a":"daegu"},{"n":"남산역","en":"Namsan","x":128.583,"y":35.8567,"l":["대구 3호선"],"a":"daegu"},{"n":"내당역","en":"Naedang","x":128.56472,"y":35.86028,"l":["대구 2호선"],"a":"daegu"},{"n":"다사역","en":"Dasa","x":128.45778,"y":35.86528,"l":["대구 2호선"],"a":"daegu"},{"n":"달성공원역","en":"Dalseong Park","x":128.582,"y":35.8757,"l":["대구 3호선"],"a":"daegu"},{"n":"담티역","en":"Damti","x":128.65389,"y":35.85472,"l":["대구 2호선"],"a":"daegu"},{"n":"대곡역","en":"Daegok","x":128.51258,"y":35.8095,"l":["대구 1호선"],"a":"daegu"},{"n":"대공원역","en":"Daegu Grand Park","x":128.68028,"y":35.8425,"l":["대구 2호선"],"a":"daegu"},{"n":"대구역","en":"Daegu","x":128.597,"y":35.8765,"l":["대구 1호선"],"a":"daegu"},{"n":"대구은행역","en":"Daegu Bank","x":128.61389,"y":35.85972,"l":["대구 2호선"],"a":"daegu"},{"n":"대구한의대병원역","en":"Daegu Haany University","x":128.75102,"y":35.87161,"l":["대구 1호선"],"a":"daegu"},{"n":"대명역","en":"Daemyeong","x":128.56556,"y":35.83917,"l":["대구 1호선"],"a":"daegu"},{"n":"대봉교역","en":"Daebonggyo","x":128.606,"y":35.8545,"l":["대구 3호선"],"a":"daegu"},{"n":"대실역","en":"Daesil","x":128.46556,"y":35.85722,"l":["대구 2호선"],"a":"daegu"},{"n":"동구청역","en":"Dong-gu Office","x":128.63222,"y":35.88444,"l":["대구 1호선"],"a":"daegu"},{"n":"동대구역","en":"Dongdaegu","x":128.628,"y":35.878,"l":["대구 1호선"],"a":"daegu"},{"n":"동천역","en":"Dongcheon","x":128.557,"y":35.9377,"l":["대구 3호선"],"a":"daegu"},{"n":"동촌역","en":"Dongchon","x":128.65028,"y":35.88611,"l":["대구 1호선"],"a":"daegu"},{"n":"두류역","en":"Duryu","x":128.55528,"y":35.85722,"l":["대구 2호선"],"a":"daegu"},{"n":"만촌역","en":"Manchon","x":128.64472,"y":35.85889,"l":["대구 2호선"],"a":"daegu"},{"n":"만평역","en":"Manpyeong","x":128.561,"y":35.8898,"l":["대구 3호선"],"a":"daegu"},{"n":"매천시장역","en":"Maecheon Market","x":128.546,"y":35.9044,"l":["대구 3호선"],"a":"daegu"},{"n":"매천역","en":"Maecheon","x":128.544,"y":35.9127,"l":["대구 3호선"],"a":"daegu"},{"n":"명덕역","en":"Myeongdeok","x":128.59111,"y":35.85778,"l":["대구 1호선","대구 3호선"],"a":"daegu"},{"n":"문양역","en":"Munyang","x":128.43694,"y":35.86417,"l":["대구 2호선"],"a":"daegu"},{"n":"반고개역","en":"Bangogae","x":128.57361,"y":35.8625,"l":["대구 2호선"],"a":"daegu"},{"n":"반야월역","en":"Banyawol","x":128.71361,"y":35.86611,"l":["대구 1호선"],"a":"daegu"},{"n":"반월당역","en":"Banwoldang","x":128.59333,"y":35.86472,"l":["대구 1호선","대구 2호선"],"a":"daegu"},{"n":"방촌역","en":"Bangchon","x":128.67,"y":35.87972,"l":["대구 1호선"],"a":"daegu"},{"n":"범물역","en":"Beommul","x":128.639,"y":35.8218,"l":["대구 3호선"],"a":"daegu"},{"n":"범어역","en":"Beomeo","x":128.62611,"y":35.85917,"l":["대구 2호선"],"a":"daegu"},{"n":"부호역","en":"Buho","x":128.80325,"y":35.90023,"l":["대구 1호선"],"a":"daegu"},{"n":"북구청역","en":"Buk-gu Office","x":128.581,"y":35.8838,"l":["대구 3호선"],"a":"daegu"},{"n":"사월역","en":"Sawol","x":128.71639,"y":35.83694,"l":["대구 2호선"],"a":"daegu"},{"n":"상인역","en":"Sangin","x":128.53769,"y":35.819,"l":["대구 1호선"],"a":"daegu"},{"n":"서문시장역","en":"Seomun Market","x":128.582,"y":35.8697,"l":["대구 3호선"],"a":"daegu"},{"n":"서부정류장역","en":"Seobu Bus Terminal","x":128.56548,"y":35.8393,"l":["대구 1호선"],"a":"daegu"},{"n":"설화명곡역","en":"Seolhwa-Myeonggok","x":128.48934,"y":35.79875,"l":["대구 1호선"],"a":"daegu"},{"n":"성서산업단지역","en":"Seongseo Industrial Complex","x":128.50722,"y":35.85167,"l":["대구 2호선"],"a":"daegu"},{"n":"송현역","en":"Songhyeon","x":128.55167,"y":35.83111,"l":["대구 1호선"],"a":"daegu"},{"n":"수성구민운동장역","en":"Suseong District Stadium","x":128.625,"y":35.8524,"l":["대구 3호선"],"a":"daegu"},{"n":"수성구청역","en":"Suseong-gu Office","x":128.63556,"y":35.85889,"l":["대구 2호선"],"a":"daegu"},{"n":"수성못역","en":"Suseongmot","x":128.623,"y":35.8313,"l":["대구 3호선"],"a":"daegu"},{"n":"수성시장역","en":"Suseong Market","x":128.616,"y":35.8543,"l":["대구 3호선"],"a":"daegu"},{"n":"신기역","en":"Singi","x":128.7025,"y":35.86667,"l":["대구 1호선"],"a":"daegu"},{"n":"신매역","en":"Sinmae","x":128.705,"y":35.84083,"l":["대구 2호선"],"a":"daegu"},{"n":"신천역","en":"Sincheon","x":128.61778,"y":35.87472,"l":["대구 1호선"],"a":"daegu"},{"n":"아양교역","en":"Ayanggyo","x":128.63972,"y":35.88722,"l":["대구 1호선"],"a":"daegu"},{"n":"안심역","en":"Ansim","x":128.73361,"y":35.87111,"l":["대구 1호선"],"a":"daegu"},{"n":"안지랑역","en":"Anjirang","x":128.57389,"y":35.83917,"l":["대구 1호선"],"a":"daegu"},{"n":"어린이세상역","en":"Children's World","x":128.624,"y":35.8451,"l":["대구 3호선"],"a":"daegu"},{"n":"연호역","en":"Yeonho","x":128.67139,"y":35.84667,"l":["대구 2호선"],"a":"daegu"},{"n":"영남대역","en":"Yeungnam University","x":128.75361,"y":35.83583,"l":["대구 2호선"],"a":"daegu"},{"n":"영대병원역","en":"Yeungnam University Hospital","x":128.588,"y":35.8442,"l":["대구 1호선"],"a":"daegu"},{"n":"용계역","en":"Yonggye","x":128.681,"y":35.8763,"l":["대구 1호선"],"a":"daegu"},{"n":"용산역","en":"Yongsan","x":128.529,"y":35.8491,"l":["대구 2호선"],"a":"daegu"},{"n":"용지역","en":"Yongji","x":128.646,"y":35.8183,"l":["대구 3호선"],"a":"daegu"},{"n":"원대역","en":"Wondae","x":128.574,"y":35.8878,"l":["대구 3호선"],"a":"daegu"},{"n":"월배역","en":"Wolbae","x":128.531,"y":35.8164,"l":["대구 1호선"],"a":"daegu"},{"n":"월촌역","en":"Wolchon","x":128.545,"y":35.8236,"l":["대구 1호선"],"a":"daegu"},{"n":"율하역","en":"Yulha","x":128.693,"y":35.8697,"l":["대구 1호선"],"a":"daegu"},{"n":"이곡역","en":"Igok","x":128.51583,"y":35.85056,"l":["대구 2호선"],"a":"daegu"},{"n":"임당역","en":"Imdang","x":128.73639,"y":35.83389,"l":["대구 2호선"],"a":"daegu"},{"n":"정평역","en":"Jeongpyeong","x":128.72944,"y":35.83389,"l":["대구 2호선"],"a":"daegu"},{"n":"죽전역","en":"Jukjeon","x":128.53861,"y":35.85083,"l":["대구 2호선"],"a":"daegu"},{"n":"중앙로역","en":"Jungangno","x":128.59402,"y":35.87099,"l":["대구 1호선"],"a":"daegu"},{"n":"지산역","en":"Jisan","x":128.629,"y":35.826,"l":["대구 3호선"],"a":"daegu"},{"n":"진천역","en":"Jincheon","x":128.5225,"y":35.81389,"l":["대구 1호선"],"a":"daegu"},{"n":"청라언덕역","en":"Cheongna Hill","x":128.58306,"y":35.865,"l":["대구 2호선","대구 3호선"],"a":"daegu"},{"n":"칠곡경대병원역","en":"Chilgok Kyungpook National University Medical Center","x":128.56,"y":35.9589,"l":["대구 3호선"],"a":"daegu"},{"n":"칠곡운암역","en":"Chilgok-Unam","x":128.555,"y":35.9314,"l":["대구 3호선"],"a":"daegu"},{"n":"칠성시장역","en":"Chilseong Market","x":128.605,"y":35.87611,"l":["대구 1호선"],"a":"daegu"},{"n":"태전역","en":"Taejeon","x":128.547,"y":35.9197,"l":["대구 3호선"],"a":"daegu"},{"n":"팔거역","en":"Palgeo","x":128.558,"y":35.944,"l":["대구 3호선"],"a":"daegu"},{"n":"팔달시장역","en":"Paldal Market","x":128.568,"y":35.8888,"l":["대구 3호선"],"a":"daegu"},{"n":"팔달역","en":"Paldal","x":128.5467,"y":35.89787,"l":["대구 3호선"],"a":"daegu"},{"n":"하양역","en":"Hayang","x":128.81672,"y":35.90895,"l":["대구 1호선"],"a":"daegu"},{"n":"학정역","en":"Hakjeong","x":128.559,"y":35.9515,"l":["대구 3호선"],"a":"daegu"},{"n":"해안역","en":"Haean","x":128.65944,"y":35.88361,"l":["대구 1호선"],"a":"daegu"},{"n":"현충로역","en":"Hyeonchungno","x":128.58139,"y":35.84083,"l":["대구 1호선"],"a":"daegu"},{"n":"화원역","en":"Hwawon","x":128.50039,"y":35.80429,"l":["대구 1호선"],"a":"daegu"},{"n":"황금역","en":"Hwanggeum","x":128.624,"y":35.839,"l":["대구 3호선"],"a":"daegu"},{"n":"갈마역","en":"Galma","x":127.373,"y":36.3575,"l":["대전 1호선"],"a":"daejeon"},{"n":"갑천역","en":"Gapcheon","x":127.355,"y":36.3542,"l":["대전 1호선"],"a":"daejeon"},{"n":"구암역","en":"Guam","x":127.331,"y":36.3566,"l":["대전 1호선"],"a":"daejeon"},{"n":"노은역","en":"Noeun","x":127.318,"y":36.3741,"l":["대전 1호선"],"a":"daejeon"},{"n":"대동역","en":"Daedong","x":127.443,"y":36.3295,"l":["대전 1호선"],"a":"daejeon"},{"n":"대전역","en":"Daejeon","x":127.433,"y":36.3313,"l":["대전 1호선"],"a":"daejeon"},{"n":"반석역","en":"Banseok","x":127.315,"y":36.3921,"l":["대전 1호선"],"a":"daejeon"},{"n":"서대전네거리역","en":"Seodaejeonnegeori","x":127.413,"y":36.3224,"l":["대전 1호선"],"a":"daejeon"},{"n":"시청역","en":"City Hall","x":127.387,"y":36.3514,"l":["대전 1호선"],"a":"daejeon"},{"n":"신흥역","en":"Sinheung","x":127.449,"y":36.3196,"l":["대전 1호선"],"a":"daejeon"},{"n":"오룡역","en":"Oryong","x":127.405,"y":36.3283,"l":["대전 1호선"],"a":"daejeon"},{"n":"용문역","en":"Yongmun","x":127.393,"y":36.3382,"l":["대전 1호선"],"a":"daejeon"},{"n":"월드컵경기장역","en":"World Cup Stadium","x":127.318,"y":36.3669,"l":["대전 1호선"],"a":"daejeon"},{"n":"월평역","en":"Wolpyeong","x":127.364,"y":36.3583,"l":["대전 1호선"],"a":"daejeon"},{"n":"유성온천역","en":"Yuseong Spa","x":127.341,"y":36.3537,"l":["대전 1호선"],"a":"daejeon"},{"n":"정부청사역","en":"Government Complex Daejeon","x":127.381,"y":36.3577,"l":["대전 1호선"],"a":"daejeon"},{"n":"중구청역","en":"Jung-gu Office","x":127.42,"y":36.3249,"l":["대전 1호선"],"a":"daejeon"},{"n":"중앙로역","en":"Jungangno","x":127.426,"y":36.3286,"l":["대전 1호선"],"a":"daejeon"},{"n":"지족역","en":"Jijok","x":127.32,"y":36.3841,"l":["대전 1호선"],"a":"daejeon"},{"n":"탄방역","en":"Tanbang","x":127.385,"y":36.3454,"l":["대전 1호선"],"a":"daejeon"},{"n":"판암역","en":"Panam","x":127.458,"y":36.3169,"l":["대전 1호선"],"a":"daejeon"},{"n":"현충원역","en":"National Cemetery","x":127.321,"y":36.359,"l":["대전 1호선"],"a":"daejeon"},{"n":"공항역","en":"Airport","x":126.812,"y":35.1441,"l":["광주 1호선"],"a":"gwangju"},{"n":"광주송정역","en":"Gwangju Songjeong","x":126.791,"y":35.1374,"l":["광주 1호선"],"a":"gwangju"},{"n":"금남로4가역","en":"Geumnamno 4-ga","x":126.914,"y":35.1509,"l":["광주 1호선"],"a":"gwangju"},{"n":"금남로5가역","en":"Geumnamno 5-ga","x":126.91,"y":35.154,"l":["광주 1호선"],"a":"gwangju"},{"n":"김대중컨벤션센터역","en":"Kimdaejung Convention Center","x":126.841,"y":35.1431,"l":["광주 1호선"],"a":"gwangju"},{"n":"남광주역","en":"Namgwangju","x":126.92287,"y":35.13939,"l":["광주 1호선"],"a":"gwangju"},{"n":"녹동역","en":"Nokdong","x":126.93417,"y":35.10694,"l":["광주 1호선"],"a":"gwangju"},{"n":"농성역","en":"Nongseong","x":126.884,"y":35.1533,"l":["광주 1호선"],"a":"gwangju"},{"n":"도산역","en":"Dosan","x":126.788,"y":35.1317,"l":["광주 1호선"],"a":"gwangju"},{"n":"돌고개역","en":"Dolgogae","x":126.895,"y":35.1518,"l":["광주 1호선"],"a":"gwangju"},{"n":"문화전당역","en":"Culture Complex","x":126.92,"y":35.1465,"l":["광주 1호선"],"a":"gwangju"},{"n":"상무역","en":"Sangmu","x":126.849,"y":35.1467,"l":["광주 1호선"],"a":"gwangju"},{"n":"소태역","en":"Sotae","x":126.9325,"y":35.12361,"l":["광주 1호선"],"a":"gwangju"},{"n":"송정공원역","en":"Songjeong Park","x":126.799,"y":35.1435,"l":["광주 1호선"],"a":"gwangju"},{"n":"쌍촌역","en":"Ssangchon","x":126.869,"y":35.1515,"l":["광주 1호선"],"a":"gwangju"},{"n":"양동시장역","en":"Yangdong Market","x":126.901,"y":35.1543,"l":["광주 1호선"],"a":"gwangju"},{"n":"운천역","en":"Uncheon","x":126.859,"y":35.1505,"l":["광주 1호선"],"a":"gwangju"},{"n":"평동역","en":"Pyeongdong","x":126.77,"y":35.1247,"l":["광주 1호선"],"a":"gwangju"},{"n":"학동·증심사입구역","en":"Hakdong·Jeungsimsa","x":126.92861,"y":35.1325,"l":["광주 1호선"],"a":"gwangju"},{"n":"화정역","en":"Hwajeong","x":126.877,"y":35.1519,"l":["광주 1호선"],"a":"gwangju"}]</script>
+<script>
+
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tt]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-ttpanel]'));
+  if (!tabs.length || !panels.length) return;
+  function show(k) {
+    tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tt') === k ? 'true' : 'false'); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-ttpanel') !== k; });
+    if (k === 'tools' && window.__v14TMap) { try { window.__v14TMap.invalidateSize(); } catch (e) {} }
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tt')); }); });
+  window.__knToolTab = show;
+})();
+
+/* =====================================================================
+   v14.8 — 교통편: 지역 내 대중교통 / 지역 이동 구분, 가까운 지하철역,
+           실시간 길찾기 딥링크 (네이버·카카오·구글 지도)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  var LANG = (doc.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase() === 'ko' ? 'ko' : 'en';
+  var KO = LANG === 'ko';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function $(s, r) { return (r || doc).querySelector(s); }
+
+  /* ---------- 지하철역 데이터 (Wikidata 좌표 + 한국어 위키백과 교차검증) ---------- */
+  var SUB = [];
+  try { SUB = JSON.parse((doc.getElementById('v148Subway') || {}).textContent || '[]'); } catch (e) { SUB = []; }
+
+  var LINE_EN = {
+    '1호선': 'Line 1', '2호선': 'Line 2', '3호선': 'Line 3', '4호선': 'Line 4', '5호선': 'Line 5',
+    '6호선': 'Line 6', '7호선': 'Line 7', '8호선': 'Line 8', '9호선': 'Line 9',
+    '경의중앙선': 'Gyeongui–Jungang', '수인분당선': 'Suin–Bundang', '신분당선': 'Shinbundang',
+    '경춘선': 'Gyeongchun', '공항철도': 'AREX', '서해선': 'Seohae', '경강선': 'Gyeonggang',
+    '인천1호선': 'Incheon Line 1', '인천2호선': 'Incheon Line 2', '의정부경전철': 'Uijeongbu LRT',
+    '용인에버라인': 'EverLine', '우이신설선': 'Ui LRT', '신림선': 'Sillim Line',
+    '김포골드라인': 'Gimpo Goldline', '일산선': 'Ilsan Line',
+    '부산 1호선': 'Busan Line 1', '부산 2호선': 'Busan Line 2', '부산 3호선': 'Busan Line 3',
+    '부산 4호선': 'Busan Line 4', '부산김해경전철': 'Busan–Gimhae LRT', '동해선': 'Donghae Line',
+    '대구 1호선': 'Daegu Line 1', '대구 2호선': 'Daegu Line 2', '대구 3호선': 'Daegu Line 3',
+    '대전 1호선': 'Daejeon Line 1', '광주 1호선': 'Gwangju Line 1'
+  };
+  function lineLabel(lines) {
+    if (!lines || !lines.length) return '';
+    return KO ? lines.join('·') : lines.map(function (l) { return LINE_EN[l] || l; }).join(' · ');
+  }
+
+  function hav(a, b) {          /* a, b = [lat, lng] -> km */
+    var R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+    var la1 = a[0] * Math.PI / 180, la2 = b[0] * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function nearestStation(lat, lng) {
+    if (typeof lat !== 'number' || typeof lng !== 'number' || !SUB.length) return null;
+    var best = null;
+    for (var i = 0; i < SUB.length; i++) {
+      var s = SUB[i];
+      var d = hav([lat, lng], [s.y, s.x]);
+      if (!best || d < best.km) best = { st: s, km: d };
+    }
+    return best;
+  }
+
+  function distTxt(km) {
+    if (km < 1) return Math.round(km * 1000) + 'm';
+    return (Math.round(km * 10) / 10) + 'km';
+  }
+  function walkTxt(km) {
+    var m = Math.max(1, Math.round(km * 1000 / 67));
+    return KO ? ('도보 ' + m + '분') : (m + ' min walk');
+  }
+  function stName(st) {
+    if (KO) return st.n;
+    return (st.en && st.en !== st.n ? st.en + ' Station' : st.n);
+  }
+  var EN_OF = null;
+  function enStation(koName) {          /* 지하철 그래프의 한국어 역명 -> 영문 역명 */
+    if (KO) return koName;
+    if (!EN_OF) {
+      EN_OF = {};
+      for (var i = 0; i < SUB.length; i++) {
+        var s = SUB[i];
+        if (s.en && s.en !== s.n) EN_OF[s.n.replace(/역$/, '')] = s.en;
+      }
+    }
+    return EN_OF[koName] || koName;
+  }
+
+  /* ---------- 지역 판정 ---------- */
+  var CAP_CITY = { seoul: 1, incheon: 1, incheonairport: 1, suwon: 1, gapyeong: 1, yeoju: 1, ganghwa: 1 };
+  var BUSAN_CITY = { busan: 1, yangsan: 1, gimhae: 1 };
+  var LIMIT = { capital: 50, busan: 35, daegu: 22, daejeon: 22, gwangju: 22 };
+
+  function isLocal(a, b, dist) {
+    if (!a || !b) return false;
+    if (typeof a.lat !== 'number' || typeof b.lat !== 'number') return false;
+    if (dist == null) dist = hav([a.lat, a.lng], [b.lat, b.lng]);
+    if (a.isCity && b.isCity) {
+      if (CAP_CITY[a.city] && CAP_CITY[b.city]) {
+        if (a.city === 'incheonairport' || b.city === 'incheonairport') return true;
+        return dist <= LIMIT.capital;
+      }
+      if (BUSAN_CITY[a.city] && BUSAN_CITY[b.city]) return dist <= LIMIT.busan;
+      return false;
+    }
+    var sa = nearestStation(a.lat, a.lng), sb = nearestStation(b.lat, b.lng);
+    if (!sa || !sb || sa.km > 12 || sb.km > 12) return false;
+    if (sa.st.a !== sb.st.a) return false;
+    return dist <= (LIMIT[sa.st.a] || 22);
+  }
+
+  /* ---------- 배지 ---------- */
+  function badge(local) {
+    if (local) {
+      return '<div class="v14-tbadge v14-tbadge--local"><span class="v14-tbadge__em" aria-hidden="true">🚇</span>'
+        + '<span class="v14-tbadge__b"><b>' + (KO ? '지역 내 대중교통 이용 가능' : 'Local transit available') + '</b>'
+        + '<small>' + (KO ? '지하철 · 시내버스' : 'Subway · City bus') + '</small></span></div>';
+    }
+    return '<div class="v14-tbadge v14-tbadge--inter"><span class="v14-tbadge__em" aria-hidden="true">🚆</span>'
+      + '<span class="v14-tbadge__b"><b>' + (KO ? '지역 이동' : 'Intercity travel') + '</b>'
+      + '<small>' + (KO ? 'KTX · 기차 · 시외/고속버스' : 'KTX · Train · Intercity bus') + '</small></span></div>';
+  }
+
+  /* ---------- 같은 도시를 골랐을 때 ---------- */
+  function sameCity(a, b) {
+    var nm = a ? a.name : '';
+    return badge(true)
+      + '<p class="v14-tmeta">' + esc(KO
+        ? (nm + ' 안에서의 이동입니다 — 출발·도착을 동네 이름이나 주소(예: 홍대입구, 성수동)로 입력하면 가까운 역과 환승 루트를 안내합니다.')
+        : ('Both stops are in ' + nm + ' — type a neighbourhood or address (e.g. Hongdae, Seongsu-dong) to see the nearest stations and transfer route.')) + '</p>';
+  }
+
+  /* ---------- 가까운 지하철역 카드 ---------- */
+  function stationRow(a) {
+    var who = KO ? (a.isCity ? (a.name + ' 기준') : '근처') : (a.isCity ? (a.name + ' centre') : 'Nearby');
+    var n = nearestStation(a.lat, a.lng);
+    if (!n || n.km > 3) {
+      return '<p class="v14-troute"><span>' + esc(who)
+        + '</span> <b>' + esc(KO ? '도보권 지하철역 없음' : 'No subway within walking range') + '</b>'
+        + (n ? '<small class="v14-tkm">' + esc(KO ? '가장 가까운 역 ' + n.st.n + ' · ' + distTxt(n.km) : 'Nearest ' + stName(n.st) + ' · ' + distTxt(n.km)) + '</small>' : '')
+        + '</p>';
+    }
+    var second = '';
+    var b2 = null;
+    for (var i = 0; i < SUB.length; i++) {
+      if (SUB[i] === n.st) continue;
+      var d = hav([a.lat, a.lng], [SUB[i].y, SUB[i].x]);
+      if (!b2 || d < b2.km) b2 = { st: SUB[i], km: d };
+    }
+    if (b2 && b2.km <= 0.75 && b2.km < n.km * 3) {
+      second = '<small class="v14-tkm"> · ' + esc(KO ? '그 외 ' + b2.st.n + ' ' + distTxt(b2.km) : 'also ' + stName(b2.st) + ' ' + distTxt(b2.km)) + '</small>';
+    }
+    var gap = n.km < 0.05
+      ? (KO ? '역 바로 앞' : 'at the station')
+      : (KO ? '약 ' + distTxt(n.km) + ' · ' + walkTxt(n.km) : 'about ' + distTxt(n.km) + ' · ' + walkTxt(n.km));
+    return '<p class="v14-troute"><span>' + esc(who) + '</span> <b>'
+      + esc(lineLabel(n.st.l) + ' ' + stName(n.st)) + '</b>'
+      + '<small class="v14-tkm">' + esc(gap) + '</small>' + second + '</p>';
+  }
+
+  function stationCard(a, b) {
+    if (typeof a.lat !== 'number' || typeof b.lat !== 'number') return '';
+    return '<div class="v14-tcard v14-tcard--subway">'
+      + '<div class="v14-tcard__h"><span class="v14-mode v14-mode--sub">🚇 ' + (KO ? '가까운 지하철역' : 'Nearest subway station') + '</span></div>'
+      + '<div class="v14-sub-from">' + stationRow(a) + '</div>'
+      + '<div class="v14-sub-to">' + stationRow(b) + '</div>'
+      + '<p class="v14-tmeta">' + esc(KO
+        ? '역 좌표(OpenStreetMap·Wikidata, 한국어 위키백과 교차 확인) 기준 직선거리입니다. 실제 도보 경로는 조금 더 깁니다.'
+        : 'Straight-line distance to the station point (OpenStreetMap / Wikidata, cross-checked with Korean Wikipedia). The actual walk is a little longer.') + '</p>'
+      + '</div>';
+  }
+
+  /* ---------- 지역 내 이동 카드 ---------- */
+  function subwaySummary(a, b) {
+    var rt = window.__v148RT;
+    if (!rt || typeof a.lat !== 'number' || typeof b.lat !== 'number') return null;
+    var sa = nearestStation(a.lat, a.lng), sb = nearestStation(b.lat, b.lng);
+    if (!sa || !sb || sa.km > 3 || sb.km > 3) return null;
+    var na = sa.st.n.replace(/역$/, ''), nb = sb.st.n.replace(/역$/, '');
+    if (!rt.linesAt[na] || !rt.linesAt[nb]) return null;
+    var r = rt.findRoute(na, nb);
+    if (!r || !r.edges || !r.edges.length) return null;
+    var legs = rt.routeLegs(r.edges);
+    var chains = legs.map(function (l) {
+      return rt.lineKo(l.line) + ' ' + enStation(l.from) + ' → ' + enStation(l.to);
+    });
+    return { legs: legs, chains: chains, minutes: Math.round(r.minutes), transfers: legs.length - 1, stops: r.edges.length };
+  }
+
+  function localPlan(a, b, dist, rr) {
+    var sm = subwaySummary(a, b);
+    var head = '<span class="v14-mode v14-mode--sub">🚇 ' + (KO ? '지역 내 이동' : 'Local trip') + '</span>';
+    var mins = sm ? sm.minutes : null;
+    var html = '<div class="v14-tcard v14-tcard--local"><div class="v14-tcard__h">' + head
+      + (mins ? '<b>' + esc((KO ? '약 ' : '≈ ') + mins + (KO ? '분' : ' min')) + '</b>' : '') + '</div>';
+
+    if (sm) {
+      html += '<p class="v14-troute"><b>' + esc(sm.chains.join(' · ')) + '</b></p>';
+      html += '<p class="v14-tmeta">' + esc(
+        (KO ? '지하철 ' + sm.stops + '개 역 · ' + (sm.transfers ? '환승 ' + sm.transfers + '회' : '환승 없음')
+            : sm.stops + ' stops · ' + (sm.transfers ? sm.transfers + ' transfer' + (sm.transfers > 1 ? 's' : '') : 'no transfer'))
+        + (KO ? ' · 실제 시간은 대기·환승에 따라 달라집니다.' : ' · actual time depends on waiting and transfers.')) + '</p>';
+    } else {
+      var sa = nearestStation(a.lat, a.lng), sb = nearestStation(b.lat, b.lng);
+      if (sa && sb && sa.km <= 3 && sb.km <= 3) {
+        html += '<p class="v14-troute"><b>' + esc(lineLabel(sa.st.l) + ' ' + stName(sa.st) + ' → ' + lineLabel(sb.st.l) + ' ' + stName(sb.st)) + '</b></p>';
+        html += '<p class="v14-tmeta">' + esc(KO
+          ? '이 두 역 사이의 환승 루트는 아래 지도 버튼에서 바로 확인할 수 있습니다.'
+          : 'Open the map buttons below for the exact transfer route between these two stations.') + '</p>';
+      } else {
+        html += '<p class="v14-tmeta">' + esc(KO
+          ? '도보권 지하철역이 없는 구간입니다 — 시내버스나 택시를 이용하고, 노선은 아래 지도 버튼에서 확인하세요.'
+          : 'No subway within walking range here — take a city bus or taxi; the map buttons below show the routes.') + '</p>';
+      }
+    }
+
+    if (rr) {
+      var bits = [];
+      if (rr.r.rail && rr.r.rail.available) {
+        bits.push((KO ? '전철·기차' : 'Rail') + (rr.r.rail.line ? ' · ' + rr.r.rail.line : '') + (rr.r.rail.dur ? ' · ' + (KO ? '약 ' + rr.r.rail.dur + '분' : '≈ ' + rr.r.rail.dur + ' min') : ''));
+      }
+      if (rr.r.bus && rr.r.bus.available) {
+        bits.push((KO ? '시외·고속버스' : 'Intercity bus') + (rr.r.bus.line ? ' · ' + rr.r.bus.line : '') + (rr.r.bus.dur ? ' · ' + (KO ? '약 ' + rr.r.bus.dur + '분' : '≈ ' + rr.r.bus.dur + ' min') : ''));
+      }
+      if (bits.length) html += '<p class="v14-tmeta">' + esc((KO ? '이 구간 확인된 노선: ' : 'Checked services on this corridor: ') + bits.join(' / ')) + '</p>';
+    }
+    html += '<p class="v14-tmeta">' + esc(KO
+      ? '요금·환승 할인·막차 시각은 아래 네이버·카카오 지도에서 실시간으로 확인하세요.'
+      : 'Fares, transfer discounts and last-train times are live in the Naver / Kakao Map buttons below.') + '</p>';
+    return html + '</div>';
+  }
+
+  /* ---------- 실시간 길찾기 딥링크 ---------- */
+  function navUrl(kind, a, b) {
+    var slat = a.lat, slng = a.lng, elat = b.lat, elng = b.lng;
+    if (kind === 'naver') {
+      /* 네이버 지도: 이 주소 형식만 출발·도착이 채워진 대중교통 경로로 바로 열립니다 (2026-12-14 확인) */
+      return 'https://map.naver.com/index.nhn?menu=route&pathType=1'
+        + '&slng=' + slng.toFixed(6) + '&slat=' + slat.toFixed(6) + '&stext=' + encodeURIComponent(a.name)
+        + '&elng=' + elng.toFixed(6) + '&elat=' + elat.toFixed(6) + '&etext=' + encodeURIComponent(b.name);
+    }
+    if (kind === 'kakao') {
+      return 'https://map.kakao.com/link/by/publictransit/' + encodeURIComponent(a.name) + ',' + slat.toFixed(6) + ',' + slng.toFixed(6)
+        + '/' + encodeURIComponent(b.name) + ',' + elat.toFixed(6) + ',' + elng.toFixed(6);
+    }
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + slat.toFixed(6) + ',' + slng.toFixed(6)
+      + '&destination=' + elat.toFixed(6) + ',' + elng.toFixed(6) + '&travelmode=transit';
+  }
+
+  function linkCard(a, b) {
+    if (typeof a.lat !== 'number' || typeof b.lat !== 'number') return '';
+    return '<div class="v14-tcard v14-tcard--live">'
+      + '<div class="v14-tcard__h"><span class="v14-mode v14-mode--alt">🧭 '
+      + (KO ? '실시간 길찾기 · 몇 번 버스·환승까지' : 'Live directions · bus numbers & transfers') + '</span></div>'
+      + '<div class="v14-tlinks v14-tlinks--big">'
+      + '<a class="v14-tlink v14-tlink--naver" href="' + esc(navUrl('naver', a, b)) + '" target="_blank" rel="noopener">'
+      + (KO ? '네이버 지도 · 대중교통' : 'Naver Map · transit') + ' ↗</a>'
+      + '<a class="v14-tlink v14-tlink--kakao" href="' + esc(navUrl('kakao', a, b)) + '" target="_blank" rel="noopener">'
+      + (KO ? '카카오맵 · 길찾기' : 'KakaoMap · directions') + ' ↗</a>'
+      + '<a class="v14-tlink v14-tlink--google" href="' + esc(navUrl('google', a, b)) + '" target="_blank" rel="noopener">'
+      + (KO ? '구글 지도 · 대중교통' : 'Google Maps · transit') + ' ↗</a>'
+      + '</div>'
+      + '<p class="v14-tmeta">' + esc(KO
+        ? '출발지·도착지가 미리 입력된 길찾기입니다. 네이버는 대중교통 경로까지 바로 뜨고, 카카오맵은 지도에서 대중교통(버스) 아이콘을 한 번 누르면 됩니다. 버스 번호·도착 시각은 지도 앱에서 실시간으로 확인하세요.'
+        : 'Directions open with both points already filled in. Naver goes straight to transit routes; in KakaoMap tap the bus icon once. Bus numbers and arrival times are live in the map app.') + '</p>'
+      + '</div>';
+  }
+
+  /* ---------- 역 이름으로 바로 찾기 (Nominatim이 놓치는 동네 이름 보완) ---------- */
+  function normKey(s) {
+    return String(s || '').toLowerCase().replace(/[\s\-_.·]/g, '').replace(/station$/, '');
+  }
+
+  function stationCandidates(q) {
+    var raw = String(q || '').trim();
+    if (!raw) return [];
+    var parts = raw.split(/\s+/);
+    var toks = [raw];
+    if (parts.length > 1) toks.push(parts[parts.length - 1]);
+    var ALIAS = {
+      hongdae: '홍대입구', hongik: '홍대입구', myeongdong: '명동', myungdong: '명동', gangnam: '강남',
+      seongsu: '성수', seongsudong: '성수', itaewon: '이태원', insadong: '안국', inseadong: '안국',
+      gyeongbokgung: '경복궁', bukchon: '안국', yeouido: '여의도', jamsil: '잠실', coex: '삼성',
+      dongdaemun: '동대문역사문화공원', ddp: '동대문역사문화공원', gwangjang: '종로5가', namsan: '명동',
+      yongsan: '용산', hyehwa: '혜화', seoulstation: '서울역', busanstation: '부산역',
+      haeundae: '해운대', seomyeon: '서면', gwangalli: '광안', konkuk: '건대입구', sinchon: '신촌',
+      ewha: '이대', sogang: '서강대', apgujeong: '압구정로데오', sinsa: '신사', hannam: '한남',
+      gangnamstation: '강남', seongsuDong: '성수', suwon: '수원', incheon: '인천', daegu: '대구',
+      daejeon: '대전', gwangju: '광주', jeonju: '전주', chuncheon: '춘천', gangneung: '강릉'
+    };
+    var bases = [];
+    toks.forEach(function (t) {
+      bases.push(t);
+      var al = ALIAS[normKey(t)];
+      if (al) bases.push(al);
+      var s = t.replace(/(역|동|가|로|길|구|시)$/, '');
+      if (s !== t && s.length >= 2) bases.push(s);
+    });
+    function norm(s) {
+      return String(s || '').toLowerCase().replace(/[\s\-_.]/g, '')
+        .replace(/station$/, '').replace(/st$/, '').replace(/dong$/, '').replace(/ro$/, '');
+    }
+    var out = [], seen = {};
+    bases.forEach(function (b) {
+      var k = b.replace(/\s+/g, '');
+      var nk = norm(b), nkRaw = norm(b + '');
+      if (k.length < 2 && nk.length < 2) return;
+      for (var i = 0; i < SUB.length; i++) {
+        var st = SUB[i];
+        var name = st.n.replace(/역$/, '');
+        var eng = norm(st.en);
+        var score = -1;
+        if (name === k) score = 0;
+        else if (name.indexOf(k) === 0) score = 1;
+        else if (name.indexOf(k) > -1) score = 2;
+        if (score < 0 && eng && nk.length >= 2) {
+          var e2 = eng.replace(/dong$/, '');
+          if (eng === nk || e2 === nk) score = 0;
+          else if (eng.indexOf(nk) === 0 || e2.indexOf(nk) === 0) score = 1;
+          else if (eng.indexOf(nk) > -1) score = 2;
+        }
+        if (score < 0) continue;
+        if (seen[st.n] !== undefined && seen[st.n] <= score) continue;
+        seen[st.n] = score;
+        out.push({ st: st, score: score, len: name.length });
+      }
+    });
+    out.sort(function (x, y) { return x.score - y.score || x.len - y.len; });
+    return out.slice(0, 5);
+  }
+
+  window.__v148StationRows = function (q) {
+    var rows = stationCandidates(q);
+    if (!rows.length) return '';
+    var head = '<p class="v14-slist__h">' + (KO ? '🚇 지하철역으로 바로 찾기' : '🚇 Pick a subway station') + '</p>';
+    return head + rows.map(function (r) {
+      var st = r.st;
+      return '<button type="button" role="option" class="v148-st" data-v148st="' + st.y + '|' + st.x + '|' + esc(st.n) + '|' + esc(lineLabel(st.l)) + '">'
+        + '<span>🚇 ' + esc(lineLabel(st.l) + ' ' + stName(st)) + '</span>'
+        + (KO ? '' : '<small>' + esc(st.n) + '</small>') + '</button>';
+    }).join('');
+  };
+
+  window.__v148 = {
+    isLocal: isLocal,
+    badge: badge,
+    sameCity: sameCity,
+    stationCard: stationCard,
+    localPlan: localPlan,
+    linkCard: linkCard,
+    nearestStation: nearestStation
+  };
+})();
+
+/* =====================================================================
+   v14.8 — 여행 도구 › 📍 내 주변 (OpenStreetMap Overpass, 무료·키 없음)
+   위치/주소 기준 800m~2km 안의 식당·카페·편의점·병원·약국·쇼핑
+   영업시간·메뉴·오늘 휴무는 네이버지도·카카오맵 링크로 바로 넘깁니다.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  var LANG = (doc.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase() === 'ko' ? 'ko' : 'en';
+  var KO = LANG === 'ko';
+  var panel = doc.getElementById('tt-nearby');
+  if (!panel) return;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function $(s, r) { return (r || panel).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || panel).querySelectorAll(s)); }
+  function hav(a, b) {
+    var R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+    var la1 = a[0] * Math.PI / 180, la2 = b[0] * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  var SUB = [];
+  try { SUB = JSON.parse((doc.getElementById('v148Subway') || {}).textContent || '[]'); } catch (e) { SUB = []; }
+  function nearestStation(lat, lng) {
+    var best = null;
+    for (var i = 0; i < SUB.length; i++) {
+      var d = hav([lat, lng], [SUB[i].y, SUB[i].x]);
+      if (!best || d < best.km) best = { st: SUB[i], km: d };
+    }
+    return best;
+  }
+
+  var CATS = {
+    all: { ko: '전체', en: 'All', f: ['["amenity"~"^(restaurant|fast_food|cafe)$"]', '["shop"~"^(convenience|mall|department_store|supermarket|cosmetics|clothes)$"]', '["amenity"~"^(hospital|clinic|doctors|pharmacy)$"]'] },
+    restaurant: { ko: '식당', en: 'Restaurants', f: ['["amenity"~"^(restaurant|fast_food)$"]'] },
+    cafe: { ko: '카페', en: 'Cafes', f: ['["amenity"="cafe"]'] },
+    convenience: { ko: '편의점', en: 'Convenience', f: ['["shop"="convenience"]'] },
+    hospital: { ko: '병원', en: 'Hospitals', f: ['["amenity"~"^(hospital|clinic|doctors)$"]'] },
+    pharmacy: { ko: '약국', en: 'Pharmacies', f: ['["amenity"="pharmacy"]'] },
+    shopping: { ko: '쇼핑', en: 'Shopping', f: ['["shop"~"^(mall|department_store|supermarket|cosmetics|clothes)$"]'] }
+  };
+  var ENDPOINTS = [
+    { u: 'https://overpass-api.de/api/interpreter', ms: 35000 },
+    { u: 'https://overpass.monicz.dev/api/interpreter', ms: 15000 },
+    { u: 'https://overpass.private.coffee/api/interpreter', ms: 15000 }
+  ];
+
+  var st = { lat: null, lng: null, label: '', cat: 'all', radius: 1000, busy: false, area: '' };
+
+  var statusEl = $('#nbStatus'), listEl = $('#nbList'), quickEl = $('#nbQuick');
+
+  function quickLinks() {
+    if (!quickEl) return;
+    if (st.lat == null) { quickEl.innerHTML = ''; return; }
+    var cat = CATS[st.cat] ? (KO ? CATS[st.cat].ko : CATS[st.cat].en) : (KO ? '맛집' : 'restaurants');
+    var near = st.area || st.label || '';
+    var q = (near ? near + ' ' : '') + cat;
+    var enc = encodeURIComponent(q);
+    quickEl.innerHTML = '<span>' + (KO ? '지도 앱에서 직접 보기' : 'Open directly in a map app') + '</span>'
+      + '<a class="nb-link nb-link--naver" href="https://map.naver.com/p/search/' + enc + '" target="_blank" rel="noopener">'
+      + (KO ? '네이버 지도 · ' : 'Naver Map · ') + esc(q) + ' ↗</a>'
+      + '<a class="nb-link nb-link--kakao" href="https://map.kakao.com/link/search/' + enc + '" target="_blank" rel="noopener">'
+      + (KO ? '카카오맵 · ' : 'KakaoMap · ') + esc(q) + ' ↗</a>';
+  }
+
+  function setStatus(txt, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = txt || '';
+    statusEl.className = 'nb-status' + (kind ? ' nb-status--' + kind : '');
+    statusEl.hidden = !txt;
+  }
+
+  function areaContext(lat, lng) {
+    var n = nearestStation(lat, lng);
+    return n && n.km < 4 ? n.st.n : '';
+  }
+
+  /* ---------- Nominatim (Overpass가 응답하지 않을 때의 대체 경로) ---------- */
+  var NOMI_TERMS = {
+    all: ['restaurant', 'cafe', 'pharmacy'],
+    restaurant: ['restaurant', '식당'],
+    cafe: ['cafe', '카페'],
+    convenience: ['편의점', 'convenience'],
+    hospital: ['hospital', 'clinic', '병원'],
+    pharmacy: ['pharmacy', '약국'],
+    shopping: ['department store', '마트', 'shopping']
+  };
+
+  function bboxOf(lat, lng, radius) {
+    var dLat = radius / 111320, dLng = radius / (111320 * Math.cos(lat * Math.PI / 180));
+    return [lng - dLng, lat + dLat, lng + dLng, lat - dLat];
+  }
+
+  function nominatimNearby(cat, lat, lng, radius) {
+    var terms = NOMI_TERMS[cat] || NOMI_TERMS.all;
+    var box = bboxOf(lat, lng, radius).map(function (x) { return x.toFixed(5); }).join(',');
+    var out = [], seen = {};
+    var chain = Promise.resolve();
+    terms.forEach(function (term, i) {
+      chain = chain.then(function () {
+        if (i) return new Promise(function (res) { setTimeout(res, 1100); });
+      }).then(function () {
+        var url = 'https://nominatim.openstreetmap.org/search?' + 'format=jsonv2&bounded=1&limit=30&accept-language='
+          + (KO ? 'ko,en' : 'en,ko') + '&viewbox=' + box + '&q=' + encodeURIComponent(term);
+        return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+          return r.ok ? r.json() : [];
+        }).catch(function () { return []; });
+      }).then(function (rows) {
+        (rows || []).forEach(function (r) {
+          var name = r.name || String(r.display_name || '').split(',')[0];
+          var pt = [parseFloat(r.lat), parseFloat(r.lon)];
+          if (!name || !isFinite(pt[0])) return;
+          if (hav([lat, lng], pt) > radius / 1000) return;
+          var key = name + '|' + pt[0].toFixed(4) + ',' + pt[1].toFixed(4);
+          if (seen[key]) return;
+          seen[key] = 1;
+          var tags = { name: name };
+          if (r.category === 'amenity') tags.amenity = r.type;
+          if (r.category === 'shop') tags.shop = r.type;
+          if (!tags.amenity && !tags.shop) tags.amenity = cat === 'all' ? 'restaurant' : (cat === 'shopping' ? 'shop' : cat);
+          out.push({ lat: pt[0], lon: pt[1], tags: tags });
+        });
+      });
+    });
+    return chain.then(function () { return { elements: out }; });
+  }
+
+  /* ---------- Nominatim ---------- */
+  function geocode(q) {
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=' + (KO ? 'ko,en' : 'en,ko')
+      + '&countrycodes=kr&q=' + encodeURIComponent(q);
+    return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('nominatim ' + r.status);
+      return r.json();
+    }).then(function (rows) {
+      return (rows || []).map(function (p) {
+        return { lat: parseFloat(p.lat), lng: parseFloat(p.lon), name: (p.display_name || '').split(',').slice(0, 2).join(',') || q };
+      });
+    });
+  }
+
+  /* ---------- Overpass ---------- */
+  function ql(lat, lng, radius, cat) {
+    var f = CATS[cat] ? CATS[cat].f : CATS.all.f;
+    var at = lat.toFixed(5) + ',' + lng.toFixed(5);
+    var body = f.map(function (x) { return 'node(around:' + radius + ',' + at + ')' + x + ';'; }).join('\n  ');
+    return '[out:json][timeout:25];\n(\n  ' + body + '\n);\nout body 300;';
+  }
+
+  function overpass(query) {
+    var i = 0;
+    function attempt() {
+      if (i >= ENDPOINTS.length) return Promise.reject(new Error('overpass unavailable'));
+      var epi = ENDPOINTS[i++];
+      var ep = epi.u;
+      var body = 'data=' + encodeURIComponent(query);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, epi.ms || 25000) : null;
+      return fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body,
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error('overpass ' + r.status);
+        return r.json();
+      }).catch(function (e) {
+        if (timer) clearTimeout(timer);
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+
+  function catOf(tags) {
+    if (!tags) return '';
+    if (tags.amenity === 'cafe') return 'cafe';
+    if (tags.amenity === 'restaurant' || tags.amenity === 'fast_food') return 'restaurant';
+    if (tags.amenity === 'pharmacy') return 'pharmacy';
+    if (tags.amenity === 'hospital' || tags.amenity === 'clinic' || tags.amenity === 'doctors') return 'hospital';
+    if (tags.shop === 'convenience') return 'convenience';
+    if (tags.shop) return 'shopping';
+    return '';
+  }
+
+  function mapLinks(name) {
+    var area = st.area || '';
+    var q = (name + ' ' + area).trim();
+    var enc = encodeURIComponent(q);
+    return '<a class="nb-link nb-link--naver" href="https://map.naver.com/p/search/' + enc + '" target="_blank" rel="noopener">'
+      + (KO ? '네이버 지도 (영업시간·메뉴 확인)' : 'Naver Map (hours & menu)') + ' ↗</a>'
+      + '<a class="nb-link nb-link--kakao" href="https://map.kakao.com/link/search/' + enc + '" target="_blank" rel="noopener">'
+      + (KO ? '카카오맵 (실시간 정보)' : 'KakaoMap (live info)') + ' ↗</a>';
+  }
+
+  function card(pl) {
+    var t = pl.tags || {};
+    var name = t.name || t['name:en'] || (KO ? '(이름 없는 장소)' : '(unnamed place)');
+    var cat = catOf(t);
+    var catLabel = cat && CATS[cat] ? (KO ? CATS[cat].ko : CATS[cat].en) : '';
+    var km = hav([st.lat, st.lng], [pl.lat, pl.lon]);
+    var dtxt = km < 1 ? Math.round(km * 1000) + 'm' : (Math.round(km * 10) / 10) + 'km';
+    var walk = Math.max(1, Math.round(km * 1000 / 67));
+    var html = '<article class="nb-card">'
+      + '<div class="nb-card__h"><h4>' + esc(name) + '</h4>'
+      + (catLabel ? '<span class="nb-cat">' + esc(catLabel) + '</span>' : '') + '</div>'
+      + '<p class="nb-meta">' + esc(dtxt + ' · ' + (KO ? '도보 ' + walk + '분' : walk + ' min walk')) + '</p>';
+    if (t.opening_hours) {
+      html += '<p class="nb-hours"><span>' + (KO ? 'OSM 영업시간' : 'OSM opening hours') + '</span> ' + esc(t.opening_hours) + '</p>';
+    }
+    if (t.phone) {
+      html += '<p class="nb-tel"><a href="tel:' + esc(t.phone.replace(/[^\d+]/g, '')) + '">☎ ' + esc(t.phone) + '</a></p>';
+    }
+    html += '<div class="nb-links">' + mapLinks(name) + '</div></article>';
+    return html;
+  }
+
+  function render(rows) {
+    if (!listEl) return;
+    var withName = rows.filter(function (p) { return p.tags && (p.tags.name || p.tags['name:en']); });
+    if (!withName.length) {
+      listEl.innerHTML = '<p class="nb-empty">' + esc(KO
+        ? '이 반경 안에서 해당 카테고리의 장소를 찾지 못했습니다. 반경을 넓히거나 다른 카테고리를 골라 보세요.'
+        : 'No places in this category within the radius. Try a wider radius or another category.') + '</p>';
+      return;
+    }
+    if (st.cat === 'all') {          /* 전체: 카테고리별로 섞어 한 곳이 목록을 독차지하지 않게 */
+      var byCat = {}, order = [];
+      withName.forEach(function (p) {
+        var c = catOf(p.tags) || 'etc';
+        (byCat[c] = byCat[c] || []).push(p);
+        if (order.indexOf(c) === -1) order.push(c);
+      });
+      var picked = [], added = true;
+      while (added && picked.length < 24) {
+        added = false;
+        for (var i = 0; i < order.length; i++) {
+          var arr = byCat[order[i]];
+          if (arr && arr.length) { picked.push(arr.shift()); added = true; if (picked.length >= 24) break; }
+        }
+      }
+      withName = picked;
+    } else {
+      withName = withName.slice(0, 24);
+    }
+    withName.sort(function (x, y) { return hav([st.lat, st.lng], [x.lat, x.lon]) - hav([st.lat, st.lng], [y.lat, y.lon]); });
+    listEl.innerHTML = withName.map(card).join('');
+  }
+
+  function load() {
+    if (st.busy || st.lat == null) return;
+    st.busy = true;
+    if (listEl) listEl.innerHTML = '';
+    setStatus(KO ? 'OpenStreetMap에서 주변 장소를 찾는 중… (무료 공개 서버라 10초 안팎 걸릴 수 있습니다)' : 'Looking up nearby places on OpenStreetMap… (free public server, may take ~10 s)', 'load');
+    overpass(ql(st.lat, st.lng, st.radius, st.cat)).then(function (j) {
+      render((j && j.elements) || []);
+      var n = listEl ? listEl.querySelectorAll('.nb-card').length : 0;
+      setStatus((st.label ? st.label + ' · ' : '') + (KO
+        ? st.radius + 'm 안에서 ' + n + '곳을 찾았습니다. 영업시간·오늘 휴무·메뉴는 각 카드의 네이버·카카오 지도에서 확인하세요.'
+        : n + ' places within ' + st.radius + 'm. Hours, today\'s closures and menus are on the Naver / Kakao Map links.'), 'ok');
+    }).catch(function () {
+      setStatus(KO ? 'OpenStreetMap 장소 서버가 붐비고 있습니다 — 지도 검색으로 다시 찾는 중…'
+                   : 'The OpenStreetMap place server is busy — retrying with the map search…', 'load');
+      return nominatimNearby(st.cat, st.lat, st.lng, st.radius).then(function (j) {
+        render((j && j.elements) || []);
+        var n2 = listEl ? listEl.querySelectorAll('.nb-card').length : 0;
+        if (n2) {
+          setStatus((st.label ? st.label + ' · ' : '') + (KO
+            ? st.radius + 'm 안에서 ' + n2 + '곳을 찾았습니다(지도 검색 결과). 영업시간·오늘 휴무·메뉴는 각 카드의 네이버·카카오 지도에서 확인하세요.'
+            : n2 + ' places within ' + st.radius + 'm (map search). Hours, closures and menus are on the Naver / Kakao Map links.'), 'ok');
+        } else {
+          setStatus(KO ? '이 반경에서는 찾지 못했습니다. 반경을 넓히거나 위의 네이버·카카오 지도 버튼을 써 보세요.'
+                       : 'Nothing found in this radius. Widen the radius or use the Naver / Kakao Map buttons above.', 'err');
+        }
+      });
+    }).catch(function () {
+      setStatus(KO
+        ? '주변 검색이 지금 응답하지 않습니다. 바로 위의 네이버·카카오 지도 버튼으로 같은 반경을 검색하세요 — 그쪽이 더 정확하고 빠릅니다.'
+        : 'Nearby search is not answering right now. Use the Naver / Kakao Map buttons above — they are faster and more accurate.', 'err');
+      if (listEl) listEl.innerHTML = '';
+    }).then(function () { st.busy = false; });
+  }
+
+  function usePoint(lat, lng, label) {
+    st.lat = lat; st.lng = lng; st.label = label || '';
+    st.area = areaContext(lat, lng) || '';
+    quickLinks();
+    load();
+  }
+
+  /* ---------- 위치 찾기 ---------- */
+  var locBtn = $('#nbLoc');
+  if (locBtn) locBtn.addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      setStatus(KO ? '이 브라우저에서는 위치 기능을 쓸 수 없습니다 — 주소를 검색해 주세요.' : 'This browser cannot share location — search an address instead.', 'err');
+      return;
+    }
+    locBtn.disabled = true;
+    setStatus(KO ? '현재 위치를 확인하는 중… (브라우저가 위치를 물어보면 허용해 주세요)' : 'Getting your location… (allow it when the browser asks)', 'load');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      locBtn.disabled = false;
+      usePoint(pos.coords.latitude, pos.coords.longitude, KO ? '내 현재 위치' : 'My location');
+    }, function (err) {
+      locBtn.disabled = false;
+      setStatus(err && err.code === 1
+        ? (KO ? '위치 권한이 꺼져 있습니다. 브라우저 주소창의 자물쇠에서 위치를 허용하거나, 아래에 주소를 검색해 주세요.' : 'Location permission is off. Allow it in the browser address bar, or search an address below.')
+        : (KO ? '위치를 확인하지 못했습니다. 주소를 검색해 주세요.' : 'Could not get your location — search an address.'), 'err');
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+
+  /* ---------- 주소 검색 ---------- */
+  var addrEl = $('#nbAddr'), goBtn = $('#nbGo');
+  function doSearch() {
+    var q = (addrEl && addrEl.value || '').trim();
+    if (!q) { setStatus(KO ? '주소나 장소 이름을 적어 주세요.' : 'Type an address or place name.', 'err'); return; }
+    setStatus(KO ? '주소를 찾는 중…' : 'Finding the address…', 'load');
+    geocode(q).then(function (rows) {
+      if (!rows.length) {
+        setStatus(KO ? '주소를 찾지 못했습니다 — “홍대입구역”, “부산 서면역”처럼 더 구체적으로 적어 보세요.' : 'Address not found — try something more specific, e.g. “Hongdae Station”.', 'err');
+        return;
+      }
+      var alts = rows.length > 1
+        ? '<span class="nb-alt">' + rows.slice(1, 3).map(function (p, i) {
+            return '<button type="button" class="nb-alt__b" data-alt="' + i + '">' + esc(p.name) + '</button>';
+          }).join('') + '</span>'
+        : '';
+      var extra = $('#nbAlt');
+      if (extra) extra.innerHTML = alts;
+      usePoint(rows[0].lat, rows[0].lng, rows[0].name.split(',')[0]);
+      window.__nbAlts = rows.slice(1, 3);
+    }, function () {
+      setStatus(KO ? '주소 검색이 지금 응답하지 않습니다 — 잠시 뒤 다시 시도해 주세요.' : 'The address service is not answering — try again shortly.', 'err');
+    });
+  }
+  if (goBtn) goBtn.addEventListener('click', doSearch);
+  if (addrEl) addrEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doSearch(); } });
+  panel.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-alt]');
+    if (b && window.__nbAlts) {
+      var p = window.__nbAlts[parseInt(b.getAttribute('data-alt'), 10)];
+      if (p && addrEl) addrEl.value = p.name.split(',')[0];
+      if (p) usePoint(p.lat, p.lng, p.name.split(',')[0]);
+    }
+  });
+
+  /* ---------- 카테고리 / 반경 ---------- */
+  $$('[data-nbcat]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      st.cat = b.getAttribute('data-nbcat');
+      $$('[data-nbcat]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      quickLinks();
+      if (st.lat != null) load();
+    });
+  });
+  $$('[name="nbRadius"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (r.checked) { st.radius = parseInt(r.value, 10) || 1000; if (st.lat != null) load(); }
+    });
+  });
+
+  /* 기본 예시 위치: 서울시청 (사용자가 위치를 허용하기 전까지는 아무것도 검색하지 않음) */
+  setStatus(KO ? '📍 내 위치 찾기를 누르거나, 주소를 검색하면 바로 주변 장소를 찾아 드립니다.' : 'Tap “use my location” or search an address to see what is around.', '');
+})();
+
+</script>
 </body>
 </html>
