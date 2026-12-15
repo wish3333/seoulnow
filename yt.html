@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Now — opening…</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<link rel="canonical" href="https://wish3333.github.io/seoulnow/">
+<meta http-equiv="refresh" content="1;url=https://wish3333.github.io/seoulnow/">
+<script data-goatcounter="https://seoulnow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root{--navy:#0B1B34;--ink:#111827;--point:#CD2E3A;--line:#DDE3EC}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:420px;text-align:center}
+  .mark{font-weight:800;font-size:15px;letter-spacing:.14em;color:var(--navy);text-transform:uppercase}
+  .mark span{color:var(--point)}
+  .rule{height:3px;width:56px;background:var(--navy);margin:14px auto 22px;border-radius:2px}
+  h1{margin:0 0 8px;font-size:26px;line-height:1.25;color:var(--navy);font-weight:800;letter-spacing:-.01em}
+  p{margin:0 0 22px;font-size:15px;line-height:1.55;color:#4B5563}
+  .bar{height:4px;background:#EEF1F6;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:38%;background:var(--navy);border-radius:99px;
+         animation:go .45s ease-out forwards}
+  @keyframes go{to{width:100%}}
+  .btn{display:inline-block;margin-top:24px;padding:13px 22px;border-radius:10px;background:var(--navy);
+       color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  .src{margin-top:26px;font-size:12px;color:#9CA3AF;letter-spacing:.04em}
+  .src b{color:#6B7280;font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark">Korea<span>·</span>Now</div>
+  <div class="rule"></div>
+  <h1>Taking you to Korea Now</h1>
+  <p>Live Seoul pop-ups, palaces, fares and maps — free, no sign-up.</p>
+  <div class="bar"><i></i></div>
+  <a class="btn" href="https://wish3333.github.io/seoulnow/">Open Korea Now →</a>
+  <div class="src">From <b>YouTube</b></div>
+</main>
+<script>
+  /* count.js (above, same tag as the live guide) sends this landing as /seoulnow/yt.html etc.
+     on load. Leaving immediately would drop the hit, so give it ~420ms, then replace the entry.
+     The <meta http-equiv="refresh"> at 1s is the no-JS fallback. */
+  (function () {
+    var target = 'https://wish3333.github.io/seoulnow/';
+    var sent = false;
+    function go() { if (!sent) { sent = true; window.location.replace(target); } }
+    setTimeout(go, 420);
+    /* If count.js is already there (cached), its hit is in flight; leave a short beat. */
+    if (window.goatcounter && window.goatcounter.count) { setTimeout(go, 300); }
+  })();
+</script>
+</body>
+</html>
