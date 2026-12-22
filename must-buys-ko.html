@@ -28,7 +28,7 @@
    FTC "As an Amazon Associate…" wording.
    Leave it as '' and every Amazon button stays a plain search URL.
    ============================================================ */
-const AMAZON_TAG = ''; // <-- put your tracking ID here, e.g. 'koreanow-20'
+const AMAZON_TAG = 'koreanow03-20'; // <-- Amazon Associates tracking ID
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -2269,7 +2269,7 @@ html.has-amazon-tag .mb-aff__on-empty{display:none}
         <li>필터 칩은 카테고리만: All 80 · K-Beauty 40 · K-Food 20 · K-Home 10 · K-Goods 10 (KR/Global 칩 없음). 카드 배지·페이지 문구는 '100% Korean Creator Picks — Translated & Linked for You' 컨셉입니다.</li>
         <li>검증(2026.12.22): oEmbed 200 + playableInEmbed + 실제 iframe 로드(차단 문구 없음) + YouTube 'Made with AI' 라벨 없음 + 썸네일 oar2.jpg·hqdefault.jpg 200 + amazon.com 판매(ASIN) 일치 — 80편 80/80 통과.</li>
         <li>1차 후보 80편 중 YouTube iframe에서 차단된 영상 7편과 YouTube가 'Made with AI'(음향·영상이 변형·생성됨) 라벨을 붙인 영상 16편은 모두 빼고, 검증을 통과한 한국인 크리에이터 영상 23편으로 교체했습니다.</li>
-        <li>상단 스크립트의 <b>const AMAZON_TAG = '';</b> 한 줄에 추적 ID를 넣으면 카드 80개와 모달 Buy on Amazon 버튼 전체에 &amp;tag= 가 붙고, rel이 noopener sponsored nofollow로 바뀌며 제휴 고지가 FTC 문구로 자동 전환됩니다.</li>
+        <li>상단 스크립트의 <b>const AMAZON_TAG = 'koreanow03-20';</b> 한 줄로 카드 80개와 모달 Buy on Amazon 버튼 전체에 &amp;tag=koreanow03-20 가 붙고, rel이 noopener sponsored nofollow로 바뀌며 제휴 고지가 FTC 문구로 자동 전환됩니다.</li>
         <li>로컬에서 모달의 임베드 영상을 보려면 file:// 대신 <b>http 주소</b>(이 폴더에서 <code>python3 -m http.server</code> 실행 후 127.0.0.1 접속)로 열어야 합니다. YouTube는 Referer 없는 file:// 페이지의 iframe에 Error 153을 표시합니다.</li>
         </ul>
       </aside>
@@ -2337,7 +2337,7 @@ html.has-amazon-tag .mb-aff__on-empty{display:none}
       </div>
     </div>
     <div class="foot__legal">
-      <p><b>제휴 고지.</b> 이 사이트의 일부 외부 링크는 제휴 ID를 포함합니다 — Airalo, Klook, Welcome Pickups, Yesim, Tiqets, KKday, Creatrip, Radical Storage. 이 페이지의 아마존 버튼은 현재 제휴 태그 없는 일반 검색 링크이며 수익이 발생하지 않습니다. 태그가 붙으면 이 문구가 바뀝니다. 수수료는 카드 내용에 영향을 주지 않습니다.</p>
+      <p><b>제휴 고지.</b> 이 사이트의 일부 외부 링크는 제휴 ID를 포함합니다 — Airalo, Klook, Welcome Pickups, Yesim, Tiqets, KKday, Creatrip, Radical Storage. 이 페이지의 아마존 버튼에는 Amazon Associates 추적 ID(koreanow03-20)가 붙어 있으며, 구매가 이뤄지면 수수료를 받을 수 있습니다. 수수료는 카드 내용에 영향을 주지 않습니다.</p>
       <p><b>면책.</b> 제품 정보·가격·재고·구매 가능 여부는 카드에 적은 출처의 참고 정보이며 예고 없이 바뀝니다. 구매 전 해당 판매 페이지를 확인하세요. 이 사이트의 내용은 법률·의료·금융 조언이 아닙니다.</p>
       <p><b>개인정보.</b> 코리아나우는 계정·회원가입·뉴스레터가 없습니다. 쿠키 없는 방문자 집계(GoatCounter)로 전체 조회수만 셉니다.</p>
       <p><b>비제휴.</b> Amazon, YouTube, 메디큐브, 아누아, 토리든, 라네즈, 코스알엑스, 이니스프리, 넘버즈인, 아비브, 클리오, 쿠쿠, 쿠첸, 락앤락, 농심, 오뚜기, 삼양, 비비고, 오리온, 모나미, 슈피겐, 링케, 엘라고 및 거론된 아티스트·레이블·브랜드·크리에이터와 제휴 관계가 없습니다. 브랜드·그룹·크리에이터 이름은 상품과 영상을 설명하기 위해서만 씁니다. 영상은 각 크리에이터의 YouTube Shorts 원본에서 임베드하며 카드마다 출처를 표기합니다.</p>
