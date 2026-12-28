@@ -2477,5 +2477,206 @@ html.has-amazon-tag .mb-aff__on-empty{display:none}
   apply();
 })();
 </script>
+
+<!-- Korea Now v15.12 — floating Like & Share buttons (EN/KO), standalone block -->
+<style id="kn-fab-style">
+/* Korea Now v15.12 — floating Like & Share (standalone, scoped .kn-fab*) */
+.kn-fab{position:fixed;left:22px;bottom:24px;z-index:68;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.kn-fab__btn{pointer-events:auto;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #D8E0EB;background:rgba(255,255,255,.94);color:#0F2342;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 24px -10px rgba(15,35,66,.35);-webkit-tap-highlight-color:transparent;transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.kn-fab__btn:hover{background:#fff;border-color:#B9C8DB;transform:translateY(-1px)}
+.kn-fab__btn:active{transform:scale(.95)}
+.kn-fab__btn:focus-visible{outline:2px solid #1E3A5F;outline-offset:2px}
+.kn-fab__btn svg{display:block;width:21px;height:21px;overflow:visible}
+.kn-fab__like svg path{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;transition:fill .18s ease,stroke .18s ease}
+.kn-fab__like.is-liked{color:#E5484D;border-color:#F0C9C9}
+.kn-fab__like.is-liked svg path{fill:#E5484D;stroke:#E5484D}
+.kn-fab__share svg path{fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round}
+@keyframes kn-fab-pop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+.kn-fab__like.is-pop svg{animation:kn-fab-pop .34s cubic-bezier(.2,.7,.3,1.2)}
+.kn-fab-toast{position:fixed;left:50%;bottom:24px;z-index:150;max-width:calc(100vw - 140px);padding:10px 16px;border-radius:999px;background:#0F2342;color:#fff;font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif);font-size:12.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,10px);box-shadow:0 16px 32px -16px rgba(15,35,66,.65);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+.kn-fab-toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:919px){
+  .kn-fab{left:12px;bottom:calc(74px + env(safe-area-inset-bottom));gap:8px}
+  .kn-fab__btn{width:42px;height:42px}
+  .kn-fab__btn svg{width:19px;height:19px}
+  .kn-fab-toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 140px);padding:9px 15px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kn-fab__btn,.kn-fab__like svg path,.kn-fab-toast{transition:none!important}
+  .kn-fab__like.is-pop svg{animation:none!important}
+}
+@media print{.kn-fab,.kn-fab-toast{display:none!important}}
+</style>
+<div class="kn-fab" id="knFab" role="group" aria-label="코리아나우 좋아요 및 공유">
+  <button type="button" class="kn-fab__btn kn-fab__like" id="knFabLike" aria-label="코리아나우 좋아요" title="좋아요" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.4-4.4-9.4-8.5C.9 8.4 2.8 4.8 6.4 4.4c2.2-.3 4.4.8 5.6 2.8 1.2-2 3.4-3.1 5.6-2.8 3.6.4 5.5 4 3.8 7.6-2 4.1-9.4 8.5-9.4 8.5z"/></svg>
+  </button>
+  <button type="button" class="kn-fab__btn kn-fab__share" id="knFabShare" aria-label="이 페이지 공유하기" title="공유">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+  </button>
+</div>
+<div class="kn-fab-toast" id="knFabToast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script id="kn-fab-script">
+(function () {
+  'use strict';
+  var T = {"group": "코리아나우 좋아요 및 공유", "like": "코리아나우 좋아요", "like_title": "좋아요", "share": "이 페이지 공유하기", "share_title": "공유", "liked": "좋아요! 감사해요 ♥", "unliked": "좋아요를 취소했어요", "copied": "링크를 복사했어요", "copyFail": "링크를 복사하지 못했어요", "shared": "공유했어요", "shareText": "코리아나우 — 서울의 지금 핫플, 관광지, 지도, 교통, 여행 도구를 한눈에."};
+  var KEY = 'kn.site.liked.v1';
+  var GC_ENDPOINT = 'https://seoulnow.goatcounter.com/count';
+  var likeBtn = document.getElementById('knFabLike');
+  var shareBtn = document.getElementById('knFabShare');
+  var toast = document.getElementById('knFabToast');
+  if (!likeBtn || !shareBtn || !toast) return;
+
+  var liked = false;
+  var toastTimer = 0;
+
+  function readLiked() {
+    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  function saveLiked(on) {
+    try {
+      if (on) localStorage.setItem(KEY, '1');
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  function paintLike() {
+    likeBtn.classList.toggle('is-liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+  }
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('is-on');
+      toastTimer = 0;
+    }, 2200);
+  }
+
+  /* GoatCounter custom events. Main pages already load the site counter; the
+     Must-Buys pages do not, so the same counter script is added once here. */
+  var gcQ = [];
+  function gcReady() {
+    return !!(window.goatcounter && typeof window.goatcounter.count === 'function');
+  }
+  function flushGc() {
+    if (!gcReady()) return false;
+    while (gcQ.length) {
+      var vars = gcQ.shift();
+      try { window.goatcounter.count(vars); } catch (e) {}
+    }
+    return true;
+  }
+  function sendEvent(path) {
+    var vars = { path: path, title: document.title, event: true };
+    if (gcReady()) {
+      try { window.goatcounter.count(vars); } catch (e) {}
+    } else {
+      gcQ.push(vars);
+    }
+  }
+  function ensureGoatCounter() {
+    if (!document.querySelector('script[data-goatcounter]')) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.setAttribute('data-goatcounter', GC_ENDPOINT);
+      s.src = 'https://gc.zgo.at/count.js';
+      s.addEventListener('load', function () { flushGc(); });
+      (document.head || document.documentElement).appendChild(s);
+    }
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (flushGc() || ++tries > 60) clearInterval(timer);
+    }, 200);
+    window.addEventListener('load', function () { flushGc(); });
+  }
+  ensureGoatCounter();
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
+    return ok;
+  }
+  function copyLink(url) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast(T.copied);
+      }, function () {
+        showToast(legacyCopy(url) ? T.copied : T.copyFail);
+      });
+    } else {
+      showToast(legacyCopy(url) ? T.copied : T.copyFail);
+    }
+  }
+
+  likeBtn.addEventListener('click', function () {
+    liked = !liked;
+    saveLiked(liked);
+    paintLike();
+    if (liked) {
+      likeBtn.classList.remove('is-pop');
+      void likeBtn.offsetWidth;
+      likeBtn.classList.add('is-pop');
+      showToast(T.liked);
+      sendEvent('event/like');
+    } else {
+      likeBtn.classList.remove('is-pop');
+      showToast(T.unliked);
+    }
+  });
+  likeBtn.addEventListener('animationend', function () {
+    likeBtn.classList.remove('is-pop');
+  });
+
+  shareBtn.addEventListener('click', function () {
+    sendEvent('event/share');
+    var url = location.href;
+    var payload = { title: document.title, text: T.shareText, url: url };
+    var useNative = false;
+    if (typeof navigator.share === 'function') {
+      try {
+        useNative = !(navigator.canShare && !navigator.canShare(payload));
+      } catch (e) { useNative = false; }
+    }
+    if (useNative) {
+      try {
+        navigator.share(payload).then(function () {
+          showToast(T.shared);
+        }, function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyLink(url);
+        });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    copyLink(url);
+  });
+
+  window.addEventListener('storage', function (e) {
+    if (!e || e.key === KEY || e.key === null) {
+      liked = readLiked();
+      paintLike();
+    }
+  });
+
+  liked = readLiked();
+  paintLike();
+})();
+</script>
 </body>
 </html>
